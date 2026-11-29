@@ -104,7 +104,8 @@ function Home({ news }: { news: NewsCard[] }) {
         </section>
         <section id="solutions" className="solutions">
           <div className="container solutions-layout">
-            <div className="solutions-intro">
+            {/* The text-only layout is temporarily hidden. */}
+            <div className="solutions-intro" hidden>
               <span className="eyebrow">{translate("solutions.eyebrow")}</span>
               <h2>{translate("solutions.title")}</h2>
               <div className="accent-line" />
