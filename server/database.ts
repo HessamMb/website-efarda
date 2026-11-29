@@ -1,11 +1,9 @@
 import { closeSync, mkdirSync, openSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { newsPosts } from "@/data/news";
-import { postLocales, type PostContent } from "@/data/post-content";
 import { bootstrapPasswordHash, isUsername, validPassword } from "./credentials";
 
-import { refreshAwardsSeed, seedNewsArchive } from "./seed-news-archive";
+import { syncNewsFromMain } from "./seed-news-archive";
 
 let database: DatabaseSync | undefined;
 
@@ -116,53 +114,7 @@ function initialize(db: DatabaseSync) {
     db.prepare("INSERT INTO migrations (name) VALUES (?)").run("retain-proposals-after-user-deletion");
   }
 
-  if (!db.prepare("SELECT 1 FROM migrations WHERE name = ?").get("initial-news")) {
-    const insertPost = db.prepare("INSERT INTO posts (slug, created_at) VALUES (?, ?)");
-    const insertContent = db.prepare(`
-      INSERT INTO translations (slug, locale, draft, published) VALUES (?, ?, ?, ?)
-    `);
-    for (const post of newsPosts) {
-      insertPost.run(post.id, 0);
-      for (const locale of postLocales) {
-        const content: PostContent = {
-          title: post.title[locale],
-          excerpt: post.excerpt[locale],
-          categoryKey: post.categoryKey,
-          blocks: post.paragraphs[locale].map((text) => ({ kind: "paragraph", text })),
-          images: post.images.map((image) => ({ ...image, alt: image.alt[locale] })),
-          sourceUrl: post.sourceUrl,
-          sourceIsProfile: post.sourceIsProfile,
-          imageNote: post.imageNote?.[locale],
-          isSummary: post.isSummary,
-        };
-        const json = JSON.stringify(content);
-        insertContent.run(post.id, locale, json, json);
-      }
-    }
-    db.prepare("INSERT INTO migrations (name) VALUES (?)").run("initial-news");
-  }
-
-  seedNewsArchive(db);
-  refreshAwardsSeed(db);
-
-  const finexUpdate = "finex-exhibition-venue";
-  if (!db.prepare("SELECT 1 FROM migrations WHERE name = ?").get(finexUpdate)) {
-    const post = newsPosts.find(({ id }) => id === "finex-exhibition");
-    if (post) {
-      const update = db.prepare(`
-        UPDATE translations SET draft = json_set(draft, '$.blocks', json(?)),
-          published = json_set(published, '$.blocks', json(?)), revision = revision + 1
-        WHERE slug = ? AND locale = ? AND revision = 1 AND draft = published
-          AND json_extract(published, '$.sourceUrl') = ?
-          AND json_extract(published, '$.blocks') <> json(?)
-      `);
-      for (const locale of postLocales) {
-        const blocks = JSON.stringify(post.paragraphs[locale].map((text) => ({ kind: "paragraph", text })));
-        update.run(blocks, blocks, post.id, locale, post.sourceUrl, blocks);
-      }
-    }
-    db.prepare("INSERT INTO migrations (name) VALUES (?)").run(finexUpdate);
-  }
+  syncNewsFromMain(db);
 
   const passwordFile = process.env.EFARDA_ADMIN_PASSWORD_FILE;
   const bootstrapPassword = process.env.EFARDA_ADMIN_PASSWORD;

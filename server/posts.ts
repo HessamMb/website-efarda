@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { newsByCompany } from "@/data/published-news";
 import type { CoverImage, NewsCard, PostContent, PublishedPost } from "@/data/post-content";
 import type { Locale } from "@/i18n/provider";
 import { getDb } from "./database";
@@ -96,6 +97,13 @@ export async function getNewsCards(locale: Locale, exclude?: string): Promise<Ne
     LIMIT ?
   `).all(locale, exclude ?? "", exclude ? 3 : -1) as { slug: string; card: string }[];
   return rows.map(({ slug, card }) => ({ slug, content: JSON.parse(card) as NewsCard["content"] }));
+}
+
+export async function getCompanyNewsCards(locale: Locale, company: keyof typeof newsByCompany) {
+  const slugs: readonly string[] = newsByCompany[company];
+  if (!slugs.length) return [];
+  const posts = await getNewsCards(locale);
+  return posts.filter(({ slug }) => slugs.includes(slug)).slice(0, 3);
 }
 
 const imageReference = `

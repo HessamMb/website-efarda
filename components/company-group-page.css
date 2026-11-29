@@ -1,0 +1,375 @@
+.company-group-document {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+.company-group-document h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.company-group-slide {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.company-group-diagram {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.company-group-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  cursor: pointer;
+}
+
+.company-group-control input {
+  accent-color: var(--green);
+}
+
+.company-group-scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.company-group-animation {
+  --orbit-tilt: 30deg;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: clamp(22rem, 65vw, 55rem);
+  background: radial-gradient(ellipse at 50% 45%, #138d6b 0%, #087455 54%, #07523e 100%);
+}
+
+.company-group-system,
+.company-group-track,
+.company-group-position,
+.company-group-planet {
+  transform-style: preserve-3d;
+}
+
+.company-group-system {
+  position: relative;
+  width: min(54%, 36rem);
+  aspect-ratio: 1;
+  transform: rotateX(var(--orbit-tilt));
+}
+
+.company-group-track {
+  position: absolute;
+  inset: var(--track-inset);
+  border: 1px solid rgb(201 255 231 / 31%);
+  border-radius: 50%;
+  animation: company-group-revolve var(--orbit-period) linear infinite;
+}
+
+.company-group-track-inner {
+  --track-inset: 25%;
+  --orbit-period: 85s;
+  --mark-width: 26%;
+  --mark-height: 20%;
+}
+
+.company-group-track-outer {
+  --track-inset: 9%;
+  --orbit-period: 135s;
+  --mark-width: 16%;
+  --mark-height: 13%;
+}
+
+.company-group-position {
+  position: absolute;
+  inset: 0;
+}
+
+.company-group-planet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--mark-width);
+  height: var(--mark-height);
+  translate: -50% -50%;
+}
+
+.company-group-mark {
+  object-fit: contain;
+  animation: company-group-face-viewer var(--orbit-period) linear infinite reverse;
+  filter: drop-shadow(0 2px 3px rgb(2 44 31 / 48%));
+}
+
+.company-group-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 25%;
+  height: auto;
+  translate: -50% -50%;
+  transform: rotateX(calc(-1 * var(--orbit-tilt)));
+  filter: drop-shadow(0 2px 5px rgb(2 44 31 / 55%));
+}
+
+.company-group-control:has(input:checked) + .company-group-scene .company-group-animation {
+  display: none;
+}
+
+@keyframes company-group-revolve {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Cancel the orbital rotation and plane tilt so the lettering faces the viewer. */
+@keyframes company-group-face-viewer {
+  from {
+    transform: rotate(0turn) rotateX(calc(-1 * var(--orbit-tilt)));
+  }
+  to {
+    transform: rotate(1turn) rotateX(calc(-1 * var(--orbit-tilt)));
+  }
+}
+
+@media (max-width: 599px) and (prefers-reduced-motion: no-preference) {
+  .company-group-control:has(input:not(:checked)) + .company-group-scene {
+    display: grid;
+    align-items: center;
+    aspect-ratio: 5 / 4;
+  }
+
+  .company-group-system {
+    width: 78%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .company-group-control,
+  .company-group-animation {
+    display: none;
+  }
+}
+
+
+.company-directory,
+.company-profile-board ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.company-directory {
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+
+.company-directory a {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.7rem;
+  min-height: 8rem;
+  padding: 0.85rem;
+  border: 1px solid #dce8df;
+  border-radius: 0.9rem;
+  background: #f7faf7;
+  text-align: center;
+  font-weight: 700;
+}
+
+.company-directory a:hover,
+.company-directory a:focus-visible {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.company-directory-logo,
+.company-profile-logo {
+  display: block;
+  width: 6rem;
+  height: 2.25rem;
+  background: #17694d;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.company-profile {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.25rem);
+  max-width: 61rem;
+  padding-block: clamp(2rem, 6vw, 4.5rem);
+}
+
+.company-profile-intro {
+  display: grid;
+  justify-items: start;
+  gap: 0.7rem;
+}
+
+.company-profile-back {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.company-profile-intro .company-directory-logo {
+  width: 8rem;
+  height: 3rem;
+  margin-block-start: 0.75rem;
+}
+
+.company-profile h1,
+.company-profile h2,
+.company-profile h3,
+.company-profile p {
+  margin: 0;
+}
+
+.company-profile h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.2;
+}
+
+.company-profile-intro p {
+  max-width: 57ch;
+  color: #4c6057;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.9;
+}
+
+.company-profile-executive {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(7rem, 32vw, 15rem)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.9rem, 4vw, 3rem);
+  padding: clamp(0.8rem, 3vw, 1.75rem);
+  border: 1px solid #dce8df;
+  border-radius: 1.25rem;
+  background: #f1f7f2;
+}
+
+.company-profile-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 5 / 6;
+  border-radius: 0.8rem;
+  background: #e5f0e8;
+}
+
+.company-profile-portrait img {
+  object-fit: cover;
+}
+
+.company-profile-logo {
+  width: 60%;
+  height: 35%;
+}
+
+.company-profile-executive h2 {
+  color: #17694d;
+  font-size: clamp(0.875rem, 3vw, 1.1rem);
+}
+
+.company-profile-executive p {
+  margin-block-start: 0.35rem;
+  color: var(--deep);
+  font-size: clamp(1.3rem, 4vw, 2.35rem);
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.company-profile-board h2,
+.company-profile-news h2 {
+  margin-block-end: 1.15rem;
+  font-size: clamp(1.25rem, 4vw, 1.8rem);
+}
+
+.company-profile-news {
+  border-block-start: 1px solid #dce8df;
+  padding-block-start: 1.5rem;
+}
+
+.company-profile-board ul {
+  grid-template-columns: repeat(4, minmax(0, 10rem));
+  gap: clamp(0.85rem, 3vw, 1.75rem);
+}
+
+.company-profile-board h3 {
+  margin-block-start: 0.6rem;
+  font-size: clamp(0.9rem, 3vw, 1.05rem);
+  line-height: 1.5;
+}
+
+.company-profile-board p {
+  color: #53645b;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 599px) {
+  .company-directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .company-profile-board ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .company-profile-executive {
+    grid-template-columns: minmax(0, 58%) minmax(0, 1fr);
+  }
+}
+
+.company-profile-leadership {
+  display: grid;
+  gap: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .company-profile-portrait[data-seen]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 37%,
+      rgb(255 255 255 / 24%) 50%,
+      transparent 63%
+    ) 100% 0 / 300% 100% no-repeat;
+    animation: company-profile-shine 700ms ease-out both;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .company-profile-board li {
+    transition: transform 180ms ease-out;
+  }
+
+  .company-profile-board li:hover {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes company-profile-shine {
+  0%, 100% {
+    opacity: 0;
+  }
+
+  15%, 75% {
+    opacity: 1;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}

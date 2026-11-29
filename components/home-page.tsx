@@ -104,7 +104,8 @@ function Home({ news }: { news: NewsCard[] }) {
         </section>
         <section id="solutions" className="solutions">
           <div className="container solutions-layout">
-            <div className="solutions-intro">
+            {/* The text-only layout is temporarily hidden. */}
+            <div className="solutions-intro" hidden>
               <span className="eyebrow">{translate("solutions.eyebrow")}</span>
               <h2>{translate("solutions.title")}</h2>
               <div className="accent-line" />
@@ -219,7 +220,7 @@ function Home({ news }: { news: NewsCard[] }) {
             </div>
             <div className="portraits">
               {companyPhotos.map(({ src, width, height }) => (
-                <Image key={src} className="photo" src={src} width={width} height={height} alt="" sizes="(max-width: 599px) 45vw, 164px" />
+                <Image key={src} className="photo" src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${src}`} width={width} height={height} alt="" sizes="(max-width: 599px) 45vw, 164px" />
               ))}
             </div>
             <div className="about-motto">{translate("about.motto")}</div>

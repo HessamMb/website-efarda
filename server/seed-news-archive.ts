@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
 import archive from "@/data/legacy-news.json";
-import { newsPosts } from "@/data/news";
+import { newsStaticParams, getPublishedPost } from "@/data/published-news";
 import type { Locale } from "@/i18n/provider";
 import { postLocales, type PostContent } from "@/data/post-content";
 import homeImages from "@/public/images/home/manifest.json";
@@ -15,10 +15,12 @@ const illustrations = {
 };
 
 function archiveContent(article: (typeof archive)[number], locale: Locale): PostContent {
-  const eventPhoto = Object.hasOwn(newsImages, article.cover);
-  const cover = eventPhoto
-    ? newsImages[article.cover as keyof typeof newsImages]
-    : illustrations[article.cover as keyof typeof illustrations];
+  const eventPhoto = Object.hasOwn(newsImages, article.cover) || article.cover === "financial-event-speaker";
+  const cover = article.cover === "financial-event-speaker"
+    ? { width: 1280, height: 853 }
+    : eventPhoto
+      ? newsImages[article.cover as keyof typeof newsImages]
+      : illustrations[article.cover as keyof typeof illustrations];
 
   return {
     title: article.title[locale],
@@ -39,61 +41,58 @@ function archiveContent(article: (typeof archive)[number], locale: Locale): Post
   };
 }
 
-export function seedNewsArchive(db: DatabaseSync) {
-  const migration = "efarda-news-archive-2026-11";
-  if (db.prepare("SELECT 1 FROM migrations WHERE name = ?").get(migration)) return;
+
+export function syncNewsFromMain(db: DatabaseSync) {
+  const migration = "sync-public-news-2026-11";
+  const migrationExists = db.prepare("SELECT 1 FROM migrations WHERE name = ?");
+  if (migrationExists.get(migration)) return;
+  const fresh = !migrationExists.get("initial-news");
 
   const insertPost = db.prepare("INSERT OR IGNORE INTO posts (slug, created_at) VALUES (?, ?)");
   const insertTranslation = db.prepare(`
     INSERT INTO translations (slug, locale, draft, published, published_at) VALUES (?, ?, ?, ?, ?)
   `);
-  const linkOriginal = db.prepare(`
-    UPDATE translations SET draft = json_set(draft, '$.sourceUrl', ?, '$.sourceIsProfile', json('false')),
-      published = json_set(published, '$.sourceUrl', ?, '$.sourceIsProfile', json('false')),
-      published_at = ?, revision = revision + 1
-    WHERE slug = ? AND revision = 1 AND published_at IS NULL AND draft = published
+  const updateSeed = db.prepare(`
+    UPDATE translations SET draft = ?, published = ?, published_at = ?, revision = revision + 1
+    WHERE slug = ? AND locale = ? AND draft = published
       AND json_extract(published, '$.sourceUrl') = ?
+      AND (revision = 1 OR (revision = 2 AND slug IN ('co-banking', 'ceo-appointment')))
+  `);
+  const keepAsDraft = db.prepare(`
+    UPDATE translations SET published = NULL, published_at = NULL, revision = revision + 1
+    WHERE slug = ? AND locale = ? AND revision = 1 AND draft = published AND published = ?
   `);
 
   for (const article of archive) {
-    const publishedAt = Date.parse(article.sourceUrl.slice("https://efarda.ir/".length, "https://efarda.ir/".length + 10)
-      .replaceAll("/", "-") + "T12:00:00Z");
-    const existingSeed = newsPosts.find((post) => post.id === article.slug);
-    if (existingSeed) {
-      linkOriginal.run(article.sourceUrl, article.sourceUrl, publishedAt, article.slug, existingSeed.sourceUrl);
-      continue;
-    }
-    if (!insertPost.run(article.slug, publishedAt).changes) continue;
-
+    const date = Date.parse(new URL(article.sourceUrl).pathname.slice(1, 11).replaceAll("/", "-") + "T12:00:00Z");
+    if (fresh) insertPost.run(article.slug, date);
     for (const locale of postLocales) {
-      const content = archiveContent(article, locale);
-      const snapshot = JSON.stringify(content);
-      insertTranslation.run(article.slug, locale, snapshot, snapshot, publishedAt);
+      const post = getPublishedPost(locale, article.slug);
+      if (post) {
+        const snapshot = JSON.stringify(post.content);
+        if (fresh) insertTranslation.run(article.slug, locale, snapshot, snapshot, post.publishedAt);
+        else updateSeed.run(snapshot, snapshot, post.publishedAt, article.slug, locale, article.sourceUrl);
+      } else {
+        const draft = JSON.stringify(archiveContent(article, locale));
+        if (fresh) insertTranslation.run(article.slug, locale, draft, null, null);
+        else keepAsDraft.run(article.slug, locale, draft);
+      }
     }
   }
 
-  db.prepare("INSERT INTO migrations (name) VALUES (?)").run(migration);
-}
-
-export function refreshAwardsSeed(db: DatabaseSync) {
-  const migration = "transaction-product-awards-full-report";
-  if (db.prepare("SELECT 1 FROM migrations WHERE name = ?").get(migration)) return;
-
-  const article = archive.find(({ slug }) => slug === "transaction-product-awards");
-  if (article) {
-    const update = db.prepare(`
-      UPDATE translations SET draft = ?, published = ?, revision = revision + 1
-      WHERE slug = ? AND locale = ? AND draft = published
-        AND json_extract(published, '$.sourceUrl') = ?
-        AND (
-          (revision = 1 AND json_extract(published, '$.images[0].src') = '/images/home/journal.webp')
-          OR (revision = 2 AND json_extract(published, '$.images[0].src') = '/images/news/transaction-product-awards.webp')
-        )
-    `);
-    for (const locale of postLocales) {
-      const snapshot = JSON.stringify(archiveContent(article, locale));
-      update.run(snapshot, snapshot, article.slug, locale, article.sourceUrl);
+  if (fresh) {
+    const archiveSlugs = new Set(archive.map(({ slug }) => slug));
+    for (const { id } of newsStaticParams()) {
+      if (archiveSlugs.has(id)) continue;
+      insertPost.run(id, 0);
+      for (const locale of postLocales) {
+        const post = getPublishedPost(locale, id);
+        if (!post) continue;
+        const snapshot = JSON.stringify(post.content);
+        insertTranslation.run(id, locale, snapshot, snapshot, post.publishedAt);
+      }
     }
   }
+
   db.prepare("INSERT INTO migrations (name) VALUES (?)").run(migration);
 }
