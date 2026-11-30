@@ -2205,3 +2205,29 @@ html[dir="ltr"] .values strong {
     box-shadow: none;
   }
 }
+
+.post-layout-row {
+  display: grid;
+  margin-block: 1.25rem;
+}
+
+.post-layout-column {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.post-layout-column > * + * {
+  margin-block-start: 0.85rem;
+}
+
+.news-detail-copy video {
+  display: block;
+  width: 100%;
+  background: #15221d;
+}
+
+@media (max-width: 599px) {
+  .post-layout-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

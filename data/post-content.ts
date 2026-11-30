@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/provider";
 
 export const postLocales = ["fa", "en"] as const;
-export const blockKinds = ["paragraph", "heading", "quote", "list", "image", "divider"] as const;
+export const blockKinds = ["paragraph", "heading", "quote", "list", "image", "divider", "video"] as const;
 export type BlockKind = (typeof blockKinds)[number];
 
 export type CoverImage = {
@@ -11,10 +11,38 @@ export type CoverImage = {
   alt: string;
 };
 
-export type PostBlock =
+export type LayoutStyle = {
+  padding?: number;
+  borderWidth?: number;
+  borderColor?: string;
+  radius?: number;
+  background?: string;
+};
+
+export type WidgetStyle = LayoutStyle & {
+  align?: "start" | "center" | "end";
+  fontSize?: number;
+  color?: string;
+  imageWidth?: number;
+  ratio?: "16 / 9" | "4 / 3" | "1 / 1";
+};
+
+export type PostWidget = (
   | { kind: "image"; image: CoverImage }
+  | { kind: "video"; url: string; title: string; loop: boolean }
   | { kind: "divider" }
-  | { kind: "paragraph" | "heading" | "quote" | "list"; text: string };
+  | { kind: "paragraph" | "heading" | "quote" | "list"; text: string }
+) & { style?: WidgetStyle };
+
+export type PostColumn = { width: number; style: LayoutStyle; blocks: PostWidget[] };
+export type PostRow = { kind: "row"; style: LayoutStyle; gap: number; columns: PostColumn[] };
+export type PostBlock = PostWidget | PostRow;
+
+export function postWidgets(blocks: PostBlock[]): PostWidget[] {
+  return blocks.flatMap((block) => block.kind === "row"
+    ? block.columns.flatMap((column) => column.blocks)
+    : [block]);
+}
 
 export type PostContent = {
   title: string;

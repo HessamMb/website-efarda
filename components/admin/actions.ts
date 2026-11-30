@@ -64,7 +64,7 @@ export async function submitPost(
   try {
     input = await parseContent(form, current && JSON.parse(current.draft) as PostContent);
   } catch {
-    return { error: "عنوان و تصویر اصلی الزامی‌اند. اندازه، قالب تصاویر و فیلدهای متن یا نشانی منبع را بررسی کنید." };
+    return { error: "عنوان و تصویر اصلی الزامی‌اند. اندازه و قالب تصاویر، تنظیمات صفحه‌ساز و نشانی منبع یا ویدیو را بررسی کنید." };
   }
 
   const active = await requireUser(proposing ? ["reader"] : editorialRoles);

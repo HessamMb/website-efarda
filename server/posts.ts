@@ -108,7 +108,7 @@ export async function getCompanyNewsCards(locale: Locale, company: keyof typeof 
 
 const imageReference = `
   EXISTS (SELECT 1 FROM json_each(content, '$.images') WHERE json_extract(value, '$.src') = ?)
-  OR EXISTS (SELECT 1 FROM json_each(content, '$.blocks') WHERE json_extract(value, '$.image.src') = ?)
+  OR EXISTS (SELECT 1 FROM json_tree(content, '$.blocks') WHERE key = 'src' AND atom = ?)
 `;
 
 export function isPublicImage(src: string) {
