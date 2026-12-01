@@ -147,10 +147,15 @@
   display: block;
   width: 100%;
   height: 100%;
-  border: 1px solid #8ec5a7;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 23%, #2b8d68, #104b3b 66%, #082a26);
-  box-shadow: inset -6px -9px 18px #082f27, 0 3px 14px #051f1b;
+  background:
+    radial-gradient(ellipse at 29% 18%, rgb(222 255 230 / 54%), transparent 30%),
+    radial-gradient(ellipse at 77% 91%, rgb(68 177 150 / 48%), transparent 32%),
+    radial-gradient(circle at 32% 25%, #53b085, #237b59 32%, #104f3e 57%, #082720 78%);
+  box-shadow:
+    inset -7px -9px 16px rgb(2 25 20 / 55%),
+    2px 8px 19px rgb(1 19 16 / 67%),
+    0 0 23px var(--orbit-aura, transparent);
   pointer-events: auto;
   animation: orbit-hero-face var(--orbit-period) linear infinite reverse;
   animation-play-state: var(--orbit-play-state, running);
@@ -158,8 +163,10 @@
 
 .orbit-hero-planet:hover,
 .orbit-hero-planet:focus-visible {
-  border-color: #e1fff1;
-  box-shadow: 0 0 20px #7bdcac;
+  --orbit-aura: #83f1b59c;
+}
+
+.orbit-hero-planet:focus-visible {
   outline: 2px solid #d7ffe9;
   outline-offset: 3px;
 }
@@ -171,6 +178,7 @@
 }
 
 .orbit-hero-center {
+  --orbit-aura: #53cf9460;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -180,7 +188,6 @@
   translate: -50% -50%;
   transform: translateZ(12px) rotateX(calc(-1 * var(--orbit-tilt)));
   animation: none;
-  box-shadow: inset -8px -13px 23px #0b3c30, 0 0 34px #3ab98380;
 }
 
 .orbit-hero-center img {
