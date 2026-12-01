@@ -149,12 +149,13 @@
   height: 100%;
   border-radius: 50%;
   background:
-    radial-gradient(ellipse at 29% 18%, rgb(222 255 230 / 54%), transparent 30%),
-    radial-gradient(ellipse at 77% 91%, rgb(68 177 150 / 48%), transparent 32%),
-    radial-gradient(circle at 32% 25%, #53b085, #237b59 32%, #104f3e 57%, #082720 78%);
+    radial-gradient(ellipse at 31% 15%, rgb(236 255 245 / 72%), rgb(177 255 218 / 28%) 16%, transparent 36%),
+    radial-gradient(ellipse at 70% 93%, rgb(137 255 216 / 43%), transparent 32%),
+    radial-gradient(circle at 36% 29%, rgb(44 145 105 / 50%), rgb(20 98 75 / 32%) 52%, rgb(4 47 41 / 72%) 85%);
   box-shadow:
-    inset -7px -9px 16px rgb(2 25 20 / 55%),
-    2px 8px 19px rgb(1 19 16 / 67%),
+    inset 2px 2px 5px rgb(190 255 223 / 27%),
+    inset -5px -7px 10px rgb(3 39 33 / 45%),
+    2px 7px 17px rgb(1 19 16 / 52%),
     0 0 23px var(--orbit-aura, transparent);
   pointer-events: auto;
   animation: orbit-hero-face var(--orbit-period) linear infinite reverse;
