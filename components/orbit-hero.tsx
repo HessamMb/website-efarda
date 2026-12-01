@@ -16,25 +16,21 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
   const Arrow = english ? ArrowDownRight : ArrowDownLeft;
 
   return (
-    <section className="orbit-hero container" aria-labelledby="orbit-hero-title">
-      <div className="orbit-hero-copy">
-        <h1 id="orbit-hero-title">{english ? "Ertebat Farda Group" : "گروه ارتباط فردا"}</h1>
-        <p>
-          {english
-            ? "Discover our companies and their work across digital banking, payments and financial technology."
-            : "با شرکت‌های گروه و فعالیتشان در بانکداری دیجیتال، پرداخت و فناوری مالی آشنا شوید."}
-        </p>
-        <a className="orbit-hero-directory" href={companyHref(locale)}>
-          {english ? "Our companies" : "شرکت‌های ما"}
-          <Arrow size={18} aria-hidden="true" />
-        </a>
-      </div>
+    <section className="orbit-hero" aria-labelledby="orbit-hero-title">
+      <div className="orbit-hero-layout container">
+        <div className="orbit-hero-copy">
+          <h1 id="orbit-hero-title">{english ? "Ertebat Farda Group" : "گروه ارتباط فردا"}</h1>
+          <p>
+            {english
+              ? "Discover our companies and their work across digital banking, payments and financial technology."
+              : "با شرکت‌های گروه و فعالیتشان در بانکداری دیجیتال، پرداخت و فناوری مالی آشنا شوید."}
+          </p>
+          <a className="orbit-hero-directory" href={companyHref(locale)}>
+            {english ? "Our companies" : "شرکت‌های ما"}
+            <Arrow size={18} aria-hidden="true" />
+          </a>
+        </div>
 
-      <div className="orbit-hero-visual">
-        <label className="orbit-hero-pause">
-          <input type="checkbox" />
-          {english ? "Pause motion" : "توقف حرکت"}
-        </label>
         <div className="orbit-hero-stage" role="group" aria-label={english ? "Group companies diagram" : "منظومهٔ شرکت‌های گروه"}>
           <div className="orbit-hero-system">
             {tracks.map(({ name, entries, offset }) => (

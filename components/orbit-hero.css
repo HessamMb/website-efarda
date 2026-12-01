@@ -1,15 +1,15 @@
 .orbit-hero {
-  display: grid;
-  grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.5fr);
-  align-items: center;
   overflow: hidden;
-  margin-block: clamp(1rem, 3vw, 2.5rem);
-  border-radius: clamp(1rem, 3vw, 2rem);
-  padding-inline-start: clamp(1.25rem, 5vw, 4.5rem);
   color: #f3fff7;
   background:
     radial-gradient(ellipse at 50% 80%, #155745 0%, transparent 60%),
     linear-gradient(135deg, #092c25, #071e1b);
+}
+
+.orbit-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.5fr);
+  align-items: center;
 }
 
 .orbit-hero-copy {
@@ -49,51 +49,23 @@
   color: #0d3d2e;
 }
 
-.orbit-hero-visual {
-  position: relative;
-  min-width: 0;
-}
-
-.orbit-hero-pause {
-  position: absolute;
-  z-index: 2;
-  inset-block-end: 1rem;
-  inset-inline-end: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 36px;
-  padding-inline: 0.65rem;
-  border: 1px solid #638d7b;
-  border-radius: 0.45rem;
-  background: #0c3128;
-  color: #e2f7eb;
-  cursor: pointer;
-  font-size: 0.78rem;
-}
-
-.orbit-hero-pause input {
-  display: block;
-  accent-color: #139868;
-}
-
 .orbit-hero-stage {
   --orbit-tilt: 48deg;
   position: relative;
   display: grid;
+  min-width: 0;
   min-height: clamp(24rem, 42vw, 36rem);
   place-items: center;
   perspective: clamp(20rem, 54vw, 48rem);
   background: radial-gradient(ellipse at 50% 55%, rgb(61 173 126 / 26%), transparent 60%);
 }
 
-.orbit-hero-visual:has(.orbit-hero-pause input:checked) .orbit-hero-stage,
-.orbit-hero-stage:focus-within {
+.orbit-hero-stage:has(.orbit-hero-planet:focus-visible) {
   --orbit-play-state: paused;
 }
 
 @media (hover: hover) {
-  .orbit-hero-stage:hover {
+  .orbit-hero-stage:has(.orbit-hero-planet:hover) {
     --orbit-play-state: paused;
   }
 }
@@ -225,13 +197,12 @@
 }
 
 @media (max-width: 720px) {
-  .orbit-hero {
+  .orbit-hero-layout {
     grid-template-columns: minmax(0, 1fr);
-    padding-inline: 0;
   }
 
   .orbit-hero-copy {
-    padding: 1.5rem 1.25rem 0;
+    padding: 1.5rem 0 0;
   }
 
   .orbit-hero-stage {
@@ -245,5 +216,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .orbit-hero-stage { --orbit-play-state: paused; }
-  .orbit-hero-pause { display: none; }
 }
