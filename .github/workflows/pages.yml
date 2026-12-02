@@ -16,23 +16,48 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: main-site
+      - uses: actions/checkout@v4
+        with:
+          ref: demo/orbit-hero
+          path: orbit-demo
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --no-audit --no-fund
+          cache-dependency-path: |
+            main-site/package-lock.json
+            orbit-demo/package-lock.json
       - uses: actions/configure-pages@v5
-      - name: Build static site
-        run: npm run build
+      - name: Build main site
+        working-directory: main-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
         env:
           GITHUB_PAGES: "true"
           NEXT_TELEMETRY_DISABLED: "1"
+      - name: Build Orbit demo
+        working-directory: orbit-demo
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+        env:
+          GITHUB_PAGES: "true"
+          GITHUB_PAGES_BASE_PATH: /website-efarda/demo/orbit
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Add Orbit demo to the Pages artifact
+        run: |
+          mkdir -p main-site/out/demo
+          mv orbit-demo/out main-site/out/demo/orbit
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: out
+          path: main-site/out
 
   deploy:
     needs: build
