@@ -5,11 +5,10 @@ import Image from "next/image";
 import { companyHref } from "@/data/companies";
 import type { Locale } from "@/i18n/provider";
 import { planetLabels } from "./orbit-hero-labels";
-import { axes, createCamera, planets, rings, sceneHeight, sceneWidth, sparks } from "./orbit-hero-scene";
+import { axes, center, logoSizes, orbitPosition, planets, rings, sceneHeight, sceneWidth, sparks } from "./orbit-hero-scene";
 import "./orbit-hero.css";
 
 const logoPath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/home/orbit";
-const initialCamera = createCamera(0, 38);
 const pulses = [0, 2.3, 4.6];
 
 export default function OrbitHero({ locale }: { locale: Locale }) {
@@ -35,11 +34,12 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
     const scroller = viewport.current!;
     const scene = stage.current!;
     const planetElements = Array.from(scene.querySelectorAll<HTMLButtonElement>(".orbit-planet"));
-    const paths = Array.from(scene.querySelectorAll<SVGPathElement>(".orbit-ring"));
-    const axisElements = Array.from(scene.querySelectorAll<SVGLineElement>(".orbit-axis"));
+    const ringElements = Array.from(scene.querySelectorAll<SVGCircleElement>(".orbit-ring"));
+    const backdrop = scene.querySelector<SVGGElement>(".orbit-backdrop")!;
+    const connections = scene.querySelector<SVGGElement>(".orbit-links")!;
     const links = Array.from(scene.querySelectorAll<SVGLineElement>(".orbit-connection"));
     const dots = Array.from(scene.querySelectorAll<SVGCircleElement>(".orbit-spark"));
-    const pulseElements = Array.from(scene.querySelectorAll<SVGPathElement>(".orbit-pulse"));
+    const pulseElements = Array.from(scene.querySelectorAll<SVGCircleElement>(".orbit-pulse"));
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const resize = () => {
@@ -50,26 +50,26 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
     resize();
     scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
 
-    let targetYaw = 0;
-    let targetPitch = 38;
-    const rotate = (event: PointerEvent) => {
+    let targetX = 0;
+    let targetY = 0;
+    const movePointer = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
       const bounds = scroller.getBoundingClientRect();
-      targetYaw = ((event.clientX - bounds.left) / bounds.width - .5) * 9;
-      targetPitch = 38 - ((event.clientY - bounds.top) / bounds.height - .5) * 8;
+      targetX = ((event.clientX - bounds.left) / bounds.width - .5) * -14;
+      targetY = 0 - ((event.clientY - bounds.top) / bounds.height - .5) * 8;
     };
-    const resetCamera = () => {
-      targetYaw = 0;
-      targetPitch = 38;
+    const resetPointer = () => {
+      targetX = 0;
+      targetY = 0;
     };
-    scroller.addEventListener("pointermove", rotate);
-    scroller.addEventListener("pointerleave", resetCamera);
+    scroller.addEventListener("pointermove", movePointer);
+    scroller.addEventListener("pointerleave", resetPointer);
 
     let frame = 0;
     let previous = 0;
     let clock = 0;
-    let yaw = 0;
-    let pitch = 38;
+    let xOffset = 0;
+    let yOffset = 0;
     let lastActive: string | undefined;
     let lastPlaying: boolean | undefined;
     function draw(now: number) {
@@ -77,65 +77,50 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
       previous = now;
       const { motion, active } = settings.current;
       const playing = motion ?? !reducedMotion.matches;
-      const nextYaw = playing ? targetYaw + Math.sin(clock * .25) * 2.5 : yaw;
-      const nextPitch = playing ? targetPitch + Math.sin(clock * .19) * 1.5 : pitch;
-
       if (playing || active !== lastActive || playing !== lastPlaying) {
         lastActive = active;
         lastPlaying = playing;
-        if (playing) clock += delta * (active ? .12 : 1);
-        const easing = 1 - Math.exp(-delta * 4);
-        yaw += (nextYaw - yaw) * easing;
-        pitch += (nextPitch - pitch) * easing;
-        const camera = createCamera(yaw, pitch);
+        if (playing) {
+          clock += delta * (active ? .12 : 1);
+          const easing = 1 - Math.exp(-delta * 4);
+          xOffset += (targetX - xOffset) * easing;
+          yOffset += (targetY - yOffset) * easing;
+        }
+        backdrop.setAttribute("transform", `translate(${xOffset * 1.6} ${yOffset * 1.6})`);
+        connections.setAttribute("transform", `translate(${xOffset * .5} ${yOffset * .5})`);
         const positions = new Map(planets.map((planet) => [
-          planet.id, camera.position(planet, planet.angle + planet.speed * clock),
+          planet.id, orbitPosition(planet, planet.angle + planet.speed * clock),
         ]));
         const focused = planets.find(({ id }) => id === active);
-        const depthRanges = new Map<string, [number, number]>();
 
         rings.forEach((ring, index) => {
+          if (ring.offset === undefined) return;
           const phase = (ring.drift ?? 0) + clock * .15;
-          const offset = ring.offset ?? 0;
-          paths[index].setAttribute("d", camera.path(ring, offset * Math.cos(phase), offset * Math.sin(phase)));
+          ringElements[index].setAttribute("cx", String(ring.center.x + ring.offset * Math.cos(phase)));
+          ringElements[index].setAttribute("cy", String(ring.center.y + ring.offset * Math.sin(phase)));
         });
-        axes.forEach(([start, end], index) => setLine(axisElements[index], camera.project(start), camera.project(end)));
         sparks.forEach((spark, index) => {
-          const { x, y, scale } = camera.position(spark, spark.angle + spark.speed * clock);
+          const { x, y } = orbitPosition(spark, spark.angle + spark.speed * clock);
           dots[index].setAttribute("cx", String(x));
           dots[index].setAttribute("cy", String(y));
-          dots[index].setAttribute("r", String(3 * scale));
         });
         pulses.forEach((offset, index) => {
           const phase = ((clock + offset) % 7) / 7;
-          pulseElements[index].setAttribute("d", camera.path({ ...planets[0], radius: 60 + 430 * phase }));
+          pulseElements[index].setAttribute("r", String(120 + 328 * phase));
           pulseElements[index].style.opacity = String(playing ? .55 * (1 - phase) * Math.min(1, clock / 2) : 0);
         });
 
         planets.forEach((planet, index) => {
-          const { id, parent, size, nearSize, focusSize } = planet;
+          const { id, parent } = planet;
           const position = positions.get(id)!;
-          let depthFactor = 1;
-          if (nearSize) {
-            const key = `${parent}-${planet.radius}`;
-            let range = depthRanges.get(key);
-            if (!range) {
-              const depths = Array.from({ length: 24 }, (_, i) => camera.position(planet, i * 15).depth);
-              range = [Math.min(...depths), Math.max(...depths)];
-              depthRanges.set(key, range);
-            }
-            depthFactor = Math.max(0, Math.min(1, (position.depth - range[0]) / (range[1] - range[0])));
-          }
-          const visible = !focused || id === active || parent === active || id === focused.parent || id === "parent";
-          const diameter = nearSize ? size + (nearSize - size) * depthFactor : size;
-          const magnification = id === active ? (focusSize ? Math.max(1, focusSize / diameter) : 1.28) : 1;
+          const visible = !focused || id === active || parent === active || id === focused.parent;
+          const magnification = id === active ? 1.55 : focused && visible ? 1.1 : 1;
           const button = planetElements[index];
-          button.style.left = `${position.x}px`;
-          button.style.top = `${position.y}px`;
-          button.style.setProperty("--diameter", `${diameter}px`);
+          button.style.left = `${position.x + xOffset * .5}px`;
+          button.style.top = `${position.y + yOffset * .5}px`;
           button.style.setProperty("--magnification", String(magnification));
-          button.style.opacity = String((visible ? 1 : .16) * (nearSize ? .4 + .6 * depthFactor : 1));
-          button.style.zIndex = String(id === active ? 5000 : id === "parent" ? 1000 : Math.round(1000 + position.depth * 2));
+          button.style.opacity = visible ? "1" : ".16";
+          button.style.zIndex = id === active ? "2" : "auto";
           if (parent && (parent === active || (id === active && parent !== "parent"))) {
             setLine(links[index], positions.get(parent)!, position);
             links[index].style.opacity = ".85";
@@ -159,8 +144,8 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
       visibility.disconnect();
       resizeObserver.disconnect();
       cancelAnimationFrame(frame);
-      scroller.removeEventListener("pointermove", rotate);
-      scroller.removeEventListener("pointerleave", resetCamera);
+      scroller.removeEventListener("pointermove", movePointer);
+      scroller.removeEventListener("pointerleave", resetPointer);
     };
   }, []);
 
@@ -184,34 +169,41 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
             : <><span>منظومهٔ</span> ارتباط فردا</>}
           <i aria-hidden="true">_</i>
         </h1>
-        <p>{english ? "Group structure · 3D" : "ساختار گروه · سه‌بعدی"}</p>
+        <p>{english ? "Group structure" : "ساختار گروه"}</p>
       </div>
 
       <div className="orbit-viewport" ref={viewport} dir="ltr" onClick={clearFocus}>
         <div className="orbit-frame">
           <div className="orbit-scene" ref={stage} role="group" aria-label={english ? "Group orbit diagram" : "نمودار مداری گروه"}>
             <svg viewBox={`0 0 ${sceneWidth} ${sceneHeight}`} aria-hidden="true">
-              {axes.map(([start, end], index) => {
-                const a = initialCamera.project(start);
-                const b = initialCamera.project(end);
-                return <line className="orbit-axis" key={index} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
-              })}
-              {rings.map((ring, index) => (
-                <path className="orbit-ring" key={index} data-strong={ring.strong} d={initialCamera.path(ring)} />
-              ))}
-              {pulses.map((offset) => <path className="orbit-pulse" key={offset} />)}
-              {sparks.map((_, index) => <circle className="orbit-spark" key={index} />)}
-              {planets.map(({ id }) => <line className="orbit-connection" key={id} />)}
+              <g className="orbit-backdrop">
+                {axes.map(([a, b], index) => (
+                  <line className="orbit-axis" key={index} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
+                ))}
+                {rings.map(({ center, radius, opacity, width }, index) => (
+                  <circle className="orbit-ring" key={index} cx={center.x} cy={center.y} r={radius} strokeOpacity={opacity} strokeWidth={width ?? 1} />
+                ))}
+                {pulses.map((offset) => <circle className="orbit-pulse" key={offset} cx={center.x} cy={center.y} />)}
+                {sparks.map((spark, index) => {
+                  const { x, y } = orbitPosition(spark, spark.angle);
+                  return <circle className="orbit-spark" key={index} cx={x} cy={y} r={3} />;
+                })}
+              </g>
+              <g className="orbit-links">
+                {planets.map(({ id }) => <line className="orbit-connection" key={id} />)}
+              </g>
             </svg>
             {planets.map((planet) => {
-              const { x, y } = initialCamera.position(planet, planet.angle);
+              const { x, y } = orbitPosition(planet, planet.angle);
+              const [width, height] = logoSizes[planet.id];
               return (
                 <button
                   className="orbit-planet"
                   key={planet.id}
                   type="button"
                   data-center={planet.id === "parent"}
-                  style={{ left: x, top: y, "--diameter": `${planet.size}px` } as CSSProperties}
+                  data-highlight={!planet.parent || planet.parent === "parent"}
+                  style={{ left: x, top: y, "--logo-width": `${width}px` } as CSSProperties}
                   aria-label={label(planet.id)}
                   aria-pressed={selected === planet.id}
                   onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(planet.id); }}
@@ -224,7 +216,7 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
                     setSelected((id) => id === planet.id ? undefined : planet.id);
                   }}
                 >
-                  <Image src={`${logoPath}/${planet.id}.png`} alt="" width={104} height={64} unoptimized />
+                  <Image src={`${logoPath}/${planet.id}.png`} alt="" width={Math.round(width)} height={Math.round(height)} unoptimized />
                 </button>
               );
             })}
