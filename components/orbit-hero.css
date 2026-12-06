@@ -37,21 +37,18 @@
 
 .orbit-viewport {
   max-inline-size: 100%;
-  overflow: auto hidden;
+  overflow: clip;
 }
 
 .orbit-frame {
   position: relative;
   width: clamp(680px, 100%, 1700px);
-  aspect-ratio: 2146 / 1198;
   margin-inline: auto;
   overflow: hidden;
 }
 
 .orbit-scene {
   position: absolute;
-  width: 2146px;
-  height: 1198px;
   transform: scale(var(--scene-scale, .32));
   transform-origin: top left;
 }
@@ -145,8 +142,10 @@
 .orbit-hero :is(button, a):focus-visible { outline: 2px solid var(--orbit-fg); outline-offset: 4px; }
 .orbit-caption { margin: 0; text-align: center; }
 .orbit-caption a { color: inherit; text-decoration: underline; }
-.orbit-touch-hint, .orbit-play, .orbit-pause[data-motion="false"] { display: none; }
-.orbit-play[data-motion="false"] { display: inline; }
+.orbit-mobile { display: none; }
+.orbit-diagram { position: relative; }
+.orbit-desktop .orbit-caption { position: absolute; inset-inline: 0; bottom: 0; font-size: .75rem; pointer-events: none; }
+.orbit-caption a { pointer-events: auto; }
 
 @media (min-width: 900px) {
   .orbit-frame { width: clamp(680px, calc((100svh - 13.75rem) * 1.79), min(100%, 1700px)); }
@@ -154,12 +153,13 @@
 
 @media (max-width: 679px) {
   .orbit-hero-footer { grid-template-columns: 1fr; }
-  .orbit-caption { min-height: 1.4em; text-align: start; }
-  .orbit-touch-hint { display: block; margin: 0; }
+  .orbit-desktop { display: none; }
+  .orbit-mobile { display: grid; gap: 1rem; }
+  .orbit-mobile .orbit-frame { width: min(100%, 32rem); }
+  .orbit-mobile .orbit-scene { transform: scale(var(--scene-scale, 0)); }
+  .orbit-mobile .orbit-caption { min-height: 1.5em; font-size: .875rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .orbit-hero, .orbit-planet { transition: none; }
-  .orbit-pause:not([data-motion]) { display: none; }
-  .orbit-play:not([data-motion]) { display: inline; }
 }
