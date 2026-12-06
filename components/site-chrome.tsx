@@ -22,10 +22,13 @@ import {
 } from "lucide-react";
 import { LinkArrow } from "@/components/home-ui";
 import { companies, companyHref } from "@/data/companies";
-import { LanguageSwitch } from "@/i18n/provider";
 
 const assetPath = (path: string) =>
   `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
+export function aboutHref(locale: "fa" | "en") {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${locale === "en" ? "/en" : ""}/about/`;
+}
 
 export function QuickLinks({
   footer = false,
@@ -110,11 +113,13 @@ export function SiteHeader({
   languagePath,
   companyGroup = false,
   companySlug,
+  aboutPage = false,
 }: {
   homeHref?: string;
   languagePath?: string;
   companyGroup?: boolean;
   companySlug?: string;
+  aboutPage?: boolean;
 }) {
   const { t: translate, i18n } = useTranslation();
   const locale = i18n.language === "en" ? "en" : "fa";
@@ -123,19 +128,6 @@ export function SiteHeader({
   const [companiesOpen, setCompaniesOpen] = useState(false);
   return (
     <>
-      <div id="top" className="topbar">
-        <div className="container">
-          <div className="top-links">
-            <a href={`${homeHref}#about`}>{translate("nav.about")}</a>
-            <a href={`${homeHref}#contact`}>{translate("nav.careers")}</a>
-            <a href={`${homeHref}#contact`}>{translate("nav.contact")}</a>
-          </div>
-          <div className="language">
-            <a href="#footer">{translate("nav.quickAccess")}</a>
-            <LanguageSwitch path={languagePath} />
-          </div>
-        </div>
-      </div>
       <header className="site-header">
         <div className="container header-main">
           <a href={homeHref || "#top"} aria-label={translate("a11y.home")}>
@@ -243,6 +235,9 @@ export function SiteHeader({
               </li>
             </ul>
           </div>
+          <a href={aboutHref(locale)} aria-current={aboutPage ? "page" : undefined}>
+            {translate("nav.aboutUs")}
+          </a>
           <a href={`${homeHref}#contact`}>{translate("nav.getInTouch")}</a>
         </nav>
       </header>

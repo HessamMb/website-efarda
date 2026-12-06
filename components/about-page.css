@@ -1,0 +1,423 @@
+/* About page — scoped styles for components/about-page.tsx.
+   Palette and primitives come from the shared design tokens.
+   Breakpoints follow the site tiers: 1099 (tablet), 900 (stack), 599 (mobile). */
+
+.about-page .cp-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 0 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.about-page .cp-crumbs a {
+  color: inherit;
+  transition: color 0.2s;
+}
+.about-page .cp-crumbs a:hover {
+  color: var(--brand-primary);
+}
+.about-page .cp-crumbs [aria-current="page"] {
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+.about-page .cp-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+  padding: 26px 0 78px;
+}
+.about-page .cp-hero h1 {
+  margin: 14px 0 18px;
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--brand-deep);
+}
+.about-page .cp-hero p {
+  max-width: 52ch;
+  font-size: 14px;
+}
+.about-page .cp-hero .button {
+  margin-top: 28px;
+}
+.about-page .cp-hero-media,
+.about-page .cp-careers-media {
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 24px 48px -32px rgba(16, 63, 50, 0.45);
+}
+.about-page .cp-hero-media {
+  aspect-ratio: 4 / 3;
+}
+.about-page .cp-careers-media {
+  aspect-ratio: 16 / 10;
+}
+.about-page .cp-hero-media .photo,
+.about-page .cp-careers-media .photo {
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.about-page .cp-hero-media:hover .photo,
+.about-page .cp-careers-media:hover .photo {
+  transform: scale(1.045);
+}
+
+.about-page .cp-story {
+  background: var(--surface-mint);
+  padding: 74px 0;
+}
+.about-page .cp-story-inner {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 56px;
+  align-items: center;
+}
+.about-page h2 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.7;
+  color: var(--brand-deep);
+}
+.about-page .cp-story p {
+  margin-top: 16px;
+  max-width: 64ch;
+  font-size: 13px;
+}
+.about-page .cp-stat {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 230px;
+  padding: 36px 32px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--brand-deep);
+  color: #fff;
+}
+.about-page .cp-stat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% -12%, rgba(255, 255, 255, 0.14), transparent 62%);
+  pointer-events: none;
+}
+.about-page .cp-stat strong {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.about-page .cp-stat span {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.about-page .cp-stat small {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--text-inverse-muted);
+}
+
+.about-page .cp-values {
+  padding: 82px 0;
+}
+.about-page .cp-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.about-page .cp-value-grid,
+.about-page .cp-solution-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+.about-page .cp-value {
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--surface-subtle);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.about-page .cp-value:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-soft);
+  box-shadow: 0 22px 40px -30px rgba(16, 63, 50, 0.4);
+}
+.about-page .cp-value-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+.about-page .cp-value h3 {
+  margin: 10px 0 8px;
+  font-size: 18px;
+}
+.about-page .cp-value p {
+  font-size: 13px;
+}
+
+.about-page .cp-solutions {
+  background: var(--brand-deep);
+  padding: 82px 0;
+  color: #fff;
+}
+.about-page .cp-solutions .eyebrow {
+  color: var(--accent-soft);
+}
+.about-page .cp-solutions h2 {
+  margin-top: 10px;
+  color: #fff;
+}
+.about-page .cp-solutions .cp-sub {
+  color: var(--text-inverse-muted);
+}
+.about-page .cp-solution {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid var(--overlay-footer-divider);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.35s,
+    background 0.35s;
+}
+.about-page .cp-solution:hover {
+  transform: translateY(-5px);
+  border-color: rgba(183, 221, 198, 0.55);
+  background: rgba(255, 255, 255, 0.04);
+}
+.about-page .cp-solution h3 {
+  font-size: 18px;
+  color: #fff;
+}
+.about-page .cp-solution p {
+  margin: 10px 0 20px;
+  font-size: 13px;
+  color: var(--text-inverse-muted);
+}
+.about-page .cp-solution .arrow-link {
+  margin-top: auto;
+  color: var(--accent-soft);
+  font-size: 13px;
+  transition: color 0.2s, gap 0.2s;
+}
+.about-page .cp-solution .arrow-link:hover {
+  color: #fff;
+  gap: 22px;
+}
+
+.about-page .cp-careers {
+  background: var(--surface-mint);
+  padding: 74px 0;
+}
+.about-page .cp-careers-inner {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 56px;
+  align-items: center;
+}
+.about-page .cp-careers h2 {
+  margin-top: 10px;
+}
+.about-page .cp-careers p {
+  margin-top: 14px;
+  max-width: 56ch;
+  font-size: 13px;
+}
+.about-page .cp-careers-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 26px;
+}
+.about-page .cp-careers-links .arrow-link {
+  font-size: 13px;
+  transition: gap 0.2s;
+}
+.about-page .cp-careers-links .arrow-link:hover {
+  gap: 22px;
+}
+
+.about-page .cp-hero > *,
+.about-page .cp-story-inner > *,
+.about-page .cp-careers-inner > * {
+  min-width: 0;
+}
+
+/* Staged entrance reveals */
+.about-page .cp-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.about-page .cp-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Scrollbar in the page's own palette */
+html:has(.about-page) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-primary) var(--surface-mint);
+}
+html:has(.about-page)::-webkit-scrollbar {
+  width: 10px;
+}
+html:has(.about-page)::-webkit-scrollbar-track {
+  background: var(--surface-mint);
+}
+html:has(.about-page)::-webkit-scrollbar-thumb {
+  background: var(--brand-primary);
+  border-radius: 8px;
+  border: 2px solid var(--surface-mint);
+}
+html:has(.about-page)::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-deep);
+}
+
+/* Tablet — aligns with the site's 600–1099 tier */
+@media (max-width: 1099px) {
+  .about-page .cp-hero {
+    gap: 40px;
+    padding-bottom: 64px;
+  }
+  .about-page .cp-story-inner {
+    grid-template-columns: 1fr 280px;
+    gap: 40px;
+  }
+  .about-page .cp-careers-inner {
+    grid-template-columns: 1fr 320px;
+    gap: 40px;
+  }
+  .about-page .cp-value-grid,
+  .about-page .cp-solution-grid {
+    gap: 16px;
+  }
+  .about-page .cp-value,
+  .about-page .cp-solution {
+    padding: 22px;
+  }
+  .about-page .cp-values,
+  .about-page .cp-solutions {
+    padding: 64px 0;
+  }
+  .about-page .cp-story,
+  .about-page .cp-careers {
+    padding: 60px 0;
+  }
+}
+
+/* Small tablet / large phone — stack the two-column bands */
+@media (max-width: 900px) {
+  .about-page .cp-hero,
+  .about-page .cp-story-inner,
+  .about-page .cp-careers-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .about-page .cp-hero {
+    padding: 18px 0 56px;
+  }
+  .about-page .cp-hero-media {
+    aspect-ratio: 16 / 10;
+  }
+  .about-page .cp-stat {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 24px;
+    align-items: center;
+    min-height: 0;
+    padding: 28px;
+  }
+  .about-page .cp-stat strong {
+    grid-row: 1 / 3;
+    font-size: 48px;
+  }
+  .about-page .cp-stat span {
+    margin-top: 0;
+  }
+  .about-page .cp-stat small {
+    margin-top: 4px;
+  }
+  .about-page .cp-value-grid,
+  .about-page .cp-solution-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-page .cp-careers-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Mobile — aligns with the site's 599 tier */
+@media (max-width: 599px) {
+  .about-page .cp-crumbs {
+    padding: 16px 0 2px;
+  }
+  .about-page .cp-hero {
+    gap: 26px;
+    padding: 14px 0 44px;
+  }
+  .about-page .cp-hero h1 {
+    margin: 10px 0 14px;
+    font-size: clamp(26px, 7.4vw, 34px);
+  }
+  .about-page .cp-hero .button {
+    width: 100%;
+    margin-top: 22px;
+  }
+  .about-page .cp-hero-media {
+    aspect-ratio: 4 / 3;
+  }
+  .about-page .cp-story,
+  .about-page .cp-careers {
+    padding: 44px 0;
+  }
+  .about-page .cp-values,
+  .about-page .cp-solutions {
+    padding: 48px 0;
+  }
+  .about-page h2 {
+    font-size: 22px;
+  }
+  .about-page .cp-stat {
+    padding: 22px;
+    column-gap: 18px;
+  }
+  .about-page .cp-stat strong {
+    font-size: 40px;
+  }
+  .about-page .cp-value-grid,
+  .about-page .cp-solution-grid {
+    margin-top: 28px;
+  }
+  .about-page .cp-careers-links {
+    gap: 18px;
+    margin-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .cp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .about-page .cp-hero-media .photo,
+  .about-page .cp-careers-media .photo,
+  .about-page .cp-value,
+  .about-page .cp-solution {
+    transition: none;
+  }
+}
