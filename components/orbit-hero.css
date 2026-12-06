@@ -154,12 +154,65 @@
 @media (max-width: 679px) {
   .orbit-hero-footer { grid-template-columns: 1fr; }
   .orbit-desktop { display: none; }
-  .orbit-mobile { display: grid; gap: 1rem; }
-  .orbit-mobile .orbit-frame { width: min(100%, 32rem); }
+  .orbit-mobile {
+    --orbit-stage-height: 86svh;
+    display: block;
+    height: calc(var(--orbit-stage-height) + var(--orbit-steps) * 54svh);
+  }
+  .orbit-mobile-stage {
+    position: sticky;
+    top: 0;
+    height: var(--orbit-stage-height);
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-items: start;
+    padding-block: max(1.25rem, env(safe-area-inset-top)) 1rem;
+    overflow: clip;
+  }
+  .orbit-mobile-progress {
+    display: flex;
+    justify-content: center;
+    gap: .35rem;
+  }
+  .orbit-mobile-progress span {
+    width: .4rem;
+    height: .4rem;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: .35;
+    transition: width .3s, opacity .3s;
+  }
+  .orbit-mobile-progress span[data-current="true"] {
+    width: 1.3rem;
+    opacity: 1;
+  }
+  .orbit-mobile-name {
+    margin: .5rem 0 0;
+    text-align: center;
+    font-size: .875rem;
+  }
+  .orbit-mobile-panels { position: relative; align-self: stretch; }
+  .orbit-mobile-panel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    opacity: 0;
+    transform: translateY(1.75rem) scale(.96);
+    pointer-events: none;
+    transition: opacity .32s ease, transform .42s ease;
+  }
+  .orbit-mobile-panel[data-position="before"] { transform: translateY(-1.75rem) scale(.96); }
+  .orbit-mobile-panel[data-position="current"] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .orbit-mobile .orbit-frame { width: min(100%, 32rem, calc(var(--orbit-stage-height) - 7rem)); }
   .orbit-mobile .orbit-scene { transform: scale(var(--scene-scale, 0)); }
-  .orbit-mobile .orbit-caption { min-height: 1.5em; font-size: .875rem; }
+  .orbit-mobile .orbit-caption { min-height: 1.7em; font-size: .875rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbit-hero, .orbit-planet { transition: none; }
+  .orbit-hero, .orbit-planet, .orbit-mobile-panel, .orbit-mobile-progress span { transition: none; }
 }

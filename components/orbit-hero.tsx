@@ -21,11 +21,7 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
       <div className="orbit-desktop">
         <OrbitDiagram diagram={desktopDiagram} locale={locale} />
       </div>
-      <div className="orbit-mobile">
-        {mobileDiagrams.map((diagram) => (
-          <OrbitDiagram key={diagram.id} diagram={diagram} locale={locale} hub={diagram.id} />
-        ))}
-      </div>
+      <MobileOrbitStory locale={locale} />
       <div className="orbit-hero-footer">
         <div className="orbit-controls">
           <button
@@ -41,7 +37,76 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
   );
 }
 
-function OrbitDiagram({ diagram, locale, hub }: { diagram: typeof desktopDiagram; locale: Locale; hub?: string }) {
+function MobileOrbitStory({ locale }: { locale: Locale }) {
+  const track = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(0);
+  const last = mobileDiagrams.length - 1;
+
+  useEffect(() => {
+    const runway = track.current!;
+    const frame = stage.current!;
+    let pending = 0;
+
+    function update() {
+      pending = 0;
+      const bounds = runway.getBoundingClientRect();
+      const travel = bounds.height - frame.offsetHeight;
+      if (travel <= 0) return;
+      setCurrent(Math.max(0, Math.min(last, Math.round(-bounds.top / travel * last))));
+    }
+
+    function schedule() {
+      if (!pending) pending = requestAnimationFrame(update);
+    }
+
+    const resize = new ResizeObserver(schedule);
+    resize.observe(runway);
+    window.addEventListener("scroll", schedule, { passive: true });
+    schedule();
+    return () => {
+      resize.disconnect();
+      cancelAnimationFrame(pending);
+      window.removeEventListener("scroll", schedule);
+    };
+  }, [last]);
+
+  const name = planetLabels[mobileDiagrams[current].id][locale === "en" ? 1 : 0];
+
+  return (
+    <div className="orbit-mobile" ref={track} style={{ "--orbit-steps": last } as CSSProperties}>
+      <div className="orbit-mobile-stage" ref={stage}>
+        <div className="orbit-mobile-progress" aria-hidden="true">
+          {mobileDiagrams.map(({ id }, index) => (
+            <span key={id} data-current={index === current} />
+          ))}
+        </div>
+        <p className="orbit-mobile-name">{name}</p>
+        <div className="orbit-mobile-panels">
+          {mobileDiagrams.map((diagram, index) => (
+            <div
+              key={diagram.id}
+              className="orbit-mobile-panel"
+              data-position={index === current ? "current" : index < current ? "before" : "after"}
+              inert={index !== current}
+            >
+              <OrbitDiagram diagram={diagram} locale={locale} hub={diagram.id} enabled={index === current} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function OrbitDiagram({
+  diagram, locale, hub, enabled = true,
+}: {
+  diagram: typeof desktopDiagram;
+  locale: Locale;
+  hub?: string;
+  enabled?: boolean;
+}) {
   const { width, height, origin, planets, rings, axes, showPulses } = diagram;
   const english = locale === "en";
   const viewport = useRef<HTMLDivElement>(null);
@@ -58,6 +123,7 @@ function OrbitDiagram({ diagram, locale, hub }: { diagram: typeof desktopDiagram
   }, [active]);
 
   useEffect(() => {
+    if (!enabled) return;
     const scroller = viewport.current!;
     const scene = stage.current!;
     const planetElements = Array.from(scene.querySelectorAll<HTMLButtonElement>(".orbit-planet"));
@@ -175,7 +241,7 @@ function OrbitDiagram({ diagram, locale, hub }: { diagram: typeof desktopDiagram
       scroller.removeEventListener("pointermove", movePointer);
       scroller.removeEventListener("pointerleave", resetPointer);
     };
-  }, [hub, origin, planets, rings, width]);
+  }, [enabled, hub, origin, planets, rings, width]);
 
   function clearFocus() {
     setSelected(undefined);
