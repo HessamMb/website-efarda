@@ -1,11 +1,11 @@
 .orbit-hero {
-  --orbit-bg: #fff;
-  --orbit-fg: #16835b;
+  --orbit-bg: #16835b;
+  --orbit-fg: #fff;
   --orbit-node: #fff;
   --orbit-highlight: #fff;
-  --orbit-shade: #cfeadd;
-  --orbit-shadow: rgb(22 131 91 / 30%);
-  --orbit-logo-filter: none;
+  --orbit-shade: #d9eee4;
+  --orbit-shadow: rgb(5 60 40 / 45%);
+  --orbit-logo-filter: brightness(0) invert(1);
   position: relative;
   isolation: isolate;
   background: var(--orbit-bg);
