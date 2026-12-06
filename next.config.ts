@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const githubPages = process.env.GITHUB_PAGES === "true";
-const basePath = githubPages ? "/website-efarda" : "";
+const basePath = githubPages ? (process.env.GITHUB_PAGES_BASE_PATH ?? "/website-efarda") : "";
 
 const nextConfig: NextConfig = {
   ...(githubPages ? { output: "export", trailingSlash: true } : {}),
