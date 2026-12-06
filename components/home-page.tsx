@@ -71,7 +71,6 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
     <>
       <SiteHeader />
       <main>
-        {/* <NewsHero posts={news} /> */}
         <OrbitHero locale={locale} />
         <section className="quick-band">
           <div className="container">

@@ -162,15 +162,7 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
       aria-labelledby="orbit-hero-title"
       onKeyDown={(event) => { if (event.key === "Escape") clearFocus(); }}
     >
-      <div className="orbit-hero-heading">
-        <h1 id="orbit-hero-title">
-          {english
-            ? <>Ertebat Farda <span>System</span></>
-            : <><span>منظومهٔ</span> ارتباط فردا</>}
-          <i aria-hidden="true">_</i>
-        </h1>
-        <p>{english ? "Group structure" : "ساختار گروه"}</p>
-      </div>
+      <h1 id="orbit-hero-title" className="sr-only">{english ? "Ertebat Farda" : "ارتباط فردا"}</h1>
 
       <div className="orbit-viewport" ref={viewport} dir="ltr" onClick={clearFocus}>
         <div className="orbit-frame">
