@@ -114,3 +114,21 @@ export const logoSizes: Record<string, [number, number]> = {
   petcard: [104, 50.9],
   parent: [270, 73.2],
 };
+
+export const desktopDiagram = {
+  width: sceneWidth, height: sceneHeight, origin: { x: 0, y: 0 }, planets, rings, axes, showPulses: true,
+};
+
+export const mobileDiagrams = [
+  { id: "parent", center, extent: 510 },
+  ...clusters.map((cluster) => ({ ...cluster, extent: cluster.radius * .92 + 105 })),
+].map(({ id, center, extent }) => ({
+  id,
+  width: extent * 2,
+  height: extent * 2,
+  origin: { x: center.x - extent, y: center.y - extent },
+  planets: planets.filter((planet) => planet.id === id || planet.parent === id),
+  rings: rings.filter((ring) => ring.center === center),
+  axes: [] as typeof axes,
+  showPulses: id === "parent",
+}));

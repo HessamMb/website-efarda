@@ -1869,6 +1869,7 @@ html[dir="ltr"] .values strong {
     font-size: 13px;
   }
   .news-pagination {
+    flex-wrap: wrap;
     gap: 10px;
   }
   .news-pagination-arrows {
