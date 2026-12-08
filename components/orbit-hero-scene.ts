@@ -80,41 +80,6 @@ export function orbitPosition({ center, radius }: Orbit, angle: number): Point {
   return { x: center.x + radius * Math.cos(radians), y: center.y + radius * Math.sin(radians) };
 }
 
-export const logoSizes: Record<string, [number, number]> = {
-  cards: [83.2, 64],
-  atm: [47.8, 64],
-  pos: [34.9, 64],
-  gateway: [65.4, 64],
-  paydar: [104, 27.5],
-  wealth: [104, 29.3],
-  neobank: [65.5, 64],
-  bahin: [104, 27.5],
-  irancard: [104, 55.7],
-  finotech: [104, 31.1],
-  peyda: [104, 41.2],
-  hamrah: [65.3, 64],
-  bamdad: [104, 27.5],
-  nedaye: [104, 55.2],
-  block: [104, 45.9],
-  damavand: [104, 47.2],
-  sagal: [104, 43.6],
-  lendo: [98.1, 64],
-  infon: [104, 29.5],
-  razi: [42.7, 64],
-  timcheh: [104, 33.2],
-  finnova: [104, 25.3],
-  fmart: [104, 55.8],
-  uniti: [104, 40.8],
-  bugdasht: [104, 33.5],
-  vandar: [104, 21.8],
-  otaghak: [104, 39.1],
-  qesta: [104, 34.4],
-  novaran: [104, 62.1],
-  chooket: [44.8, 64],
-  petcard: [104, 50.9],
-  parent: [270, 73.2],
-};
-
 export const desktopDiagram = {
   width: sceneWidth, height: sceneHeight, origin: { x: 0, y: 0 }, planets, rings, axes, showPulses: true,
 };
