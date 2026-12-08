@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { companyHref } from "@/data/companies";
 import type { Locale } from "@/i18n/provider";
 import { planetLabels } from "./orbit-hero-labels";
-import { center, desktopDiagram, mobileDiagrams, orbitPosition, sparks } from "./orbit-hero-scene";
+import { center, desktopDiagram, orbitPosition, sparks } from "./orbit-hero-scene";
 import "./orbit-hero.css";
 
 const logoPath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/home/orbit";
@@ -18,8 +18,7 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
   return (
     <section className="orbit-hero" data-theme={theme} aria-labelledby="orbit-hero-title">
       <h1 id="orbit-hero-title" className="sr-only">{english ? "Ertebat Farda" : "ارتباط فردا"}</h1>
-      <DesktopOrbitStory locale={locale} />
-      <MobileOrbitStory locale={locale} />
+      <OrbitStage locale={locale} />
       <div className="orbit-hero-footer">
         <div className="orbit-controls">
           <button
@@ -35,41 +34,6 @@ export default function OrbitHero({ locale }: { locale: Locale }) {
   );
 }
 
-function useOrbitScroll(onProgress: (progress: number, frame: HTMLDivElement) => void) {
-  const track = useRef<HTMLDivElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const runway = track.current!;
-    const frame = stage.current!;
-    let pending = 0;
-
-    function update() {
-      pending = 0;
-      const bounds = runway.getBoundingClientRect();
-      const travel = bounds.height - frame.offsetHeight;
-      if (travel <= 0) return;
-      onProgress(Math.max(0, Math.min(1, -bounds.top / travel)), frame);
-    }
-
-    function schedule() {
-      if (!pending) pending = requestAnimationFrame(update);
-    }
-
-    const resize = new ResizeObserver(schedule);
-    resize.observe(runway);
-    window.addEventListener("scroll", schedule, { passive: true });
-    schedule();
-    return () => {
-      resize.disconnect();
-      cancelAnimationFrame(pending);
-      window.removeEventListener("scroll", schedule);
-    };
-  }, [onProgress]);
-
-  return { track, stage };
-}
-
 function OrbitIntro({ locale, visible, onContinue }: { locale: Locale; visible: boolean; onContinue: () => void }) {
   const english = locale === "en";
   return (
@@ -81,21 +45,14 @@ function OrbitIntro({ locale, visible, onContinue }: { locale: Locale; visible: 
         </p>
       </div>
       <button
-        className="orbit-intro-scroll"
+        className="orbit-intro-trigger"
         type="button"
-        aria-label={english ? "Explore the group" : "مشاهدهٔ منظومهٔ گروه"}
         onClick={onContinue}
-      />
+      >
+        {english ? "Explore the group" : "مشاهدهٔ منظومه"}
+      </button>
     </div>
   );
-}
-
-function scrollToOrbit(track: HTMLDivElement, stage: HTMLDivElement, fraction = 1) {
-  const bounds = track.getBoundingClientRect();
-  window.scrollBy({
-    top: bounds.top + (bounds.height - stage.offsetHeight) * fraction,
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-  });
 }
 
 function smooth(value: number) {
@@ -103,83 +60,67 @@ function smooth(value: number) {
   return t * t * (3 - 2 * t);
 }
 
-function DesktopOrbitStory({ locale }: { locale: Locale }) {
+const automaticStartDelay = 2600;
+const introDuration = 4000;
+
+function OrbitStage({ locale }: { locale: Locale }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const [started, setStarted] = useState(false);
   const [revealed, setRevealed] = useState(false);
-  const [introVisible, setIntroVisible] = useState(true);
-  const updateDesktop = useCallback((progress: number, frame: HTMLDivElement) => {
-    const zoomIn = smooth(progress / .225);
-    const zoomOut = smooth((progress - .225) / .775);
-    frame.style.setProperty("--orbit-camera-x", `${-12 * (1 - zoomIn)}%`);
-    frame.style.setProperty("--orbit-camera-scale", String(1.24 + .04 * zoomIn - .28 * zoomOut));
-    frame.style.setProperty("--orbit-intro-opacity", String(1 - smooth(progress / .2)));
-    frame.style.setProperty("--orbit-reveal", String(zoomOut));
-    setIntroVisible(progress < .2);
-    setRevealed(progress >= .985);
-  }, []);
-  const { track, stage } = useOrbitScroll(updateDesktop);
+
+  useEffect(() => {
+    if (started) return;
+    let timer = 0;
+    const visibility = new IntersectionObserver(([entry]) => {
+      window.clearTimeout(timer);
+      if (entry.isIntersecting) {
+        timer = window.setTimeout(() => setStarted(true), automaticStartDelay);
+      }
+    }, { threshold: .15 });
+    visibility.observe(stage.current!);
+
+    return () => {
+      visibility.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [started]);
+
+  useEffect(() => {
+    if (!started) return;
+    const scene = stage.current!;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let began: number | undefined;
+    let frame = 0;
+
+    function draw(now: number) {
+      began ??= now;
+      const progress = reducedMotion.matches ? 1 : Math.min(1, (now - began) / introDuration);
+      scene.style.setProperty("--orbit-zoom-in", String(smooth(progress / .225)));
+      scene.style.setProperty("--orbit-zoom-out", String(smooth((progress - .225) / .775)));
+      scene.style.setProperty("--orbit-intro-opacity", String(1 - smooth(progress / .2)));
+      if (progress === 1) {
+        setRevealed(true);
+      } else {
+        frame = requestAnimationFrame(draw);
+      }
+    }
+
+    frame = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(frame);
+  }, [started]);
 
   return (
-    <div className="orbit-desktop" ref={track}>
-      <div className="orbit-desktop-stage" ref={stage}>
-        <div className="orbit-camera" inert={!revealed}>
-          <OrbitDiagram diagram={desktopDiagram} locale={locale} />
-        </div>
-        <OrbitIntro locale={locale} visible={introVisible} onContinue={() => scrollToOrbit(track.current!, stage.current!)} />
+    <div className="orbit-stage" ref={stage}>
+      <div className="orbit-camera" inert={!revealed}>
+        <OrbitDiagram locale={locale} />
       </div>
+      {!revealed && <OrbitIntro locale={locale} visible={!started} onContinue={() => setStarted(true)} />}
     </div>
   );
 }
 
-function MobileOrbitStory({ locale }: { locale: Locale }) {
-  const [step, setStep] = useState(0);
-  const last = mobileDiagrams.length;
-  const current = Math.max(0, step - 1);
-  const updateMobile = useCallback((progress: number, frame: HTMLDivElement) => {
-    const intro = smooth(progress * last * 1.8);
-    frame.style.setProperty("--orbit-intro-opacity", String(1 - intro));
-    frame.style.setProperty("--orbit-mobile-intro", String(intro));
-    frame.style.setProperty("--orbit-reveal", String(intro));
-    setStep(Math.round(progress * last));
-  }, [last]);
-  const { track, stage } = useOrbitScroll(updateMobile);
-
-  const name = planetLabels[mobileDiagrams[current].id][locale === "en" ? 1 : 0];
-
-  return (
-    <div className="orbit-mobile" ref={track} style={{ "--orbit-steps": last } as CSSProperties}>
-      <div className="orbit-mobile-stage" ref={stage} data-intro={step === 0}>
-        <div className="orbit-mobile-progress" aria-hidden="true">
-          {mobileDiagrams.map(({ id }, index) => (
-            <span key={id} data-current={index === current} />
-          ))}
-        </div>
-        <p className="orbit-mobile-name">{name}</p>
-        <div className="orbit-mobile-panels">
-          {mobileDiagrams.map((diagram, index) => (
-            <div
-              key={diagram.id}
-              className="orbit-mobile-panel"
-              data-position={index === current ? "current" : index < current ? "before" : "after"}
-              inert={index !== current || step === 0}
-            >
-              <OrbitDiagram diagram={diagram} locale={locale} hub={diagram.id} enabled={index === current} />
-            </div>
-          ))}
-        </div>
-        <OrbitIntro locale={locale} visible={step === 0} onContinue={() => scrollToOrbit(track.current!, stage.current!, 1 / last)} />
-      </div>
-    </div>
-  );
-}
-
-function OrbitDiagram({
-  diagram, locale, hub, enabled = true,
-}: {
-  diagram: typeof desktopDiagram;
-  locale: Locale;
-  hub?: string;
-  enabled?: boolean;
-}) {
+function OrbitDiagram({ locale }: { locale: Locale }) {
+  const diagram = desktopDiagram;
   const { width, height, origin, planets, rings, axes, showPulses } = diagram;
   const english = locale === "en";
   const viewport = useRef<HTMLDivElement>(null);
@@ -196,7 +137,6 @@ function OrbitDiagram({
   }, [active]);
 
   useEffect(() => {
-    if (!enabled) return;
     const scroller = viewport.current!;
     const scene = stage.current!;
     const planetElements = Array.from(scene.querySelectorAll<HTMLButtonElement>(".orbit-planet"));
@@ -218,7 +158,7 @@ function OrbitDiagram({
     let targetX = 0;
     let targetY = 0;
     const movePointer = (event: PointerEvent) => {
-      if (hub || event.pointerType !== "mouse") return;
+      if (event.pointerType !== "mouse") return;
       const bounds = scroller.getBoundingClientRect();
       targetX = ((event.clientX - bounds.left) / bounds.width - .5) * -14;
       targetY = 0 - ((event.clientY - bounds.top) / bounds.height - .5) * 8;
@@ -314,7 +254,7 @@ function OrbitDiagram({
       scroller.removeEventListener("pointermove", movePointer);
       scroller.removeEventListener("pointerleave", resetPointer);
     };
-  }, [enabled, hub, origin, planets, rings, width]);
+  }, [origin, planets, rings, width]);
 
   function clearFocus() {
     setSelected(undefined);
@@ -330,7 +270,7 @@ function OrbitDiagram({
             ref={stage}
             style={{ width, height }}
             role="group"
-            aria-label={hub ? label(hub) : english ? "Group orbit diagram" : "نمودار مداری گروه"}
+            aria-label={english ? "Group orbit diagram" : "نمودار مداری گروه"}
           >
             <svg viewBox={`${origin.x} ${origin.y} ${width} ${height}`} aria-hidden="true">
               <g className="orbit-backdrop">
