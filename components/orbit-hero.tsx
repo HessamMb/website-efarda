@@ -13,28 +13,16 @@ const pulses = [0, 2.3, 4.6];
 
 export default function OrbitHero({ locale }: { locale: Locale }) {
   const english = locale === "en";
-  const [theme, setTheme] = useState<"light" | "dark">();
 
   return (
-    <section className="orbit-hero" data-theme={theme} aria-labelledby="orbit-hero-title">
+    <section className="orbit-hero" aria-labelledby="orbit-hero-title">
       <h1 id="orbit-hero-title" className="sr-only">{english ? "Ertebat Farda" : "ارتباط فردا"}</h1>
       <OrbitStage locale={locale} />
-      <div className="orbit-hero-footer">
-        <div className="orbit-controls">
-          <button
-            type="button"
-            onClick={() => setTheme((value) => (value ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark" ? "light" : "dark")}
-          >
-            {english ? "Dark / light" : "تیره / روشن"}
-          </button>
-          <a href={companyHref(locale)}>{english ? "Our companies" : "شرکت‌های ما"}</a>
-        </div>
-      </div>
     </section>
   );
 }
 
-function OrbitIntro({ locale, visible, onContinue }: { locale: Locale; visible: boolean; onContinue: () => void }) {
+function OrbitIntro({ locale, visible }: { locale: Locale; visible: boolean }) {
   const english = locale === "en";
   return (
     <div className="orbit-intro" inert={!visible}>
@@ -44,13 +32,6 @@ function OrbitIntro({ locale, visible, onContinue }: { locale: Locale; visible: 
           {english ? <>15 years of connection,<br />looking ahead</> : <>۱۵ سال ارتباط،<br />رو به فردا</>}
         </p>
       </div>
-      <button
-        className="orbit-intro-trigger"
-        type="button"
-        onClick={onContinue}
-      >
-        {english ? "Explore the group" : "مشاهدهٔ منظومه"}
-      </button>
     </div>
   );
 }
@@ -114,7 +95,7 @@ function OrbitStage({ locale }: { locale: Locale }) {
       <div className="orbit-camera" inert={!revealed}>
         <OrbitDiagram locale={locale} />
       </div>
-      {!revealed && <OrbitIntro locale={locale} visible={!started} onContinue={() => setStarted(true)} />}
+      {!revealed && <OrbitIntro locale={locale} visible={!started} />}
     </div>
   );
 }
