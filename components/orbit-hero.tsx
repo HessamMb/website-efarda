@@ -110,7 +110,7 @@ function DesktopOrbitStory({ locale }: { locale: Locale }) {
     const zoomIn = smooth(progress / .225);
     const zoomOut = smooth((progress - .225) / .775);
     frame.style.setProperty("--orbit-camera-x", `${-12 * (1 - zoomIn)}%`);
-    frame.style.setProperty("--orbit-camera-scale", String(1.52 + .13 * zoomIn - .65 * zoomOut));
+    frame.style.setProperty("--orbit-camera-scale", String(1.24 + .04 * zoomIn - .28 * zoomOut));
     frame.style.setProperty("--orbit-intro-opacity", String(1 - smooth(progress / .2)));
     frame.style.setProperty("--orbit-reveal", String(zoomOut));
     setIntroVisible(progress < .2);

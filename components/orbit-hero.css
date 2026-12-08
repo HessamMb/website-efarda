@@ -100,7 +100,7 @@
 }
 
 .orbit-camera {
-  transform: translateX(var(--orbit-camera-x, -12%)) scale(var(--orbit-camera-scale, 1.52));
+  transform: translateX(var(--orbit-camera-x, -12%)) scale(var(--orbit-camera-scale, 1.24));
 }
 
 .orbit-desktop .orbit-frame {
