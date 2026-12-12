@@ -5,7 +5,7 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { LocaleProvider, type Locale } from "@/i18n/provider";
 import { LinkArrow } from "@/components/home-ui";
-import { ContactSection, QuickLinks, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { ContactSection, /* QuickLinks, */ SiteFooter, SiteHeader } from "@/components/site-chrome";
 import OrbitHero from "@/components/orbit-hero";
 import JournalSection from "@/components/journal/journal-section";
 import {
@@ -72,11 +72,11 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
       <SiteHeader />
       <main>
         <OrbitHero locale={locale} />
-        <section className="quick-band">
+        {/* <section className="quick-band">
           <div className="container">
             <QuickLinks />
           </div>
-        </section>
+        </section> */}
         <section id="products" className="products container section">
           <div className="section-heading">
             <h2>{translate("products.title")}</h2>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import {
@@ -114,7 +114,7 @@ export function QuickLinks({
 }
 export function SiteHeader({
   homeHref = "",
-  languagePath,
+  // languagePath,
   companyGroup = false,
   companySlug,
   aboutPage = false,
@@ -130,11 +130,29 @@ export function SiteHeader({
   const { t: translate, i18n } = useTranslation();
   const locale = i18n.language === "en" ? "en" : "fa";
   const companiesMenuId = useId();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateHeader = () => setScrolled(window.scrollY > 0);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
+
+  const [hash, setHash] = useState("");
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
+
+  const homeSection = homeHref ? null : hash === "#products" || hash === "#solutions" ? hash : "#top";
   const [menu, setMenu] = useState(false);
   const [companiesOpen, setCompaniesOpen] = useState(false);
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" data-scrolled={scrolled}>
         <div className="container header-main">
           <a href={homeHref || "#top"} aria-label={translate("a11y.home")}>
             <Image
@@ -156,9 +174,9 @@ export function SiteHeader({
                 <Search size={19} />
               </button>
             </form>
-            <LinkArrow href={`${homeHref}#products`} className="button">
+            {/* <LinkArrow href={`${homeHref}#products`} className="button">
               {translate("nav.ourProducts")}
-            </LinkArrow>
+            </LinkArrow> */}
           </div>
           <button
             className="mobile-toggle"
@@ -184,21 +202,9 @@ export function SiteHeader({
             }
           }}
         >
-          <a href={homeHref || "#top"} className="selected">{translate("nav.home")}</a>
-          <a href={`${homeHref}#products`}>
-            {translate("nav.products")}
-            <ChevronDown size={13} />
-          </a>
-          <a href={`${homeHref}#solutions`}>
-            {translate("nav.solutions")}
-            <ChevronDown size={13} />
-          </a>
-          <a href={`${homeHref}#contact`}>{translate("nav.partnership")}</a>
-          <a
-            href={`${homeHref}#journal`}
-            aria-current={languagePath && !companyGroup ? "location" : undefined}
-          >
-            {translate("nav.journal")}
+          <a href={homeHref || "#top"} aria-current={homeSection === "#top" ? "page" : undefined}>{translate("nav.home")}</a>
+          <a href={aboutHref(locale)} aria-current={aboutPage ? "page" : undefined}>
+            {translate("nav.aboutUs")}
           </a>
           <div
             className="company-menu"
@@ -215,7 +221,7 @@ export function SiteHeader({
             <button
               type="button"
               className="company-menu-trigger"
-              data-active={companyGroup}
+              data-active={companyGroup || companiesOpen}
               aria-expanded={companiesOpen}
               aria-controls={companiesMenuId}
               onClick={() => setCompaniesOpen(!companiesOpen)}
@@ -241,9 +247,21 @@ export function SiteHeader({
               </li>
             </ul>
           </div>
-          <a href={aboutHref(locale)} aria-current={aboutPage ? "page" : undefined}>
-            {translate("nav.aboutUs")}
+          <a href={`${homeHref}#products`} aria-current={homeSection === "#products" ? "location" : undefined}>
+            {translate("nav.products")}
+            <ChevronDown size={13} />
           </a>
+          <a href={`${homeHref}#solutions`} aria-current={homeSection === "#solutions" ? "location" : undefined}>
+            {translate("nav.solutions")}
+            <ChevronDown size={13} />
+          </a>
+          {/* <a href={`${homeHref}#contact`}>{translate("nav.partnership")}</a> */}
+          {/* <a
+            href={`${homeHref}#journal`}
+            aria-current={languagePath && !companyGroup ? "location" : undefined}
+          >
+            {translate("nav.journal")}
+          </a> */}
           <a href={contactHref(locale)} aria-current={contactPage ? "page" : undefined}>
             {translate("nav.contactUs")}
           </a>
