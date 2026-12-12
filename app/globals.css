@@ -175,7 +175,7 @@ small {
 .navigation a {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 4px;
 }
 .navigation a:first-child {
   color: var(--green);
