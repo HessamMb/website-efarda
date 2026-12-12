@@ -30,6 +30,10 @@ export function aboutHref(locale: "fa" | "en") {
   return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${locale === "en" ? "/en" : ""}/about/`;
 }
 
+export function contactHref(locale: "fa" | "en") {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${locale === "en" ? "/en" : ""}/contact/`;
+}
+
 export function QuickLinks({
   footer = false,
   homeHref = "",
@@ -114,12 +118,14 @@ export function SiteHeader({
   companyGroup = false,
   companySlug,
   aboutPage = false,
+  contactPage = false,
 }: {
   homeHref?: string;
   languagePath?: string;
   companyGroup?: boolean;
   companySlug?: string;
   aboutPage?: boolean;
+  contactPage?: boolean;
 }) {
   const { t: translate, i18n } = useTranslation();
   const locale = i18n.language === "en" ? "en" : "fa";
@@ -178,7 +184,7 @@ export function SiteHeader({
             }
           }}
         >
-          <a href={homeHref || "#top"}>{translate("nav.home")}</a>
+          <a href={homeHref || "#top"} className="selected">{translate("nav.home")}</a>
           <a href={`${homeHref}#products`}>
             {translate("nav.products")}
             <ChevronDown size={13} />
@@ -238,7 +244,9 @@ export function SiteHeader({
           <a href={aboutHref(locale)} aria-current={aboutPage ? "page" : undefined}>
             {translate("nav.aboutUs")}
           </a>
-          <a href={`${homeHref}#contact`}>{translate("nav.getInTouch")}</a>
+          <a href={contactHref(locale)} aria-current={contactPage ? "page" : undefined}>
+            {translate("nav.contactUs")}
+          </a>
         </nav>
       </header>
     </>

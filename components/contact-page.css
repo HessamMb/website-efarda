@@ -1,0 +1,409 @@
+/* Contact page — scoped styles for components/contact-page.tsx.
+   Palette and primitives come from the shared design tokens.
+   Breakpoints follow the site tiers: 1099 (tablet), 900 (stack), 599 (mobile). */
+
+.contact-page .ct-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 0 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.contact-page .ct-crumbs a {
+  color: inherit;
+  transition: color 0.2s;
+}
+.contact-page .ct-crumbs a:hover {
+  color: var(--brand-primary);
+}
+.contact-page .ct-crumbs [aria-current="page"] {
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+/* Hero — full-width mint band */
+.contact-page .ct-hero {
+  background: var(--surface-mint);
+  padding: 56px 0 64px;
+}
+.contact-page .ct-hero h1 {
+  margin: 14px 0 18px;
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--brand-deep);
+}
+.contact-page .ct-hero p {
+  max-width: 60ch;
+  font-size: 14px;
+}
+
+/* Topic cards */
+.contact-page .ct-topics {
+  padding: 56px 0;
+}
+.contact-page .ct-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.contact-page .ct-topic {
+  padding: 32px 28px;
+  border-radius: 12px;
+  border: 1px solid var(--border-default);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.contact-page .ct-topic:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-soft);
+  box-shadow: 0 20px 40px -28px rgba(16, 63, 50, 0.35);
+}
+.contact-page .ct-topic h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand-deep);
+  margin: 0 0 10px;
+}
+.contact-page .ct-topic p {
+  font-size: 13px;
+  flex: 1;
+  margin-bottom: 20px;
+}
+.contact-page .ct-topic .arrow-link {
+  font-size: 13px;
+  transition: gap 0.2s;
+}
+.contact-page .ct-topic .arrow-link:hover {
+  gap: 22px;
+}
+
+/* Form section — 2-column: form + dark info panel */
+.contact-page .ct-form-section {
+  padding: 56px 0 72px;
+}
+.contact-page .ct-form-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: start;
+}
+.contact-page .ct-form h2 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.7;
+  color: var(--brand-deep);
+  margin: 0 0 8px;
+}
+.contact-page .ct-form > p {
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+.contact-page .ct-form form {
+  display: grid;
+  gap: 20px;
+}
+.contact-page .ct-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.contact-page .ct-field {
+  display: grid;
+  gap: 6px;
+}
+.contact-page .ct-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand-deep);
+}
+.contact-page .ct-field label::after {
+  content: " *";
+  color: var(--brand-primary);
+}
+.contact-page .ct-field input,
+.contact-page .ct-field select,
+.contact-page .ct-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  color: var(--brand-deep);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.contact-page .ct-field input::placeholder,
+.contact-page .ct-field textarea::placeholder {
+  color: var(--text-secondary);
+}
+.contact-page .ct-field input:focus,
+.contact-page .ct-field select:focus,
+.contact-page .ct-field textarea:focus {
+  border-color: var(--brand-primary);
+}
+.contact-page .ct-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.contact-page .ct-field-full {
+  grid-column: 1 / -1;
+}
+.contact-page .ct-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.contact-page .ct-privacy input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--brand-primary);
+  flex-shrink: 0;
+}
+.contact-page .ct-form .button {
+  justify-self: start;
+  min-width: 180px;
+}
+.contact-page .ct-form .button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Dark info panel */
+.contact-page .ct-info {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 32px;
+  border-radius: 12px;
+  background: var(--brand-deep);
+  color: #fff;
+}
+.contact-page .ct-info::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% -12%, rgba(255, 255, 255, 0.1), transparent 62%);
+  pointer-events: none;
+}
+.contact-page .ct-info h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 24px;
+  color: #fff;
+}
+.contact-page .ct-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  gap: 18px;
+}
+.contact-page .ct-info li {
+  display: grid;
+  gap: 4px;
+}
+.contact-page .ct-info li strong {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-inverse-muted);
+  text-transform: none;
+}
+.contact-page .ct-info li span {
+  font-size: 13px;
+  color: #fff;
+  line-height: 1.7;
+}
+.contact-page .ct-info small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-inverse-muted);
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+/* FAQ band */
+.contact-page .ct-faq {
+  background: var(--surface-mint);
+  padding: 56px 0 64px;
+}
+.contact-page .ct-faq h2 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.7;
+  color: var(--brand-deep);
+  margin: 0 0 10px;
+}
+.contact-page .ct-faq p {
+  font-size: 13px;
+  max-width: 60ch;
+  margin-bottom: 22px;
+}
+.contact-page .ct-faq-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+.contact-page .ct-faq-links .arrow-link {
+  font-size: 13px;
+  transition: gap 0.2s;
+}
+.contact-page .ct-faq-links .arrow-link:hover {
+  gap: 22px;
+}
+
+/* Grid children min-width */
+.contact-page .ct-form-inner > *,
+.contact-page .ct-topic-grid > * {
+  min-width: 0;
+}
+
+/* Staged entrance reveals */
+.contact-page .ct-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.contact-page .ct-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Scrollbar in the page's own palette */
+html:has(.contact-page) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-primary) var(--surface-mint);
+}
+html:has(.contact-page)::-webkit-scrollbar {
+  width: 10px;
+}
+html:has(.contact-page)::-webkit-scrollbar-track {
+  background: var(--surface-mint);
+}
+html:has(.contact-page)::-webkit-scrollbar-thumb {
+  background: var(--brand-primary);
+  border-radius: 8px;
+  border: 2px solid var(--surface-mint);
+}
+html:has(.contact-page)::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-deep);
+}
+
+/* Tablet — aligns with the site's 600–1099 tier */
+@media (max-width: 1099px) {
+  .contact-page .ct-hero {
+    padding: 44px 0 52px;
+  }
+  .contact-page .ct-topics {
+    padding: 44px 0;
+  }
+  .contact-page .ct-topic-grid {
+    gap: 16px;
+  }
+  .contact-page .ct-topic {
+    padding: 24px 22px;
+  }
+  .contact-page .ct-form-section {
+    padding: 44px 0 56px;
+  }
+  .contact-page .ct-form-inner {
+    gap: 36px;
+  }
+  .contact-page .ct-faq {
+    padding: 44px 0 52px;
+  }
+}
+
+/* Small tablet / large phone — stack the two-column bands */
+@media (max-width: 900px) {
+  .contact-page .ct-topic-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-page .ct-form-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .contact-page .ct-info {
+    order: -1;
+  }
+}
+
+/* Mobile — aligns with the site's 599 tier */
+@media (max-width: 599px) {
+  .contact-page .ct-crumbs {
+    padding: 16px 0 2px;
+  }
+  .contact-page .ct-hero {
+    padding: 36px 0 44px;
+  }
+  .contact-page .ct-hero h1 {
+    font-size: clamp(24px, 7vw, 32px);
+    margin: 10px 0 14px;
+  }
+  .contact-page .ct-topics {
+    padding: 36px 0;
+  }
+  .contact-page .ct-topic-grid {
+    gap: 14px;
+  }
+  .contact-page .ct-topic {
+    padding: 22px 20px;
+  }
+  .contact-page .ct-topic h3 {
+    font-size: 16px;
+  }
+  .contact-page .ct-form-section {
+    padding: 36px 0 44px;
+  }
+  .contact-page .ct-form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .contact-page .ct-form h2 {
+    font-size: 22px;
+  }
+  .contact-page .ct-form .button {
+    width: 100%;
+    min-width: 0;
+  }
+  .contact-page .ct-info {
+    padding: 28px 24px;
+  }
+  .contact-page .ct-info h2 {
+    font-size: 18px;
+  }
+  .contact-page .ct-faq {
+    padding: 36px 0 44px;
+  }
+  .contact-page .ct-faq h2 {
+    font-size: 22px;
+  }
+  .contact-page .ct-faq-links {
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-page .ct-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .contact-page .ct-topic {
+    transition: none;
+  }
+}
