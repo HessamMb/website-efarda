@@ -152,9 +152,21 @@ small {
   display: flex;
   width: 280px;
   height: 40px;
-  border: 1px solid #dce8df;
+  background-color: rgb(255 255 255 / 90%);
+  border: 1px solid var(--text-secondary);
   border-radius: 6px;
   padding: 0 14px;
+}
+.header-actions form:hover {
+  border-color: var(--brand-deep);
+}
+.header-actions form:focus-within {
+  background-color: var(--surface);
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgb(22 131 91 / 18%);
+}
+.header-actions input::placeholder {
+  color: var(--text-primary);
 }
 .header-actions input {
   width: 100%;
