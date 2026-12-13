@@ -39,7 +39,7 @@ function Archive({ locale, posts }: Props) {
   const term = normalize(query);
   const matches = posts.filter(({ content }) =>
     (!category || content.categoryKey === category) &&
-    (!term || [content.title, content.excerpt].some(text => normalize(text).includes(term)))
+    (!term || normalize(content.title).includes(term))
   );
   const pages = Math.ceil(matches.length / pageSize);
   const number = new Intl.NumberFormat(locale);
