@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import CompanyMap, { companyNumber } from "./company-map";
@@ -50,10 +51,27 @@ const portraitsByPage: Record<number, number[]> = {
   9: [],
 };
 
-export async function CompanyProfile({
-  locale,
-  params,
-}: CompanyRouteProps & { locale: Locale }) {
+type CompanyProfileProps = CompanyRouteProps & { locale: Locale };
+
+export function CompanyProfile(props: CompanyProfileProps) {
+  return (
+    <Suspense
+      fallback={
+        <main className="container company-page">
+          <p role="status">
+            {props.locale === "en"
+              ? "Loading company profile…"
+              : "در حال بارگذاری اطلاعات شرکت…"}
+          </p>
+        </main>
+      }
+    >
+      <CompanyProfileContent {...props} />
+    </Suspense>
+  );
+}
+
+async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
   const company = await getCompany({ params });
   const english = locale === "en";
   const homeHref =
