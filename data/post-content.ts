@@ -21,6 +21,7 @@ export type PostContent = {
   excerpt: string;
   categoryKey: string;
   images: CoverImage[];
+  videoSrc?: string;
   blocks: PostBlock[];
   sourceUrl?: string;
   sourceIsProfile?: boolean;
@@ -44,8 +45,10 @@ export function isPostSlug(value: string) {
 }
 
 export type NewsCard = {
+  archiveUrl?: string;
+  publishedAt?: number | null;
   slug: string;
-  content: Pick<PostContent, "title" | "excerpt" | "categoryKey" | "images">;
+  content: Pick<PostContent, "title" | "excerpt" | "categoryKey" | "images" | "videoSrc">;
 };
 
 export type PublishedPost = {

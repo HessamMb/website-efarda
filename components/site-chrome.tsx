@@ -114,7 +114,7 @@ export function QuickLinks({
 }
 export function SiteHeader({
   homeHref = "",
-  // languagePath,
+  newsPage = false,
   companyGroup = false,
   companySlug,
   aboutPage = false,
@@ -122,6 +122,7 @@ export function SiteHeader({
 }: {
   homeHref?: string;
   languagePath?: string;
+  newsPage?: boolean;
   companyGroup?: boolean;
   companySlug?: string;
   aboutPage?: boolean;
@@ -256,12 +257,9 @@ export function SiteHeader({
             <ChevronDown size={13} />
           </a>
           {/* <a href={`${homeHref}#contact`}>{translate("nav.partnership")}</a> */}
-          {/* <a
-            href={`${homeHref}#journal`}
-            aria-current={languagePath && !companyGroup ? "location" : undefined}
-          >
-            {translate("nav.journal")}
-          </a> */}
+          <a href={assetPath(locale === "en" ? "/en/news/" : "/news/")} aria-current={newsPage ? "page" : undefined}>
+            {translate("nav.news")}
+          </a>
           <a href={contactHref(locale)} aria-current={contactPage ? "page" : undefined}>
             {translate("nav.contactUs")}
           </a>

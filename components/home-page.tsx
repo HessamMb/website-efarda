@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { LocaleProvider, type Locale } from "@/i18n/provider";
 import { LinkArrow } from "@/components/home-ui";
 import { ContactSection, /* QuickLinks, */ SiteFooter, SiteHeader } from "@/components/site-chrome";
+import HomeStats from "./home-stats";
 import OrbitHero from "@/components/orbit-hero";
 import JournalSection from "@/components/journal/journal-section";
 import {
@@ -226,6 +227,7 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
             <div className="about-motto">{translate("about.motto")}</div>
           </div>
         </section>
+        <HomeStats locale={locale} />
         <section id="faq" className="faq container section">
           <div className="faq-intro">
             <MessagesSquare size={30} strokeWidth={1.3} />

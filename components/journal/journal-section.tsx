@@ -2,6 +2,7 @@
 import type { NewsCard } from "@/data/post-content";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Photo, LinkArrow } from "@/components/home-ui";
 import NewsCarousel from "./news-carousel";
@@ -16,24 +17,10 @@ export default function JournalSection({ news }: { news: NewsCard[] }) {
           <span className="eyebrow">{translate("journal.eyebrow")}</span>
           <h2>{translate("journal.title")}</h2>
         </div>
-        <button
-          className="arrow-link"
-          onClick={() => {
-            setTab(0);
-            document
-              .getElementById("reading")
-              ?.scrollIntoView({
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-                  .matches
-                  ? "auto"
-                  : "smooth",
-                block: "nearest",
-              });
-          }}
-        >
+        <Link className="arrow-link" href={i18n.language === "en" ? "/en/news/" : "/news/"}>
           {translate("journal.all")}
           <ArrowLeft size={19} />
-        </button>
+        </Link>
       </div>
       <div
         className="tabs"

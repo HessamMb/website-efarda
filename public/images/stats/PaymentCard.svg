@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="15" viewBox="0 0 20 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="payment-card">
+<path id="Vector" d="M2.75 0.75H17.25C18.3546 0.75 19.25 1.64543 19.25 2.75V12.25C19.25 13.3546 18.3546 14.25 17.25 14.25H2.75C1.64543 14.25 0.75 13.3546 0.75 12.25V2.75C0.75 1.64543 1.64543 0.75 2.75 0.75Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#16835B"/>
+<path id="Vector_2" d="M0.75 5H19.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#16835B"/>
+<path id="Vector_3" d="M4 10H6.5M9 10H11.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#16835B"/>
+</g>
+</svg>

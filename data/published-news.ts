@@ -46,6 +46,7 @@ function publishedNews(locale: Locale): PublishedPost[] {
         categoryKey: post.categoryKey,
         blocks: post.paragraphs[locale].map((text) => ({ kind: "paragraph", text })),
         images: post.images.map(({ alt, ...image }) => ({ ...image, alt: alt[locale] })),
+        videoSrc: post.videoSrc,
         sourceUrl: post.sourceUrl,
         sourceIsProfile: post.sourceIsProfile,
         imageNote: post.imageNote?.[locale],
@@ -88,8 +89,9 @@ const newsByCompany = {
   segal: [],
 } satisfies Record<(typeof companies)[number]["slug"], string[]>;
 
-function toNewsCard({ slug, content: { title, excerpt, categoryKey, images } }: PublishedPost): NewsCard {
-  return { slug, content: { title, excerpt, categoryKey, images } };
+function toNewsCard({ slug, publishedAt, content }: PublishedPost): NewsCard {
+  const { title, excerpt, categoryKey, images, videoSrc } = content;
+  return { slug, publishedAt, content: { title, excerpt, categoryKey, images, videoSrc } };
 }
 
 export function getNewsCards(locale: Locale, exclude?: string): NewsCard[] {
@@ -108,4 +110,26 @@ export function getPublishedPost(locale: Locale, slug: string) {
 
 export function newsStaticParams() {
   return posts.fa.map(({ slug }) => ({ id: slug }));
+}
+
+// Some legacy stories have only a translated summary and an original source.
+// Keep them out of carousels and detail routes that require a complete post.
+export function getArchiveCards(locale: Locale): NewsCard[] {
+  const cards = getNewsCards(locale);
+  const published = new Set(cards.map(card => card.slug));
+  for (const article of archive) {
+    if (published.has(article.slug) || article.publishSourceLink === false) continue;
+    cards.push({
+      slug: article.slug,
+      archiveUrl: article.sourceUrl,
+      publishedAt: archiveDate(article.sourceUrl),
+      content: {
+        title: article.title[locale],
+        excerpt: article.excerpt[locale],
+        categoryKey: `news.category.${article.category}`,
+        images: [],
+      },
+    });
+  }
+  return cards.sort((a, b) => (b.publishedAt ?? 0) - (a.publishedAt ?? 0));
 }

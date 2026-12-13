@@ -65,7 +65,7 @@ export default function NewsDetail({ post, related }: { post: PublishedPost; rel
           <nav className="news-breadcrumb" aria-label={t("news.breadcrumb")}>
             <Link href={home}>{t("nav.home")}</Link>
             <span aria-hidden="true">/</span>
-            <Link href={home + "#journal"}>{t("nav.journal")}</Link>
+            <Link href={home + "news/"}>{t("nav.news")}</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{category}</span>
           </nav>

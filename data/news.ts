@@ -15,6 +15,7 @@ export type NewsPost = {
   excerpt: Localized<string>;
   paragraphs: Localized<string[]>;
   images: NewsImage[];
+  videoSrc?: string;
   sourceUrl: string;
   sourceIsProfile?: boolean;
   imageNote?: Localized<string>;
