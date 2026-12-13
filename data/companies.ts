@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/provider";
 
 export const companies = [
   {
-    slug: "ertebat-farda", page: 3, logo: "orbit-center",
+    slug: "ertebat-farda", page: 3, website: "https://www.efarda.ir/", logo: "orbit-center",
     name: { fa: "ارتباط فردا", en: "Ertebat Farda" },
     description: {
       fa: "ارتباط فردا در حوزهٔ تجارت الکترونیکی و فناوری مالی فعالیت می‌کند. گروه با توسعهٔ محصولات و زیرساخت‌های پرداخت و بانکداری دیجیتال، به بانک‌ها، کسب‌وکارها و مشتریان خدمات می‌دهد.",
@@ -10,7 +10,7 @@ export const companies = [
     },
   },
   {
-    slug: "behin-farda", page: 4, logo: "planet-behin-farda",
+    slug: "behin-farda", page: 4, website: "https://behinfarda.ir/", logo: "planet-behin-farda",
     name: { fa: "بهین فردا", en: "Behin Farda" },
     description: {
       fa: "توسعه فناوران بهین فردا در حوزهٔ خدمات دیجیتال بانکی و وفادارسازی مشتریان فعالیت می‌کند. ایران‌کارت از محصولات این شرکت است.",
@@ -18,7 +18,7 @@ export const companies = [
     },
   },
   {
-    slug: "pipa", page: 5, logo: "planet-pipa",
+    slug: "pipa", page: 5, website: "https://payda.ir/", logo: "planet-pipa",
     name: { fa: "فناوری همراه پیدا", en: "Pipa" },
     description: {
       fa: "فناوری همراه پیدا شرکت توسعه‌دهندهٔ همراه‌کارت است. همراه‌کارت خدمات پرداخت روزمره، از جمله انتقال وجه و پرداخت قبض را در موبایل ارائه می‌کند.",
@@ -26,7 +26,7 @@ export const companies = [
     },
   },
   {
-    slug: "finnova", page: 6, logo: "planet-finnova",
+    slug: "finnova", page: 6, website: "https://finnova.ir/", logo: "planet-finnova",
     name: { fa: "فینووا", en: "Finnova" },
     description: {
       fa: "فینووا در حوزهٔ نوآوری و سرمایه‌گذاری گروه ارتباط فردا فعالیت می‌کند و از کسب‌وکارهای نوپا و راهکارهای تازه در صنعت مالی حمایت می‌کند.",
@@ -34,7 +34,7 @@ export const companies = [
     },
   },
   {
-    slug: "finnotech", page: 7, logo: "planet-finnotech",
+    slug: "finnotech", page: 7, website: "https://finnotech.ir/", logo: "planet-finnotech",
     name: { fa: "فینوتک", en: "Finnotech" },
     description: {
       fa: "فینوتک پلتفرم بانکداری باز گروه ارتباط فرداست. این پلتفرم به کسب‌وکارها امکان می‌دهد خدمات بانکی و مالی را از طریق API در محصولات خود به کار بگیرند.",
@@ -42,7 +42,7 @@ export const companies = [
     },
   },
   {
-    slug: "bamdad-roshan", page: 8, logo: "planet-bamdad-roshan",
+    slug: "bamdad-roshan", page: 8, website: "https://e-bamdad.ir/", logo: "planet-bamdad-roshan",
     name: { fa: "بامداد روشن", en: "Bamdad Roshan" },
     description: {
       fa: "بامداد روشن فردای آینده در تولید، توسعه و پشتیبانی تجهیزات پرداخت الکترونیکی فعالیت می‌کند. دستگاه‌های کارت‌خوان و خدمات پشتیبانی خودپرداز از حوزه‌های فعالیت این شرکت‌اند.",
@@ -50,7 +50,7 @@ export const companies = [
     },
   },
   {
-    slug: "segal", page: 9, logo: "planet-segal",
+    slug: "segal", page: 9, website: "https://segalitp.com/", logo: "planet-segal",
     name: { fa: "سگال", en: "Segal" },
     description: {
       fa: "پیشگامان فناوری اطلاعات سگال از شرکت‌های گروه ارتباط فرداست و در زمینهٔ راهکارهای نرم‌افزاری بازار سرمایه، از جمله سامانه‌های معاملات آنلاین، فعالیت می‌کند.",
