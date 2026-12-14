@@ -87,6 +87,8 @@ const newsByCompany = {
   finnotech: ["finotech-performance-review"],
   "bamdad-roshan": ["bamdad-roshan-ceo", "bamdad-roshan-performance-review"],
   segal: [],
+  "razi-insurance": [],
+  infono: [],
 } satisfies Record<(typeof companies)[number]["slug"], string[]>;
 
 function toNewsCard({ slug, publishedAt, content }: PublishedPost): NewsCard {

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
-import CompanyMap, { companyNumber } from "./company-map";
+import CompanyMap from "./company-map";
 import NewsCardsGrid from "@/components/journal/news-cards-grid";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
@@ -40,17 +40,6 @@ export async function companyMetadata(
   };
 }
 
-// Portrait numbers match the left-to-right positions in the source PDF.
-const portraitsByPage: Record<number, number[]> = {
-  3: [1, 2, 3, 4, 5],
-  4: [1, 2, 3],
-  5: [1, 2, 3, 4],
-  6: [2, 3],
-  7: [],
-  8: [1, 2, 4],
-  9: [],
-};
-
 type CompanyProfileProps = CompanyRouteProps & { locale: Locale };
 
 export function CompanyProfile(props: CompanyProfileProps) {
@@ -76,31 +65,28 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
   const english = locale === "en";
   const homeHref =
     (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + (english ? "/en/" : "/");
-  const members = boardMembers[company.page]
-    .map(([fa, en, role], index) => ({
-      name: english ? en : fa,
-      role,
-      portrait: index + 1,
-    }))
-    .reverse();
-  const ceo = members.find((member) => member.role === "ceo");
-  const directors = members.filter((member) => member.role !== "ceo");
+  const members = boardMembers[company.slug].map(([fa, en, role, portrait]) => ({
+    name: english ? en : fa,
+    role,
+    portrait,
+  }));
+  const ceo = members.find(({ role }) => role === "ceo" || role === "ceoMember" || role === "ceoViceChair");
+  const directors = members.filter((member) => member !== ceo);
   const news = getCompanyNewsCards(locale, company.slug);
 
-  function portrait(member: (typeof members)[number], number?: number) {
-    const hasPhoto = portraitsByPage[company.page].includes(member.portrait);
+  function portrait(member: (typeof members)[number], isDirector = false) {
     return (
       <div className="company-profile-portrait" aria-hidden="true">
-        {hasPhoto ? (
+        {member.portrait ? (
           <Image
-            src={`${companyAssets}/portraits/${company.page}-${member.portrait}.webp`}
+            src={`${companyAssets}/portraits/${member.portrait}.webp`}
             alt=""
             fill
-            sizes={number ? "64px" : "220px"}
+            sizes={isDirector ? "64px" : "220px"}
             unoptimized
           />
         ) : (
-          <b>{number ? companyNumber(locale, number) : member.name[0]}</b>
+          <b>{member.name[0]}</b>
         )}
       </div>
     );
@@ -124,16 +110,18 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
         <header className="company-panel">
           <div>
             <span>
-              {english
-                ? "Part of Ertebat Farda Group"
-                : "از شرکت‌های گروه ارتباط فردا"}
+              {company.legalName[locale] === company.name[locale]
+                ? (english ? "Part of Ertebat Farda Group" : "از شرکت‌های گروه ارتباط فردا")
+                : company.legalName[locale]}
             </span>
             <h1>{company.name[locale]}</h1>
             <p>{company.description[locale]}</p>
-            <a href={company.website} target="_blank" rel="noopener noreferrer">
-              {english ? "Visit company website" : "ورود به وب‌سایت شرکت"}
-              <ExternalLink size={16} />
-            </a>
+            {company.website && (
+              <a href={company.website} target="_blank" rel="noopener noreferrer">
+                {english ? "Visit company website" : "ورود به وب‌سایت شرکت"}
+                <ExternalLink size={16} />
+              </a>
+            )}
           </div>
           <CompanyMap locale={locale} company={company} />
         </header>
@@ -162,7 +150,7 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
               >
                 {portrait(ceo)}
                 <div>
-                  <h2 id="company-ceo">{boardRoles.ceo[locale]}</h2>
+                  <h2 id="company-ceo">{boardRoles[ceo.role][locale]}</h2>
                   <p>{ceo.name}</p>
                 </div>
               </section>
@@ -176,9 +164,9 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
                 {english ? "Board of Directors" : "اعضای هیئت‌مدیره"}
               </h2>
               <ul role="list">
-                {directors.map((member, index) => (
-                  <li key={member.portrait} data-role={member.role}>
-                    {portrait(member, index + 1)}
+                {directors.map((member) => (
+                  <li key={member.name} data-role={member.role}>
+                    {portrait(member, true)}
                     <h3>{member.name}</h3>
                     <p>{boardRoles[member.role][locale]}</p>
                   </li>

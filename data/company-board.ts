@@ -1,53 +1,68 @@
-type Role = "ceo" | "chair" | "viceChair" | "member";
-type Member = [persian: string, english: string, role: Role];
+import type { companies } from "./companies";
 
 export const boardRoles = {
   ceo: { fa: "مدیرعامل", en: "CEO" },
+  ceoMember: { fa: "مدیرعامل و عضو هیئت‌مدیره", en: "CEO and Board Member" },
+  ceoViceChair: { fa: "مدیرعامل و نایب‌رئیس هیئت‌مدیره", en: "CEO and Board Vice Chair" },
   chair: { fa: "رئیس هیئت‌مدیره", en: "Board Chair" },
   viceChair: { fa: "نایب‌رئیس هیئت‌مدیره", en: "Board Vice Chair" },
   member: { fa: "عضو هیئت‌مدیره", en: "Board Member" },
-} satisfies Record<Role, { fa: string; en: string }>;
+};
 
-// Members follow the left-to-right order of the cards in the source slides.
-export const boardMembers: Record<number, Member[]> = {
-  3: [
-    ["حمیدرضا محبعلی", "Hamidreza Mohebali", "member"],
-    ["وجیه‌اله زارع", "Vajihollah Zare", "member"],
-    ["محمد ربیع‌زاده", "Mohammad Rabizadeh", "member"],
-    ["مهدی رضایی", "Mehdi Rezaei", "chair"],
-    ["مهدی باستان", "Mehdi Bastan", "ceo"],
+type Member = [fa: string, en: string, role: keyof typeof boardRoles, portrait?: string];
+
+// Portrait filenames refer to the original slides, independently of the current board order.
+export const boardMembers: Record<(typeof companies)[number]["slug"], Member[]> = {
+  "ertebat-farda": [
+    ["سید مهدی رضائی", "Seyed Mehdi Rezaei", "chair", "3-4"],
+    ["مهدی باستان", "Mehdi Bastan", "ceoViceChair", "3-5"],
+    ["وجیه‌اله زارع", "Vajihollah Zare", "member", "3-2"],
+    ["حمیدرضا محبعلی مزلقانی", "Hamidreza Mohebali Mazlaghani", "member", "3-1"],
+    ["محمد ربیع‌زاده", "Mohammad Rabizadeh", "member", "3-3"],
   ],
-  4: [
-    ["مهدی باستان", "Mehdi Bastan", "viceChair"],
-    ["سیدعلی جلالی نظری", "Seyed Ali Jalali Nazari", "chair"],
-    ["پویان عطاآبادی", "Pouyan Ataabadi", "ceo"],
+  "bamdad-roshan": [
+    ["محمد کوچکی پهنه‌کلائی", "Mohammad Kouchaki Pahneh Kalaei", "chair"],
+    ["سید مهدی رضائی", "Seyed Mehdi Rezaei", "viceChair", "8-2"],
+    ["حمیدرضا محبعلی مزلقانی", "Hamidreza Mohebali Mazlaghani", "member", "8-1"],
+    ["فرشید اردوانی", "Farshid Ardavani", "ceo", "8-4"],
   ],
-  5: [
-    ["محمدرضا بهرامی", "Mohammadreza Bahrami", "member"],
-    ["یوسف پناهی", "Yousef Panahi", "viceChair"],
-    ["مهدی باستان", "Mehdi Bastan", "chair"],
-    ["صدرا بابایی", "Sadra Babaei", "ceo"],
+  "razi-insurance": [
+    ["صدیقه باصفا", "Sedigheh Basafa", "chair"],
+    ["پارسا مرادپور", "Parsa Moradpour", "ceoMember"],
+    ["محسن امیری", "Mohsen Amiri", "viceChair"],
   ],
-  6: [
-    ["نجمه نوذر", "Najmeh Nowzar", "member"],
-    ["مهدی باستان", "Mehdi Bastan", "chair"],
-    ["یاسر خانی", "Yaser Khani", "ceo"],
+  infono: [
+    ["صادق نوری", "Sadegh Nouri", "chair"],
+    ["سمیرا رحیمی آلوقره", "Samira Rahimi Alughareh", "viceChair"],
+    ["وحید ناجی", "Vahid Naji", "member"],
+    ["عادل اشراقی", "Adel Eshraghi", "ceo"],
   ],
-  7: [
-    ["محمدجعفر عبدی", "Mohammadjafar Abdi", "member"],
-    ["محمدعلی سهراب‌نژاد", "Mohammadali Sohrabnejad", "chair"],
-    ["هومن ملکالی", "Houman Malekali", "ceo"],
+  pipa: [
+    ["مهدی باستان", "Mehdi Bastan", "chair", "5-3"],
+    ["یوسف پناهی گرجی‌محله", "Yousef Panahi Gorji Mahalleh", "viceChair", "5-2"],
+    ["محمدرضا بهرامی", "Mohammadreza Bahrami", "member", "5-1"],
+    ["صدرا بابائی", "Sadra Babaei", "ceo", "5-4"],
   ],
-  8: [
-    ["حمیدرضا محبعلی", "Hamidreza Mohebali", "member"],
-    ["مهدی رضایی", "Mehdi Rezaei", "viceChair"],
-    ["محمد کوچکی", "Mohammad Kouchaki", "chair"],
-    ["فرشید اردوانی", "Farshid Ardavani", "ceo"],
-  ],
-  9: [
-    ["محمد عباسی", "Mohammad Abbasi", "member"],
-    ["محمدصالحی‌فر", "Mohammad Salehifar", "viceChair"],
+  segal: [
+    ["محمد صالحی‌فر", "Mohammad Salehifar", "viceChair"],
     ["محمد گودرزی", "Mohammad Goudarzi", "chair"],
-    ["یاسر حسن‌زاده", "Yaser Hassanzadeh", "ceo"],
+    ["محمد عباسی", "Mohammad Abbasi", "member"],
+    ["یاسر حسن‌زاده رحیم‌آبادی", "Yaser Hassanzadeh Rahimabadi", "ceo"],
+  ],
+  "behin-farda": [
+    ["سیدعلی جلالی نظری", "Seyed Ali Jalali Nazari", "chair", "4-2"],
+    ["پویان عطاآبادی", "Pouyan Ataabadi", "ceoMember", "4-3"],
+    ["مهدی باستان", "Mehdi Bastan", "viceChair", "4-1"],
+  ],
+  finnotech: [
+    ["علی بنیادی نائینی", "Ali Bonyadi Naeini", "chair"],
+    ["صدرا بابائی", "Sadra Babaei", "viceChair", "5-4"],
+    ["محمدجعفر عبدی", "Mohammadjafar Abdi", "member"],
+    ["هومن ملک لی", "Houman Malek Li", "ceo"],
+  ],
+  finnova: [
+    ["مهدی باستان", "Mehdi Bastan", "chair", "6-2"],
+    ["صدرا بابائی", "Sadra Babaei", "viceChair", "5-4"],
+    ["یاسر خانی کشمرزی", "Yaser Khani Kashmarzi", "ceoMember", "6-3"],
   ],
 };

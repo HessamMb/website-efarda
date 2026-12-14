@@ -2,7 +2,7 @@ import { ArrowUpLeft } from "lucide-react";
 import { companies, companyDirectoryPath, companyHref } from "@/data/companies";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { LocaleProvider, type Locale } from "@/i18n/provider";
-import CompanyMap, { CompanyLogo, companyNumber } from "./company-map";
+import CompanyMap, { CompanyLogo } from "./company-map";
 import "./company-group-page.css";
 
 export const companyGroupTitles = { fa: "شرکت‌های ما", en: "Our Companies" };
@@ -37,8 +37,8 @@ export default function CompanyGroupPage({ locale }: { locale: Locale }) {
               <h2>{english ? "Company directory" : "فهرست شرکت‌ها"}</h2>
               <p>
                 {english
-                  ? "Companies are numbered as shown on the map."
-                  : "شرکت‌های گروه ارتباط فردا، به‌ترتیب شماره در نقشه"}
+                  ? "Select a company to view its profile."
+                  : "برای مشاهدهٔ معرفی هر شرکت، آن را انتخاب کنید."}
               </p>
             </div>
             <b>
@@ -52,8 +52,7 @@ export default function CompanyGroupPage({ locale }: { locale: Locale }) {
                   <div>
                     <CompanyLogo company={company} />
                   </div>
-                  <small>{companyNumber(locale, index + 1)}</small>
-                  <h3>{company.name[locale]}</h3>
+                  <h3>{company.legalName[locale]}</h3>
                   {index === 0 && (
                     <strong>
                       {english ? "Company profile" : "معرفی شرکت"}{" "}
@@ -73,8 +72,8 @@ export default function CompanyGroupPage({ locale }: { locale: Locale }) {
             <h2>{english ? "Companies at a glance" : "شرکت‌ها در یک نگاه"}</h2>
             <p>
               {english
-                ? "Each node represents a company. Match its number to the directory above."
-                : "هر گره نمایندهٔ یک شرکت است. شمارهٔ آن را در فهرست شرکت‌ها پیدا کنید."}
+                ? "Select a logo to explore the company."
+                : "برای آشنایی با هر شرکت، لوگوی آن را انتخاب کنید."}
             </p>
             <div>
               <b>{count}</b>{" "}

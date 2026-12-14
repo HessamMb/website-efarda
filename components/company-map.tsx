@@ -5,26 +5,10 @@ import type { Locale } from "@/i18n/provider";
 type Company = (typeof companies)[number];
 
 export function CompanyLogo({ company }: { company: Company }) {
-  return company.logo === "orbit-center" ? (
-    <Image
-      src={
-        (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/header/logo.png"
-      }
-      width={220}
-      height={80}
-      alt=""
-      unoptimized
-    />
-  ) : (
-    <span
-      aria-hidden="true"
-      style={{ maskImage: `url("${companyAssets}/${company.logo}.webp")` }}
-    />
-  );
-}
-
-export function companyNumber(locale: Locale, value: number) {
-  return value.toLocaleString(locale, { minimumIntegerDigits: 2 });
+  const src = company.slug === "ertebat-farda"
+    ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/header/logo.png"
+    : `${companyAssets}/${company.slug}.svg`;
+  return <Image src={src} width={220} height={80} alt="" unoptimized />;
 }
 
 export default function CompanyMap({
@@ -53,7 +37,6 @@ export default function CompanyMap({
                 top: `${(50 - 34 * Math.cos(angle)).toFixed(3)}%`,
               }}
             >
-              {companyNumber(locale, index + 1)}
               <CompanyLogo company={entry} />
             </a>
           );
