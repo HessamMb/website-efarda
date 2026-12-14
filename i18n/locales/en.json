@@ -202,6 +202,7 @@
   "news.photoCount_one": "{{number}} photo",
   "news.photoCount_other": "{{number}} photos",
   "news.breadcrumb": "Breadcrumb",
+  "news.video": "News video",
   "news.share": "Share this article",
   "news.copyLink": "Copy article link",
   "news.linkCopied": "Link copied",

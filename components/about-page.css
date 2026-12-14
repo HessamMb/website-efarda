@@ -55,6 +55,9 @@
 .about-page .cp-careers-media {
   aspect-ratio: 16 / 10;
 }
+.about-page .cp-hero-media .photo {
+  object-position: center 40%;
+}
 .about-page .cp-hero-media .photo,
 .about-page .cp-careers-media .photo {
   transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);

@@ -125,6 +125,7 @@
 }
 
 .orbit-intro-copy {
+  container-type: inline-size;
   position: absolute;
   inset-block-start: 16%;
   inset-inline-start: 11.5%;
@@ -165,6 +166,16 @@ html[dir="ltr"] .orbit-intro-copy { inset-inline-start: auto; inset-inline-end: 
     font-size: clamp(1.5rem, min(8vw, 7svh), 3rem);
   }
   .orbit-stage .orbit-caption { bottom: -1.6rem; }
+}
+
+html[dir="rtl"] .orbit-intro-title {
+  font-size: min(9cqi, 3.75rem);
+}
+
+@media (max-width: 679px) {
+  html[dir="rtl"] .orbit-intro-title {
+    font-size: min(9cqi, 7svh, 3rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

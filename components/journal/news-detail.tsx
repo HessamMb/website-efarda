@@ -8,6 +8,7 @@ import { ContactSection, SiteFooter, SiteHeader } from "@/components/site-chrome
 import { newsHref, type NewsCard, type PublishedPost } from "@/data/post-content";
 import type { Locale } from "@/i18n/provider";
 import NewsCardsGrid from "./news-cards-grid";
+import NewsVideo from "./news-video";
 import NewsGallery from "./news-gallery";
 import PostBlocks from "./post-blocks";
 
@@ -85,6 +86,12 @@ export default function NewsDetail({ post, related }: { post: PublishedPost; rel
           </figure>
           <div className="news-detail-body">
             <div className="news-detail-copy">
+              {content.videoSrc && (
+                <section className="news-detail-video" aria-labelledby="news-video-heading">
+                  <h2 id="news-video-heading">{t("news.video")}</h2>
+                  <NewsVideo content={content} />
+                </section>
+              )}
               <PostBlocks blocks={content.blocks} />
               {content.isSummary && <p className="article-summary-note">{t("news.summaryNote")}</p>}
               {content.sourceUrl && (

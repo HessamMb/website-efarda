@@ -202,6 +202,7 @@
   "news.photoCount_one": "{{number}} عکس",
   "news.photoCount_other": "{{number}} عکس",
   "news.breadcrumb": "مسیر صفحه",
+  "news.video": "ویدئوی خبر",
   "news.share": "این مطلب را به اشتراک بگذارید",
   "news.copyLink": "کپی پیوند مطلب",
   "news.linkCopied": "پیوند کپی شد",

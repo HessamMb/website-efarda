@@ -164,6 +164,7 @@ export const newsPosts: NewsPost[] = [
   },
   {
     id: "co-banking",
+    videoSrc: "/videos/news/co-banking.mp4",
     categoryKey: "news.category.leadership",
     title: {
       fa: "هم‌بانکی؛ نگاه مدیرعامل هلدینگ ارتباط فردا به همکاری‌های راهبردی",

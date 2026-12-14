@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { LocaleProvider, type Locale } from "@/i18n/provider";
@@ -23,7 +24,7 @@ const COPY = {
     heroText:
       "ما در گروه ارتباط فردا، با رویکرد نوآوری در فناوری مالی، بانکداری و پرداخت‌های مالی، در کنار شما هستیم.",
     heroCta: "گفت‌وگو با ارتباط فردا",
-    heroAlt: "پرداخت با کارت در یک کافه، همراه با پایانه فروش",
+    heroAlt: "ساختمان ارتباط فردا در پارک فناوری پردیس",
     storyTitle: "داستان ما، از زندگی شروع می‌شود",
     storyText:
       "از روزهایی که «پرداخت» برای مردم چیزی فراتر از یک تراکنش ساده نبود، تا امروز که فناوری مالی به بخشی از زندگی روزمره تبدیل شده است؛ همراه کارت، ایران کارت و راهکارهای فناوری مالی ما کوشیده‌اند میان تجربه‌های مالی و زندگی واقعی آدم‌ها پیوند برقرار کنند. باور داریم هر راهکار تازه باید از یک نیاز واقعی آغاز شود و به ساده‌تر شدن زندگی بینجامد.",
@@ -73,7 +74,7 @@ const COPY = {
     heroText:
       "At Ertebat Farda Group we stand beside you with an innovation-first approach to financial technology, banking and payments.",
     heroCta: "Talk to Ertebat Farda",
-    heroAlt: "Paying by card at a café counter with a payment terminal",
+    heroAlt: "Ertebat Farda building at Pardis Technology Park",
     storyTitle: "Our story begins with life",
     storyText:
       "From the days when a payment was nothing more than a simple transaction, to today where financial technology is part of everyday life; Hamrah Card, Iran Card and our fintech solutions have worked to connect financial experiences with real human life. We believe every new solution must start from a real need and end in a simpler life.",
@@ -199,7 +200,16 @@ function ContactDocument({ locale }: { locale: Locale }) {
             </LinkArrow>
           </div>
           <div className="cp-hero-media cp-reveal">
-            <Photo name="payment" alt={copy.heroAlt} eager />
+            <Image
+              className="photo"
+              src={basePath + "/images/about/ertebat-farda.jpg"}
+              alt={copy.heroAlt}
+              width={3969}
+              height={3319}
+              sizes="(max-width: 900px) 100vw, (max-width: 1250px) 45vw, 536px"
+              quality={90}
+              loading="eager"
+            />
           </div>
         </section>
 

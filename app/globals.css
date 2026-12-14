@@ -1957,6 +1957,20 @@ html[dir="ltr"] .values strong {
   height: clamp(200px, 36vw, 480px);
   border-radius: 5px;
 }
+.news-detail-video {
+  margin-bottom: 32px;
+}
+.news-detail-video h2 {
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+.news-detail-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #101815;
+}
 .news-detail-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(200px, 272px);

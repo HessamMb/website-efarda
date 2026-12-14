@@ -9,6 +9,7 @@ import { LocaleProvider, type Locale } from "@/i18n/provider";
 import { newsHref, postCategories, type NewsCard } from "@/data/post-content";
 import { SiteHeader, ContactSection, SiteFooter } from "@/components/site-chrome";
 import NewsCardsGrid, { archiveCategory, NewsDate } from "./news-cards-grid";
+import NewsVideo from "./news-video";
 import NewsGallery from "./news-gallery";
 import "./news-archive.css";
 
@@ -125,7 +126,6 @@ function MediaShelf({ posts, locale, video = false }: Props & { video?: boolean 
   const dialog = useRef<HTMLDialogElement>(null);
   if (!posts.length) return null;
   const limit = video ? 2 : 3;
-  const src = selected?.content.videoSrc;
   return (
     <section className={video ? "archive-media videos" : "archive-media photos"}>
       <div className="container">
@@ -163,8 +163,8 @@ function MediaShelf({ posts, locale, video = false }: Props & { video?: boolean 
           <button aria-label={t("archive.close")} onClick={() => dialog.current?.close()}><X /></button>
           {selected && (
             <>
-              {video && src
-                ? <video controls autoPlay playsInline src={src.startsWith("/") ? base + src : src} />
+              {video
+                ? <NewsVideo content={selected.content} autoPlay />
                 : <NewsGallery images={selected.content.images} />}
               <Link href={newsHref(selected.slug, locale)}>{selected.content.title} · {t("news.read")}</Link>
             </>

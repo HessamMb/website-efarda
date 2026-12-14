@@ -29,7 +29,7 @@ function OrbitIntro({ locale, visible }: { locale: Locale; visible: boolean }) {
       <div className="orbit-intro-copy">
         <p>{english ? "Ertebat Farda, part of everyday financial experiences" : "ارتباط فردا؛ همراه تجربه‌های مالی روزمره"}</p>
         <p className="orbit-intro-title">
-          {english ? <>15 years of connection,<br />looking ahead</> : <>۱۵ سال ارتباط،<br />رو به فردا</>}
+          {english ? <>15 years of connection,<br />looking ahead</> : <>ارتباط فردا<br />زیست بوم نخبگی و نوآوری<br />ارزش آفرین فردا</>}
         </p>
       </div>
     </div>
