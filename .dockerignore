@@ -1,0 +1,15 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!next.config.ts
+!app/
+!components/
+!data/
+!i18n/
+!styles/
+!public/
+!deploy/
+deploy/*
+!deploy/static.conf
+**/.DS_Store

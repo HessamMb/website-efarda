@@ -1,3 +1,4 @@
+import { pageAlternates } from "./page-alternates";
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/provider";
 import fa from "@/i18n/locales/fa.json";
@@ -28,10 +29,7 @@ export function pageMetadata(locale: Locale): Metadata {
     metadataBase: new URL(process.env.EFARDA_SITE_URL || (base ? "https://hessammb.github.io" : "http://localhost:3000")),
     title: messages["metadata.title"],
     description: messages["metadata.description"],
-    alternates: {
-      canonical: `${base}${locale === "en" ? "/en/" : "/"}`,
-      languages: { fa: `${base}/`, en: `${base}/en/`, "x-default": `${base}/` },
-    },
+    alternates: pageAlternates(locale, "/"),
   };
 }
 

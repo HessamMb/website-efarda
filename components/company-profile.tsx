@@ -1,3 +1,4 @@
+import { pageAlternates } from "@/app/page-alternates";
 import { Suspense } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
@@ -36,6 +37,7 @@ export async function companyMetadata(
   const company = await getCompany(props);
   return {
     title: company.name[locale],
+    alternates: pageAlternates(locale, companyDirectoryPath + company.slug + "/"),
     description: company.description[locale],
   };
 }
