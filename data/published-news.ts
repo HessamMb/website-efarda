@@ -89,6 +89,9 @@ const newsByCompany = {
   segal: [],
   "razi-insurance": [],
   infono: [],
+  lendo: ["lendo-performance-review"],
+  damavand: [],
+  "nedaye-pardakht": ["nedaye-pardakht-performance-review"],
 } satisfies Record<(typeof companies)[number]["slug"], string[]>;
 
 function toNewsCard({ slug, publishedAt, content }: PublishedPost): NewsCard {
@@ -103,7 +106,7 @@ export function getNewsCards(locale: Locale, exclude?: string): NewsCard[] {
 
 export function getCompanyNewsCards(locale: Locale, company: keyof typeof newsByCompany): NewsCard[] {
   const slugs: string[] = newsByCompany[company];
-  return posts[locale].filter(({ slug }) => slugs.includes(slug)).slice(0, 3).map(toNewsCard);
+  return getArchiveCards(locale).filter(({ slug }) => slugs.includes(slug)).slice(0, 3);
 }
 
 export function getPublishedPost(locale: Locale, slug: string) {

@@ -13,6 +13,17 @@ type Member = [fa: string, en: string, role: keyof typeof boardRoles, portrait?:
 
 // Portrait filenames refer to the original slides, independently of the current board order.
 export const boardMembers: Record<(typeof companies)[number]["slug"], Member[]> = {
+  lendo: [
+    ["سیدحسین سیداصفهانی", "Seyed Hossein Seyed Esfahani", "chair"],
+    ["هادی امینی هراتی", "Hadi Amini Herati", "viceChair"],
+    ["علیرضا قنادان", "Alireza Ghanadan", "ceo"],
+  ],
+  damavand: [],
+  "nedaye-pardakht": [
+    ["محمد کوچکی پهنه‌کلائی", "Mohammad Kouchaki Pahneh Kalaei", "chair"],
+    ["آزاده سادات سنگ‌سفیدی", "Azadeh Sadat Sangsafidi", "viceChair"],
+    ["آرمان امینی", "Arman Amini", "ceoMember"],
+  ],
   "ertebat-farda": [
     ["سید مهدی رضائی", "Seyed Mehdi Rezaei", "chair", "3-4"],
     ["مهدی باستان", "Mehdi Bastan", "ceoViceChair", "3-5"],

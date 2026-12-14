@@ -98,16 +98,8 @@
 }
 
 .home-stats-card dd {
-  display: flex;
   font: 500 28px/52px var(--font-body);
-}
-
-.home-stats-card dd span {
-  color: var(--brand-primary);
-}
-
-.home-stats-card:dir(rtl) dd span {
-  order: -1;
+  text-wrap: balance;
 }
 
 .home-stats-icon {

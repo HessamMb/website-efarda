@@ -85,6 +85,9 @@
   min-width: 0;
   color: var(--brand-deep);
 }
+.archive-tools input:focus-visible {
+  outline: none;
+}
 .archive-tools label:focus-within {
   outline: 2px solid var(--brand-primary);
 }

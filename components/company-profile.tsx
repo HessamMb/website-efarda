@@ -136,45 +136,47 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
           </section>
         )}
 
-        <section>
-          <h2>
-            {english
-              ? "Leadership and board of directors"
-              : "مدیرعامل و اعضای هیئت‌مدیره"}
-          </h2>
-          <div className="company-profile-leadership">
-            {ceo && (
-              <section
-                className="company-profile-executive"
-                aria-labelledby="company-ceo"
-              >
-                {portrait(ceo)}
-                <div>
-                  <h2 id="company-ceo">{boardRoles[ceo.role][locale]}</h2>
-                  <p>{ceo.name}</p>
-                </div>
-              </section>
-            )}
+        {members.length > 0 && (
+          <section>
+            <h2>
+              {english
+                ? "Leadership and board of directors"
+                : "مدیرعامل و اعضای هیئت‌مدیره"}
+            </h2>
+            <div className="company-profile-leadership">
+              {ceo && (
+                <section
+                  className="company-profile-executive"
+                  aria-labelledby="company-ceo"
+                >
+                  {portrait(ceo)}
+                  <div>
+                    <h2 id="company-ceo">{boardRoles[ceo.role][locale]}</h2>
+                    <p>{ceo.name}</p>
+                  </div>
+                </section>
+              )}
 
-            <section
-              className="company-profile-board"
-              aria-labelledby="company-board"
-            >
-              <h2 id="company-board">
-                {english ? "Board of Directors" : "اعضای هیئت‌مدیره"}
-              </h2>
-              <ul role="list">
-                {directors.map((member) => (
-                  <li key={member.name} data-role={member.role}>
-                    {portrait(member, true)}
-                    <h3>{member.name}</h3>
-                    <p>{boardRoles[member.role][locale]}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
-        </section>
+              <section
+                className="company-profile-board"
+                aria-labelledby="company-board"
+              >
+                <h2 id="company-board">
+                  {english ? "Board of Directors" : "اعضای هیئت‌مدیره"}
+                </h2>
+                <ul role="list">
+                  {directors.map((member) => (
+                    <li key={member.name} data-role={member.role}>
+                      {portrait(member, true)}
+                      <h3>{member.name}</h3>
+                      <p>{boardRoles[member.role][locale]}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+          </section>
+        )}
       </main>
       <SiteFooter homeHref={homeHref} />
     </LocaleProvider>

@@ -2210,6 +2210,8 @@ html[dir="ltr"] .values strong {
   inset-block-start: calc(100% + 0.5rem);
   inset-inline-start: 0;
   min-width: 12.5rem;
+  max-height: 70dvh;
+  overflow-y: auto;
   margin: 0;
   padding: 0.4rem;
   list-style: none;

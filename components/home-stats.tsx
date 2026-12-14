@@ -37,10 +37,7 @@ export default function HomeStats({ locale }: { locale: Locale }) {
                       <small>{t(`stats.${key}.caption`)}</small>
                     </div>
                   </dt>
-                  <dd>
-                    {t(`stats.${key}.value`)}
-                    {(key === "users" || key === "transactions") && <span>+</span>}
-                  </dd>
+                  <dd>{t(`stats.${key}.value`)}</dd>
                 </div>
               ))}
             </dl>

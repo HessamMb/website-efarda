@@ -447,6 +447,9 @@
   .company-profile-executive {
     padding: 16px;
   }
+  .network-panel .company-map {
+    aspect-ratio: 1.35;
+  }
   .network-panel .map-logo {
     width: 34%;
     height: 22%;

@@ -82,6 +82,33 @@ export const companies = [
       en: "Finnova works on innovation and investment for Ertebat Farda Group, supporting startups and new solutions in financial services.",
     },
   },
+  {
+    slug: "lendo", website: null,
+    legalName: { fa: "هوشمند آرمان گستر آریا", en: "Hooshmand Arman Gostar Aria" },
+    name: { fa: "لندو", en: "Lendo" },
+    description: {
+      fa: "هوشمند آرمان گستر آریا با نام تجاری لندو در گروه ارتباط فردا فعالیت می‌کند.",
+      en: "Hooshmand Arman Gostar Aria operates under the Lendo brand within the Ertebat Farda Group.",
+    },
+  },
+  {
+    slug: "damavand", website: null,
+    legalName: { fa: "دماوند", en: "Damavand" },
+    name: { fa: "دماوند", en: "Damavand" },
+    description: {
+      fa: "دماوند از شرکت‌های گروه ارتباط فرداست.",
+      en: "Damavand is part of the Ertebat Farda Group.",
+    },
+  },
+  {
+    slug: "nedaye-pardakht", website: null,
+    legalName: { fa: "ندای پرداخت هوشمند", en: "Nedaye Pardakht Hooshmand" },
+    name: { fa: "ندای پرداخت هوشمند", en: "Nedaye Pardakht Hooshmand" },
+    description: {
+      fa: "ندای پرداخت هوشمند از شرکت‌های گروه ارتباط فرداست. آرمان امینی مدیرعامل و عضو هیئت‌مدیرهٔ این شرکت است.",
+      en: "Nedaye Pardakht Hooshmand is part of the Ertebat Farda Group. Arman Amini serves as CEO and a board member.",
+    },
+  },
 ] as const;
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
