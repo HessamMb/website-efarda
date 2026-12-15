@@ -99,6 +99,13 @@ function toNewsCard({ slug, publishedAt, content }: PublishedPost): NewsCard {
   return { slug, publishedAt, content: { title, excerpt, categoryKey, images, videoSrc } };
 }
 
+export function getHomeNewsCards(locale: Locale): NewsCard[] {
+  return ["ceo-appointment", "transaction-product-awards", "co-banking"].flatMap((slug) => {
+    const post = getPublishedPost(locale, slug);
+    return post ? [toNewsCard(post)] : [];
+  });
+}
+
 export function getNewsCards(locale: Locale, exclude?: string): NewsCard[] {
   const items = exclude ? posts[locale].filter(({ slug }) => slug !== exclude).slice(0, 3) : posts[locale];
   return items.map(toNewsCard);

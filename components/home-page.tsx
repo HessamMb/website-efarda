@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 import { LocaleProvider, type Locale } from "@/i18n/provider";
 import { LinkArrow } from "@/components/home-ui";
 import { ContactSection, /* QuickLinks, */ SiteFooter, SiteHeader } from "@/components/site-chrome";
+import building from "@/public/images/home/innovation-building.png";
+import "./home-sections.css";
 import HomeStats from "./home-stats";
 import OrbitHero from "@/components/orbit-hero";
 import JournalSection from "@/components/journal/journal-section";
@@ -73,6 +75,23 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
       <SiteHeader />
       <main>
         <OrbitHero locale={locale} />
+        <section className="home-intro" aria-labelledby="home-intro-title">
+          <div className="container home-intro-inner">
+            <div>
+              <h2 id="home-intro-title">{translate("nav.about")}</h2>
+              <p>{translate("home.intro.description")}</p>
+              <h3>{translate("home.intro.services")}</h3>
+              <ul>
+                {["payments", "digital", "credit", "assets"].map((area) => (
+                  <li key={area}>{translate(`home.intro.${area}`)}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="home-intro-photo">
+              <Image src={building} alt={translate("home.intro.image")} sizes="340px" />
+            </div>
+          </div>
+        </section>
         {/* <section className="quick-band">
           <div className="container">
             <QuickLinks />
@@ -177,7 +196,6 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
             </div>
           </div>
         </section>
-        <JournalSection news={news} />
         <section id="app" className="app-promo container">
           <div className="promo-media">
             <Image
@@ -259,6 +277,7 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
             ))}
           </div>
         </section>
+        <JournalSection news={news} />
         <ContactSection />
       </main>
       <SiteFooter />

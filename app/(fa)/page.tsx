@@ -1,7 +1,7 @@
 import HomePage from "@/components/home-page";
-import { getNewsCards } from "@/data/published-news";
+import { getHomeNewsCards } from "@/data/published-news";
 
 export default function Page() {
-  const news = getNewsCards("fa");
+  const news = getHomeNewsCards("fa");
   return <HomePage locale="fa" news={news} />;
 }
