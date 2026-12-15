@@ -3,7 +3,7 @@ WORKDIR /site
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-ARG EFARDA_SITE_URL=https://www.efarda.ir
+ARG EFARDA_SITE_URL=https://www.stage.efarda.ir
 ENV NEXT_TELEMETRY_DISABLED=1 GITHUB_PAGES=true GITHUB_PAGES_BASE_PATH="" EFARDA_SITE_URL=${EFARDA_SITE_URL}
 RUN npm run build && chmod -R a+rX out
 
