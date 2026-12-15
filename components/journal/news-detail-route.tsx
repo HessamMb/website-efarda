@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { newsHref } from "@/data/post-content";
@@ -30,10 +31,25 @@ export async function newsMetadata(
   };
 }
 
-export async function NewsDetailRoute({
-  params,
-  locale,
-}: NewsRouteProps & { locale: Locale }) {
+type NewsDetailProps = NewsRouteProps & { locale: Locale };
+
+export function NewsDetailRoute(props: NewsDetailProps) {
+  return (
+    <Suspense
+      fallback={
+        <main className="container">
+          <p role="status">
+            {props.locale === "en" ? "Loading article…" : "در حال بارگذاری خبر…"}
+          </p>
+        </main>
+      }
+    >
+      <NewsDetailContent {...props} />
+    </Suspense>
+  );
+}
+
+async function NewsDetailContent({ params, locale }: NewsDetailProps) {
   const { id } = await params;
   const post = loadPost(locale, id);
   const related = getNewsCards(locale, post.slug);
