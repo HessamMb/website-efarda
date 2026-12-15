@@ -1,122 +1,52 @@
 "use client";
-import type { NewsCard } from "@/data/post-content";
-import { useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
+
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { Photo, LinkArrow } from "@/components/home-ui";
-import NewsCarousel from "./news-carousel";
+import { useTranslation } from "react-i18next";
+import { newsHref, type NewsCard } from "@/data/post-content";
+
 export default function JournalSection({ news }: { news: NewsCard[] }) {
-  const { t: translate, i18n } = useTranslation();
-  const [tab, setTab] = useState(0);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language === "en" ? "en" : "fa";
+
   return (
-    <section id="journal" className="journal container section">
-      <div className="section-heading">
-        <div>
-          <span className="eyebrow">{translate("journal.eyebrow")}</span>
-          <h2>{translate("journal.title")}</h2>
+    <section id="journal" className="home-news" aria-labelledby="home-news-title">
+      <div className="container">
+        <div className="home-news-heading">
+          <h2 id="home-news-title">{t("news.tab")}</h2>
+          <Link className="button arrow-link" href={locale === "en" ? "/en/news/" : "/news/"}>
+            {t("journal.all")}
+            <ArrowLeft size={16} />
+          </Link>
         </div>
-        <Link className="arrow-link" href={i18n.language === "en" ? "/en/news/" : "/news/"}>
-          {translate("journal.all")}
-          <ArrowLeft size={19} />
-        </Link>
-      </div>
-      <div
-        className="tabs"
-        role="tablist"
-        aria-label={translate("a11y.articleCategories")}
-      >
-        {[
-          translate("news.tab"),
-          translate("journal.tabs.recommended"),
-          translate("nav.productGuide"),
-          translate("journal.tabs.digital"),
-        ].map((t, i) => (
-          <button
-            key={t}
-            role="tab"
-            ref={(element) => {
-              tabRefs.current[i] = element;
-            }}
-            tabIndex={tab === i ? 0 : -1}
-            onKeyDown={(event) => {
-              let next = i;
-              const forward = i18n.dir() === "rtl" ? -1 : 1;
-              if (event.key === "ArrowRight") next = (i + forward + 4) % 4;
-              else if (event.key === "ArrowLeft") next = (i - forward + 4) % 4;
-              else if (event.key === "Home") next = 0;
-              else if (event.key === "End") next = 3;
-              else return;
-              event.preventDefault();
-              setTab(next);
-              tabRefs.current[next]?.focus();
-            }}
-            aria-selected={tab === i}
-            aria-controls="reading"
-            id={`tab-${i}`}
-            onClick={() => setTab(i)}
-            className={tab === i ? "active" : ""}
-          >
-            {t}
-          </button>
-        ))}
-      </div>
-      <div
-        id="reading"
-        role="tabpanel"
-        aria-labelledby={`tab-${tab}`}
-        tabIndex={0}
-      >
-        {tab === 0 ? (
-          <NewsCarousel posts={news} />
-        ) : (
-          <div className="reading-panel">
-            <Photo name="journal" alt={translate("images.journal")} />
-            <div className="reading-feature">
-              <span className="eyebrow">
-                {
-                  [
-                    translate("journal.feature.labels.recommended"),
-                    translate("journal.feature.labels.guide"),
-                    translate("journal.feature.labels.digital"),
-                  ][tab - 1]
-                }
-              </span>
-              <h3>
-                {
-                  [
-                    translate("journal.feature.titles.recommended"),
-                    translate("journal.feature.titles.guide"),
-                    translate("journal.feature.titles.digital"),
-                  ][tab - 1]
-                }
-              </h3>
-              <p>{translate("journal.feature.description")}</p>
-              <LinkArrow href="#faq">{translate("journal.read")}</LinkArrow>
-            </div>
-            <div className="reading-list">
-              {[
-                translate("journal.articles.cashback"),
-                translate("journal.articles.payments"),
-                translate("journal.articles.literacy"),
-              ].map((t, i) => (
-                <a href="#faq" key={t}>
-                  <strong>{t}</strong>
-                  <small>
-                    {
-                      [
-                        translate("journal.categories.iran"),
-                        translate("solutions.hamrah.cta"),
-                        translate("journal.categories.literacy"),
-                      ][i]
-                    }
-                  </small>
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
+        <div className="home-news-grid">
+          {news.map(({ slug, content }) => {
+            const cover = content.images[0];
+            return (
+              <article key={slug}>
+                <Link href={newsHref(slug, locale)}>
+                  {cover && (
+                    <Image
+                      src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${cover.src}`}
+                      width={cover.width}
+                      height={cover.height}
+                      alt={cover.alt}
+                      sizes="(max-width: 759px) 95vw, (max-width: 1248px) 31vw, 379px"
+                    />
+                  )}
+                  <span className="eyebrow">
+                    {t(`home.${slug}.label`, { defaultValue: t(content.categoryKey) })}
+                  </span>
+                  <h3>{t(`home.${slug}.title`, { defaultValue: content.title })}</h3>
+                  <span className="arrow-link">
+                    {t("news.read")} <ArrowLeft size={14} />
+                  </span>
+                </Link>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

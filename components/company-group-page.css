@@ -58,7 +58,8 @@
   padding: 7px 16px;
   white-space: nowrap;
 }
-.company-directory {
+.company-directory ol {
+  margin-top: 16px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
@@ -95,21 +96,18 @@
 .company-directory h3 {
   font-size: 17px;
 }
-.company-directory li:first-child {
-  grid-column: 1/-1;
-}
-.company-directory li:first-child a {
+.company-directory a.parent-company {
   grid-template-columns: 196px 1fr auto;
   gap: 0 24px;
   background: #f5f8f5;
   padding: 24px;
 }
-.company-directory li:first-child a > div {
+.company-directory a.parent-company > div {
   grid-column: 1;
   background: white;
   height: 76px;
 }
-.company-directory li:first-child h3 {
+.company-directory .parent-company h3 {
   font-size: 24px;
 }
 .company-directory strong {
@@ -131,7 +129,7 @@
   height: 54%;
   object-fit: contain;
 }
-.company-directory li:first-child a > div > img {
+.company-directory a.parent-company > div > img {
   height: 76%;
   width: 86%;
 }
@@ -237,17 +235,17 @@
   width: 28%;
   height: 18%;
 }
-.company-map a {
+.company-map a:not(.map-logo) {
   width: 12%;
   height: 12%;
   min-width: 36px;
   min-height: 24px;
   border-radius: 6px;
 }
-.company-map a:is(:hover, :focus-visible, :first-of-type) {
+.company-map a:is(:hover, :focus-visible) {
   background: var(--soft);
 }
-.company-page .network-panel .company-map a > img {
+.company-page .network-panel .company-map a:not(.map-logo) > img {
   width: 80%;
   height: 60%;
 }
@@ -391,7 +389,7 @@
   .network-panel h2 {
     font-size: 28px;
   }
-  .company-directory {
+  .company-directory ol {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -400,11 +398,11 @@
     grid-template-columns: 1fr;
     padding: 20px;
   }
-  .company-directory {
+  .company-directory ol {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
-  .company-directory li:first-child a {
+  .company-directory a.parent-company {
     grid-template-columns: 28% 1fr auto;
     padding: 12px;
     gap: 0 10px;
@@ -434,7 +432,7 @@
   .company-directory h3 {
     font-size: 14px;
   }
-  .company-directory li:first-child h3 {
+  .company-directory .parent-company h3 {
     font-size: 18px;
   }
   .company-directory strong {

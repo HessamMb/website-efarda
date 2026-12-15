@@ -89,6 +89,7 @@ const newsByCompany = {
   segal: [],
   "razi-insurance": [],
   infono: [],
+  timcheh: [],
   lendo: ["lendo-performance-review"],
   damavand: [],
   "nedaye-pardakht": ["nedaye-pardakht-performance-review"],
@@ -97,6 +98,13 @@ const newsByCompany = {
 function toNewsCard({ slug, publishedAt, content }: PublishedPost): NewsCard {
   const { title, excerpt, categoryKey, images, videoSrc } = content;
   return { slug, publishedAt, content: { title, excerpt, categoryKey, images, videoSrc } };
+}
+
+export function getHomeNewsCards(locale: Locale): NewsCard[] {
+  return ["ceo-appointment", "transaction-product-awards", "co-banking"].flatMap((slug) => {
+    const post = getPublishedPost(locale, slug);
+    return post ? [toNewsCard(post)] : [];
+  });
 }
 
 export function getNewsCards(locale: Locale, exclude?: string): NewsCard[] {

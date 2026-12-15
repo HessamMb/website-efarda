@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { companies, companyAssets, companyHref } from "@/data/companies";
+import { type companies, companyAssets, companyHref, networkCompanies, parentCompany } from "@/data/companies";
 import type { Locale } from "@/i18n/provider";
 
 type Company = (typeof companies)[number];
@@ -21,12 +21,22 @@ export default function CompanyMap({
   return (
     <div className="company-map" aria-hidden={company ? true : undefined}>
       <div className="map-orbit" />
-      <div className="map-logo">
-        <CompanyLogo company={company ?? companies[0]} />
-      </div>
+      {company ? (
+        <div className="map-logo">
+          <CompanyLogo company={company} />
+        </div>
+      ) : (
+        <a
+          className="map-logo"
+          href={companyHref(locale, parentCompany.slug)}
+          aria-label={parentCompany.name[locale]}
+        >
+          <CompanyLogo company={parentCompany} />
+        </a>
+      )}
       {!company &&
-        companies.map((entry, index) => {
-          const angle = (index * 2 * Math.PI) / companies.length;
+        networkCompanies.map((entry, index) => {
+          const angle = (index * 2 * Math.PI) / networkCompanies.length;
           return (
             <a
               key={entry.slug}
