@@ -89,6 +89,7 @@ const newsByCompany = {
   segal: [],
   "razi-insurance": [],
   infono: [],
+  timcheh: [],
   lendo: ["lendo-performance-review"],
   damavand: [],
   "nedaye-pardakht": ["nedaye-pardakht-performance-review"],
