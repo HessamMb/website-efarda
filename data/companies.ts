@@ -109,7 +109,19 @@ export const companies = [
       en: "Nedaye Pardakht Hooshmand is part of the Ertebat Farda Group. Arman Amini serves as CEO and a board member.",
     },
   },
+  {
+    slug: "timcheh", website: null,
+    legalName: { fa: "تیمچه", en: "Timcheh" },
+    name: { fa: "تیمچه", en: "Timcheh" },
+    description: {
+      fa: "تیمچه از شرکت‌های گروه ارتباط فرداست.",
+      en: "Timcheh is part of the Ertebat Farda Group.",
+    },
+  },
 ] as const;
+
+export const parentCompany = companies.find(({ slug }) => slug === "ertebat-farda")!;
+export const networkCompanies = companies.filter(({ slug }) => slug !== parentCompany.slug);
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 

@@ -1,5 +1,5 @@
 import { ArrowUpLeft } from "lucide-react";
-import { companies, companyDirectoryPath, companyHref } from "@/data/companies";
+import { networkCompanies, parentCompany, companyDirectoryPath, companyHref } from "@/data/companies";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { LocaleProvider, type Locale } from "@/i18n/provider";
 import CompanyMap, { CompanyLogo } from "./company-map";
@@ -11,7 +11,7 @@ export default function CompanyGroupPage({ locale }: { locale: Locale }) {
   const english = locale === "en";
   const homeHref =
     (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + (english ? "/en/" : "/");
-  const count = companies.length.toLocaleString(locale);
+  const count = networkCompanies.length.toLocaleString(locale);
 
   return (
     <LocaleProvider locale={locale}>
@@ -45,24 +45,30 @@ export default function CompanyGroupPage({ locale }: { locale: Locale }) {
               {count} {english ? "companies" : "شرکت"}
             </b>
           </header>
-          <ol className="company-directory" role="list">
-            {companies.map((company, index) => (
-              <li key={company.slug}>
-                <a href={companyHref(locale, company.slug)}>
-                  <div>
-                    <CompanyLogo company={company} />
-                  </div>
-                  <h3>{company.legalName[locale]}</h3>
-                  {index === 0 && (
-                    <strong>
-                      {english ? "Company profile" : "معرفی شرکت"}{" "}
-                      <ArrowUpLeft size={16} />
-                    </strong>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ol>
+          <div className="company-directory">
+            <a className="parent-company" href={companyHref(locale, parentCompany.slug)}>
+              <div>
+                <CompanyLogo company={parentCompany} />
+              </div>
+              <h3>{parentCompany.legalName[locale]}</h3>
+              <strong>
+                {english ? "Company profile" : "معرفی شرکت"}{" "}
+                <ArrowUpLeft size={16} />
+              </strong>
+            </a>
+            <ol role="list">
+              {networkCompanies.map((company) => (
+                <li key={company.slug}>
+                  <a href={companyHref(locale, company.slug)}>
+                    <div>
+                      <CompanyLogo company={company} />
+                    </div>
+                    <h3>{company.legalName[locale]}</h3>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
         <section className="company-panel network-panel">
           <div>
