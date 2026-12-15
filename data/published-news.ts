@@ -73,7 +73,7 @@ const posts = { fa: publishedNews("fa"), en: publishedNews("en") };
 
 const newsByCompany = {
   "ertebat-farda": [
-    "finex-18-announcement", "finex-exhibition", "co-banking", "transaction-product-awards",
+    "marketing-operations-appointment", "finex-18-announcement", "finex-exhibition", "co-banking", "transaction-product-awards",
     "finance-deputy-appointment", "legal-management-appointment", "elecomp-visit",
     "ceo-office-appointment", "isms-certification", "bank-day-iran-card", "new-holding-board",
     "annual-general-meeting", "moheb-ali-board-appointment", "ice-cream-day", "ceo-appointment", "itweekend-10",
@@ -101,7 +101,7 @@ function toNewsCard({ slug, publishedAt, content }: PublishedPost): NewsCard {
 }
 
 export function getHomeNewsCards(locale: Locale): NewsCard[] {
-  return ["ceo-appointment", "transaction-product-awards", "co-banking"].flatMap((slug) => {
+  return ["marketing-operations-appointment", "ceo-appointment", "transaction-product-awards"].flatMap((slug) => {
     const post = getPublishedPost(locale, slug);
     return post ? [toNewsCard(post)] : [];
   });
