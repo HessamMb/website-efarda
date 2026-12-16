@@ -21,7 +21,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import hamrahCard from "@/public/images/products/hamrah-card.webp";
 import iranCard from "@/public/images/products/iran-card.webp";
-import finnotech from "@/public/images/products/finnotech.webp";
+import blockImage from "@/public/images/products/block.webp";
 import hamrahCardInHand from "@/public/images/products/hamrah-card-in-hand.webp";
 import hamrahCardTransfer from "@/public/images/products/hamrah-card-transfer.webp";
 import iranCardPlatinum from "@/public/images/products/iran-card-platinum.webp";
@@ -51,7 +51,7 @@ function getContent(translate: TFunction) {
       href: "#iran",
     },
     {
-      image: finnotech,
+      image: blockImage,
       label: translate("brand.fintech"),
       title: translate("products.fintech.title"),
       text: translate("products.fintech.description"),

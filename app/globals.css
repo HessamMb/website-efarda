@@ -360,7 +360,7 @@ small {
   align-items: flex-start;
 }
 .product-grid .photo {
-  height: 230px;
+  height: auto;
   margin-bottom: 14px;
 }
 @media (min-width: 600px) {
@@ -878,9 +878,6 @@ footer {
   .product-grid article {
     direction: inherit;
   }
-  .product-grid .photo {
-    height: 190px;
-  }
   .solutions {
     padding: 65px 0 50px;
     clip-path: ellipse(240% 50% at 50% 50%);
@@ -1182,8 +1179,6 @@ footer {
     gap: 34px;
   }
   .product-grid .photo {
-    height: auto;
-    aspect-ratio: 350/230;
     margin-bottom: 16px;
   }
   .product-grid .eyebrow {
@@ -1953,9 +1948,13 @@ html[dir="ltr"] .values strong {
 .news-detail-hero {
   margin: 0;
 }
-.news-gallery--detail .news-gallery-image {
-  height: clamp(200px, 36vw, 480px);
+.news-detail-hero .news-gallery-image {
   border-radius: 5px;
+}
+.news-detail-hero .news-gallery-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 .news-detail-video {
   margin-bottom: 32px;
