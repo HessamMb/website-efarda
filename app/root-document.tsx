@@ -42,6 +42,7 @@ export default function RootDocument({
 }) {
   return (
     <html
+      data-scroll-behavior="smooth"
       lang={locale}
       dir={locale === "fa" ? "rtl" : "ltr"}
       className={`${peyda.variable} h-full antialiased`}
