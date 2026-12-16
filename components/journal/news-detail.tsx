@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import { Copy, ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -53,6 +53,12 @@ export default function NewsDetail({ post, related }: { post: PublishedPost; rel
   const home = locale === "en" ? "/en/" : "/";
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const { content, slug, hasTranslation, publishedAt } = post;
+  useLayoutEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [slug]);
+
   const category = t(content.categoryKey);
   const headings = content.blocks.flatMap((block, index) =>
     block.kind === "heading" ? [{ id: `section-${index + 1}`, text: block.text }] : [],
