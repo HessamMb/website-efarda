@@ -8,13 +8,6 @@
   transition: background-color .4s, color .4s;
 }
 
-@media (prefers-color-scheme: dark) {
-  .orbit-hero {
-    --orbit-bg: #1b1b1b;
-    --orbit-fg: #f1e9e6;
-  }
-}
-
 .orbit-viewport {
   max-inline-size: 100%;
   overflow: clip;
