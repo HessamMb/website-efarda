@@ -131,6 +131,7 @@ export function SiteHeader({
   const { t: translate, i18n } = useTranslation();
   const locale = i18n.language === "en" ? "en" : "fa";
   const companiesMenuId = useId();
+  const productsMenuId = useId();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -150,7 +151,9 @@ export function SiteHeader({
 
   const homeSection = homeHref ? null : hash === "#products" || hash === "#solutions" ? hash : "#top";
   const [menu, setMenu] = useState(false);
-  const [companiesOpen, setCompaniesOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<"companies" | "products" | null>(null);
+  const companiesOpen = openMenu === "companies";
+  const productsOpen = openMenu === "products";
   return (
     <>
       <header className="site-header" data-scrolled={scrolled}>
@@ -187,7 +190,7 @@ export function SiteHeader({
             aria-expanded={menu}
             onClick={() => {
               setMenu(!menu);
-              setCompaniesOpen(false);
+              setOpenMenu(null);
             }}
           >
             {menu ? <X /> : <Menu />}
@@ -199,7 +202,7 @@ export function SiteHeader({
           onClick={(event) => {
             if (event.target instanceof Element && event.target.closest("a")) {
               setMenu(false);
-              setCompaniesOpen(false);
+              setOpenMenu(null);
             }
           }}
         >
@@ -210,11 +213,11 @@ export function SiteHeader({
           <div
             className="company-menu"
             onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) setCompaniesOpen(false);
+              if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
             }}
             onKeyDown={(event) => {
               if (event.key === "Escape" && companiesOpen) {
-                setCompaniesOpen(false);
+                setOpenMenu(null);
                 event.currentTarget.querySelector("button")?.focus();
               }
             }}
@@ -225,7 +228,7 @@ export function SiteHeader({
               data-active={companyGroup || companiesOpen}
               aria-expanded={companiesOpen}
               aria-controls={companiesMenuId}
-              onClick={() => setCompaniesOpen(!companiesOpen)}
+              onClick={() => setOpenMenu(companiesOpen ? null : "companies")}
             >
               {translate("nav.companyGroup")}
               <ChevronDown size={13} aria-hidden="true" />
@@ -248,14 +251,38 @@ export function SiteHeader({
               </li>
             </ul>
           </div>
-          <a href={`${homeHref}#products`} aria-current={homeSection === "#products" ? "location" : undefined}>
-            {translate("nav.products")}
-            <ChevronDown size={13} />
-          </a>
-          <a href={`${homeHref}#solutions`} aria-current={homeSection === "#solutions" ? "location" : undefined}>
-            {translate("nav.solutions")}
-            <ChevronDown size={13} />
-          </a>
+          <div
+            className="company-menu"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setOpenMenu(null);
+            }}
+          >
+            <button
+              type="button"
+              className="company-menu-trigger"
+              data-active={productsOpen || homeSection === "#products" || homeSection === "#solutions"}
+              aria-expanded={productsOpen}
+              aria-controls={productsMenuId}
+              onClick={() => setOpenMenu(productsOpen ? null : "products")}
+            >
+              {translate("nav.productsAndSolutions")}
+              <ChevronDown size={13} aria-hidden="true" />
+            </button>
+            <ul
+              className="company-menu-list products-menu-list"
+              id={productsMenuId}
+              hidden={!productsOpen}
+              onMouseDown={(event) => event.preventDefault()}
+            >
+              <li>{translate("home.intro.payments")}</li>
+              <li>{translate("home.intro.digital")}</li>
+              <li>{translate("home.intro.credit")}</li>
+              <li>{translate("home.intro.assets")}</li>
+            </ul>
+          </div>
           {/* <a href={`${homeHref}#contact`}>{translate("nav.partnership")}</a> */}
           <a href={assetPath(locale === "en" ? "/en/news/" : "/news/")} aria-current={newsPage ? "page" : undefined}>
             {translate("nav.news")}

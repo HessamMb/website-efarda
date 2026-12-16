@@ -2221,6 +2221,17 @@ html[dir="ltr"] .values strong {
   box-shadow: 0 12px 26px rgb(15 52 40 / 12%);
 }
 
+.products-menu-list {
+  width: max-content;
+  max-width: min(100vw - 3rem, 24rem);
+  white-space: normal;
+}
+
+.products-menu-list li {
+  padding: 0.55rem 0.65rem;
+  font-weight: 400;
+}
+
 .navigation .company-menu-list a {
   display: block;
   padding: 0.55rem 0.65rem;
