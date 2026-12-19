@@ -112,6 +112,19 @@ export function QuickLinks({
     </div>
   );
 }
+export function ProductAreas() {
+  const { t: translate, i18n } = useTranslation();
+  const creditHref = assetPath(i18n.language === "en" ? "/en/products/credit/" : "/products/credit/");
+  return (
+    <>
+      <li>{translate("home.intro.payments")}</li>
+      <li>{translate("home.intro.digital")}</li>
+      <li><a href={creditHref}>{translate("home.intro.credit")}</a></li>
+      <li>{translate("home.intro.assets")}</li>
+    </>
+  );
+}
+
 export function SiteHeader({
   homeHref = "",
   newsPage = false,
@@ -277,10 +290,7 @@ export function SiteHeader({
               hidden={!productsOpen}
               onMouseDown={(event) => event.preventDefault()}
             >
-              <li>{translate("home.intro.payments")}</li>
-              <li>{translate("home.intro.digital")}</li>
-              <li>{translate("home.intro.credit")}</li>
-              <li>{translate("home.intro.assets")}</li>
+              <ProductAreas />
             </ul>
           </div>
           {/* <a href={`${homeHref}#contact`}>{translate("nav.partnership")}</a> */}

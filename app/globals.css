@@ -2226,7 +2226,7 @@ html[dir="ltr"] .values strong {
   white-space: normal;
 }
 
-.products-menu-list li {
+.products-menu-list li:not(:has(a)) {
   padding: 0.55rem 0.65rem;
   font-weight: 400;
 }

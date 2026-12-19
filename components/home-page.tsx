@@ -5,7 +5,7 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { LocaleProvider, type Locale } from "@/i18n/provider";
 import { LinkArrow } from "@/components/home-ui";
-import { ContactSection, /* QuickLinks, */ SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { ContactSection, ProductAreas, /* QuickLinks, */ SiteFooter, SiteHeader } from "@/components/site-chrome";
 import building from "@/public/images/home/innovation-building.png";
 import "./home-sections.css";
 import HomeStats from "./home-stats";
@@ -82,9 +82,7 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
               <p>{translate("home.intro.description")}</p>
               <h3>{translate("home.intro.services")}</h3>
               <ul>
-                {["payments", "digital", "credit", "assets"].map((area) => (
-                  <li key={area}>{translate(`home.intro.${area}`)}</li>
-                ))}
+                <ProductAreas />
               </ul>
             </div>
             <div className="home-intro-photo">
@@ -100,7 +98,7 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
         <section id="products" className="products container section">
           <div className="section-heading">
             <h2>{translate("products.title")}</h2>
-            <LinkArrow href="#solutions">{translate("products.all")}</LinkArrow>
+            <LinkArrow href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${locale === "en" ? "/en" : ""}/products/`}>{translate("products.all")}</LinkArrow>
           </div>
           <div className="product-grid">
             {products.map((p) => (
