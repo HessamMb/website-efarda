@@ -307,8 +307,10 @@
   height: 74px;
   width: 64px;
   overflow: hidden;
-  font-size: 20px;
-  color: var(--deep);
+}
+.company-profile-avatar {
+  width: 46.75%;
+  height: auto;
 }
 .company-profile-portrait img {
   object-fit: cover;
@@ -366,6 +368,10 @@
 }
 .company-profile-board .company-profile-portrait {
   grid-row: 1/3;
+}
+.company-profile-board p:nth-child(2) {
+  grid-row: 1/3;
+  align-self: center;
 }
 .company-profile-board h3 {
   font-size: 17px;

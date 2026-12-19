@@ -88,7 +88,13 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
             unoptimized
           />
         ) : (
-          <b>{member.name[0]}</b>
+          <Image
+            className="company-profile-avatar"
+            src={`${companyAssets}/avatar.svg`}
+            alt=""
+            width={30}
+            height={38}
+          />
         )}
       </div>
     );
@@ -154,7 +160,7 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
                   {portrait(ceo)}
                   <div>
                     <h2 id="company-ceo">{boardRoles[ceo.role][locale]}</h2>
-                    <p>{ceo.name}</p>
+                    {ceo.name && <p>{ceo.name}</p>}
                   </div>
                 </section>
               )}
@@ -167,10 +173,10 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
                   {english ? "Board of Directors" : "اعضای هیئت‌مدیره"}
                 </h2>
                 <ul role="list">
-                  {directors.map((member) => (
-                    <li key={member.name} data-role={member.role}>
+                  {directors.map((member, index) => (
+                    <li key={member.name || index} data-role={member.role}>
                       {portrait(member, true)}
-                      <h3>{member.name}</h3>
+                      {member.name && <h3>{member.name}</h3>}
                       <p>{boardRoles[member.role][locale]}</p>
                     </li>
                   ))}
