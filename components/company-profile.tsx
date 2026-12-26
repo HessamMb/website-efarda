@@ -2,6 +2,7 @@ import { pageAlternates } from "@/app/page-alternates";
 import { Suspense } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
+import CompanyDescription from "./company-description";
 import CompanyMap from "./company-map";
 import NewsCardsGrid from "@/components/journal/news-cards-grid";
 import { notFound } from "next/navigation";
@@ -123,9 +124,11 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
                 : company.legalName[locale]}
             </span>
             <h1>{company.name[locale]}</h1>
-            {company.description[locale].split("\n").map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+            <CompanyDescription
+              key={company.slug}
+              text={company.description[locale]}
+              locale={locale}
+            />
             {company.website && (
               <a href={company.website} target="_blank" rel="noopener noreferrer">
                 {english ? "Visit company website" : "ورود به وب‌سایت شرکت"}

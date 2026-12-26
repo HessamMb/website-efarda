@@ -146,6 +146,30 @@
   gap: 6%;
   padding: 48px;
 }
+.company-profile .company-panel > .company-map {
+  align-self: start;
+}
+.company-description {
+  white-space: pre-line;
+}
+.company-description[data-expanded="false"] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+.company-description-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--soft);
+  font-weight: 700;
+  cursor: pointer;
+}
+.company-description-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
 .company-panel > div:first-child > span {
   display: inline-block;
   border: 1px solid var(--soft);
