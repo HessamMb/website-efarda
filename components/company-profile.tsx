@@ -123,7 +123,9 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
                 : company.legalName[locale]}
             </span>
             <h1>{company.name[locale]}</h1>
-            <p>{company.description[locale]}</p>
+            {company.description[locale].split("\n").map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
             {company.website && (
               <a href={company.website} target="_blank" rel="noopener noreferrer">
                 {english ? "Visit company website" : "ورود به وب‌سایت شرکت"}
