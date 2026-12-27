@@ -20,7 +20,7 @@ const COPY = {
     heroLabel: "تماس با ما",
     heroTitle: <>گفت‌وگو، آغاز یک<br />ارتباط بهتر است</>,
     intro: "از همین‌جا شروع کنیم",
-    heroText: "پرسشی درباره محصولات دارید یا به همکاری فکر می‌کنید؟ مسیر متناسب با موضوعتان را انتخاب کنید یا برای ما پیام بگذارید.",
+    heroText: "پرسشی درباره محصولات دارید یا به همکاری فکر می‌کنید؟ از طریق تلفن یا ایمیل با ما در ارتباط باشید.",
     offices: "دفاتر ارتباط فردا",
     headquarters: "دفتر مرکزی",
     tehran: "دفتر تهران",
@@ -31,20 +31,8 @@ const COPY = {
     tehranAddress: "تهران، میدان ونک، گاندی جنوبی، نبش دوازدهم، پلاک ۲، مجتمع نوآوری کمان",
     phone: "تلفن",
     fax: "نمابر",
-    nameHint: "نام شما",
-    phoneHint: "شماره تلفن همراه",
-    formTitle: "پیامتان را با ما در میان بگذارید",
-    formText:
-      "موضوع و راه ارتباطی خود را بنویسید تا گفت‌وگو را از جای درستی شروع کنیم.",
-    fieldName: "نام و نام خانوادگی",
-    fieldPhone: "شماره تماس",
     fieldEmail: "ایمیل",
-    fieldSubject: "موضوع پیام",
-    fieldMessage: "متن پیام",
-    fieldMessagePlaceholder: "برای ما بنویسید…",
     warning: "لطفاً رمز، اطلاعات کارت و سایر اطلاعات حساس بانکی را در پیام وارد نکنید.",
-    submitButton: "ارسال پیام",
-    submitRequired: "* تکمیل این موارد ضروری است.",
     infoTitle: "راه‌های ارتباط با ما",
     infoIntro: "ارتباط مستقیم با شرکت",
     infoPhoneLabel: "تلفن ساختمان مرکزی",
@@ -59,7 +47,7 @@ const COPY = {
     heroLabel: "Contact us",
     heroTitle: "A better connection starts with a conversation",
     heroText:
-      "Have a question about our products or a partnership in mind? Choose the right path and leave us a message.",
+      "Have a question about our products or a partnership in mind? Reach us by phone or email.",
     offices: "Ertebat Farda offices",
     intro: "Start here",
     headquarters: "Head office",
@@ -71,20 +59,8 @@ const COPY = {
     tehranAddress: "Kaman Innovation Complex, No. 2, corner of 12th Street, South Gandhi Street, Vanak Square, Tehran",
     phone: "Phone",
     fax: "Fax",
-    nameHint: "Your name",
-    phoneHint: "Mobile number",
-    formTitle: "Share your message with us",
-    formText:
-      "Tell us the subject and the best way to reach you so we can start the conversation in the right place.",
-    fieldName: "Full name",
-    fieldPhone: "Phone number",
     fieldEmail: "Email",
-    fieldSubject: "Message subject",
-    fieldMessage: "Message text",
-    fieldMessagePlaceholder: "Write to us…",
     warning: "Please leave passwords, card details and other sensitive banking information out of your message.",
-    submitButton: "Send message",
-    submitRequired: "* Required fields",
     infoTitle: "Ways to reach us",
     infoIntro: "Direct contact with the company",
     infoPhoneLabel: "Head office phone",
@@ -94,23 +70,6 @@ const COPY = {
     faqProducts: "Getting started with our products",
     faqJournal: "Readings from Farda Journal",
   },
-} as const;
-
-const SUBJECT_OPTIONS = {
-  fa: [
-    { value: "", label: "انتخاب موضوع" },
-    { value: "products", label: "پرسش دربارهٔ محصولات" },
-    { value: "partnership", label: "پیشنهاد همکاری" },
-    { value: "general", label: "موضوع عمومی" },
-    { value: "support", label: "پشتیبانی" },
-  ],
-  en: [
-    { value: "", label: "Choose a subject" },
-    { value: "products", label: "Questions about products" },
-    { value: "partnership", label: "Partnership proposal" },
-    { value: "general", label: "General topic" },
-    { value: "support", label: "Support" },
-  ],
 } as const;
 
 export default function ContactPage({ locale }: { locale: Locale }) {
@@ -221,80 +180,9 @@ function ContactDocument({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section className="ct-form-section">
-          <div className="container ct-form-inner">
-            <div className="ct-form ct-reveal">
-              <h2>{copy.formTitle}</h2>
-              <p>{copy.formText}</p>
-              <form onSubmit={(event) => event.preventDefault()}>
-                <div className="ct-form-row">
-                  <div className="ct-field">
-                    <label htmlFor="ct-name">{copy.fieldName}</label>
-                    <input
-                      id="ct-name"
-                      name="name"
-                      type="text"
-                      placeholder={copy.nameHint}
-                      required
-                    />
-                  </div>
-                  <div className="ct-field">
-                    <label htmlFor="ct-phone">{copy.fieldPhone}</label>
-                    <input
-                      id="ct-phone"
-                      name="phone"
-                      type="tel"
-                      placeholder={copy.phoneHint}
-                      required
-                    />
-                  </div>
-                </div>
-                <div className="ct-form-row">
-                  <div className="ct-field">
-                    <label htmlFor="ct-subject">{copy.fieldSubject}</label>
-                    <select
-                      id="ct-subject"
-                      name="subject"
-                      defaultValue=""
-                      required
-                    >
-                      {SUBJECT_OPTIONS[locale].map((opt) => (
-                        <option key={opt.value} value={opt.value} disabled={opt.value === ""}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="ct-field">
-                    <label htmlFor="ct-email">{copy.fieldEmail}</label>
-                    <input
-                      id="ct-email"
-                      name="email"
-                      type="email"
-                      placeholder="example@domain.com"
-                    />
-                  </div>
-                </div>
-                <div className="ct-field">
-                  <label htmlFor="ct-message">{copy.fieldMessage}</label>
-                  <textarea
-                    id="ct-message"
-                    name="message"
-                    rows={5}
-                    placeholder={copy.fieldMessagePlaceholder}
-                    required
-                  />
-                </div>
-                <small>{copy.warning}</small>
-                <div className="ct-actions">
-                  <button type="submit" className="button">
-                    {copy.submitButton} {locale === "fa" ? "←" : "→"}
-                  </button>
-                  <small>{copy.submitRequired}</small>
-                </div>
-              </form>
-            </div>
-            <aside className="ct-info ct-reveal">
+        <section className="ct-channels">
+          <div className="container">
+            <div className="ct-info ct-reveal">
               <h2>{copy.infoTitle}</h2>
               <p>{copy.infoIntro}</p>
               <ul>
@@ -310,7 +198,8 @@ function ContactDocument({ locale }: { locale: Locale }) {
                   </li>
                 ))}
               </ul>
-            </aside>
+            <p>{copy.warning}</p>
+            </div>
           </div>
         </section>
 

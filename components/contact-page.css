@@ -88,85 +88,15 @@
 .ct-info a {
   display: block;
 }
-.ct-form-section {
+.ct-channels {
   background: var(--surface-subtle);
   padding-block: 64px;
-}
-.ct-form-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 352px;
-  align-items: start;
-  gap: 48px;
-}
-.ct-form,
-.ct-form form,
-.ct-form-row {
-  display: grid;
-  gap: 24px;
-}
-.ct-form form {
-  font-size: 14px;
-  line-height: 24px;
-  color: var(--text-primary);
-}
-.ct-form-row {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.ct-field {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-}
-.ct-field label {
-  font-weight: 600;
-}
-.ct-field:has(:required) label::after {
-  content: " *";
-}
-.ct-field :is(input, select, textarea) {
-  width: 100%;
-  min-width: 0;
-  padding: 13px 14px;
-  border: 1px solid var(--border-default);
-  border-radius: 4px;
-  background: white;
-  font: inherit;
-  text-align: start;
-}
-.ct-field input[type="tel"] {
-  text-align: inherit;
-}
-.ct-field ::placeholder,
-.ct-field select:invalid,
-.ct-actions small,
-.ct-form form > small {
-  color: var(--text-secondary);
-  opacity: 1;
-}
-.ct-field textarea {
-  min-height: 156px;
-  resize: vertical;
-}
-.ct-form small {
-  font-size: 12px;
-  line-height: 20px;
-}
-.ct-actions {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.ct-actions .button {
-  width: 184px;
-  border-radius: 0;
-  text-align: start;
-  padding: 14px;
 }
 .ct-info {
   padding: 28px;
   background: var(--brand-deep);
   color: white;
-  min-height: 528px;
+
 }
 .contact-page .ct-info h2,
 .contact-page .ct-faq h2 {
@@ -179,7 +109,8 @@
 }
 .ct-info ul {
   display: grid;
-  gap: 44px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
 }
 .ct-info li {
   display: flex;
@@ -233,7 +164,6 @@
   }
 }
 @media (max-width: 1099px) {
-  .ct-form-inner,
   .ct-faq-inner {
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: 24px;
@@ -249,7 +179,6 @@
 @media (max-width: 900px) {
   .ct-hero,
   .ct-office-grid,
-  .ct-form-inner,
   .ct-faq-inner {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -279,22 +208,12 @@
     padding: 20px;
   }
   .ct-offices,
-  .ct-form-section,
+  .ct-channels,
   .ct-faq {
     padding-block: 36px;
   }
   .contact-page main h2 {
     font-size: 21px;
     line-height: 34px;
-  }
-  .ct-form-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ct-actions {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .ct-actions .button {
-    width: 100%;
   }
 }
