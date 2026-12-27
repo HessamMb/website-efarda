@@ -5,9 +5,7 @@ import type { Locale } from "@/i18n/provider";
 type Company = (typeof companies)[number];
 
 export function CompanyLogo({ company }: { company: Company }) {
-  const src = company.slug === "ertebat-farda"
-    ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/header/logo.png"
-    : `${companyAssets}/${company.slug}.svg`;
+  const src = `${companyAssets}/${company.slug}.svg`;
   return <Image src={src} width={220} height={80} alt="" unoptimized />;
 }
 
