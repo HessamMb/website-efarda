@@ -116,7 +116,7 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
           </a>
           {company.name[locale]}
         </nav>
-        <header className="company-panel">
+        <header className="company-panel" data-company={company.slug}>
           <div>
             <span>
               {company.legalName[locale] === company.name[locale]

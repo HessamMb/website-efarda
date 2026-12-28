@@ -163,7 +163,7 @@
   align-items: center;
   gap: 4px;
   min-height: 44px;
-  color: var(--soft);
+  color: var(--panel-toggle, var(--panel-copy, white));
   font-weight: 700;
   cursor: pointer;
 }
@@ -195,8 +195,110 @@
   border-radius: 6px;
   font-weight: 700;
 }
-.company-panel > div:first-child > a:hover {
+.company-panel[data-company="finnova"] {
+  --panel-bg: #3d2117;
+  --panel-tint: #dc783b;
+  --panel-action: #f5b88e;
+  --panel-copy: #f3d6c5;
+  --panel-action-text: #3d2117;
+}
+.company-panel[data-company="pipa"] {
+  --panel-bg: #295280;
+  --panel-tint: #112548;
+  --panel-action: #52a4ff;
+}
+.company-panel[data-company="bamdad-roshan"] {
+  --panel-bg: #16835b;
+  --panel-tint: #05063f;
+  --panel-action: #05063f;
+}
+.company-panel[data-company="finnotech"] {
+  --panel-bg: #1a4b81;
+  --panel-tint: #5b95fc;
+  --panel-action: #52a4ff;
+}
+.company-panel[data-company="damavand"] {
+  --panel-bg: #005e98;
+  --panel-tint: #031940;
+  --panel-action: #52a4ff;
+}
+.company-panel[data-company="razi-insurance"] {
+  --panel-bg: #306f95;
+  --panel-tint: #031940;
+  --panel-action: #52a4ff;
+}
+.company-panel[data-company="lendo"] {
+  --panel-bg: #1c835d;
+  --panel-tint: #090f84;
+  --panel-action: #23427d;
+}
+.company-panel[data-company="infono"] {
+  --panel-bg: #d1982e;
+  --panel-tint: #46320b;
+  --panel-action: #b78427;
+  --panel-toggle: #243c33;
+}
+.company-panel[data-company="behin-farda"] {
+  --panel-bg: #997c54;
+  --panel-tint: #1f2126;
+  --panel-action: #cc9f5e;
+  --panel-toggle: #1f170f;
+}
+.company-panel[data-company="ertebat-farda"] {
+  --panel-bg: #103f32;
+  --panel-tint: #16835b;
+  --panel-action: #b7ddc6;
+  --panel-copy: #c9e1d4;
+  --panel-action-text: #103f32;
+}
+.company-panel[data-company="nedaye-pardakht"] {
+  --panel-bg: #1a9ca9;
+  --panel-tint: #dc783b;
+  --panel-action: #005d78;
+  --panel-toggle: #1f170f;
+  --panel-orbit: #005d78;
+}
+.company-panel[data-company="timcheh"] {
+  --panel-bg: #028996;
+  --panel-tint: #dc783b;
+  --panel-action: #045b74;
+  --panel-toggle: #1f170f;
+  --panel-orbit: #03576f;
+}
+.company-panel[data-company="segal"] {
+  --panel-bg: #c19350;
+  --panel-tint: #dc783b;
+  --panel-action: #76530e;
+  --panel-toggle: #1f170f;
+  --panel-orbit: #614b1f;
+}
+.company-profile .company-panel {
+  background: var(--panel-bg, var(--deep));
+}
+.company-profile .company-panel p {
+  color: var(--panel-copy, white);
+}
+.company-profile .company-panel > div:first-child > span {
+  border-color: var(--panel-copy, white);
+}
+.company-profile .company-panel > div:first-child > a {
+  background: var(--panel-action, var(--soft));
+  color: var(--panel-action-text, white);
+}
+.company-profile .company-panel > div:first-child > a:hover {
   background: white;
+  color: var(--panel-bg, var(--deep));
+}
+.company-profile .company-map {
+  background-color: color-mix(in srgb, var(--panel-tint) 19%, transparent);
+}
+.company-profile .map-logo {
+  background: white;
+}
+.company-profile .map-orbit,
+.company-profile .map-orbit::before,
+.company-profile .map-orbit::after {
+  border-color: color-mix(in srgb, var(--panel-orbit, white) 48%, transparent);
 }
 .network-panel {
   grid-template-columns: 1fr 60%;
