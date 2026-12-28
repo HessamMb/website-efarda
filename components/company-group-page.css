@@ -267,10 +267,67 @@
 }
 .company-panel[data-company="segal"] {
   --panel-bg: #c19350;
-  --panel-tint: #dc783b;
+  --panel-map: #966e37;
   --panel-action: #76530e;
   --panel-toggle: #1f170f;
-  --panel-orbit: #614b1f;
+}
+.company-panel[data-company="segal"] > div:first-child > span,
+.company-panel[data-company="segal"] .company-description-toggle svg {
+  display: none;
+}
+.company-panel[data-company="segal"] .company-description-toggle {
+  margin-top: 4px;
+  padding-inline: 8px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+@media (min-width: 1051px) {
+  .company-panel[data-company="segal"] {
+    grid-template-columns: 555fr 530fr;
+    gap: 48px;
+    padding-inline-start: 10%;
+    align-items: start;
+  }
+  .company-panel[data-company="segal"] h1 {
+    font-size: 64px;
+    line-height: 80px;
+    margin: 0;
+  }
+  .company-panel[data-company="segal"] .company-description,
+  .company-panel[data-company="segal"] .company-description-toggle {
+    font-size: 18px;
+    line-height: 32px;
+  }
+  .company-panel[data-company="segal"] .company-description {
+    margin-top: 16px;
+  }
+  .company-panel[data-company="segal"] .company-description[data-expanded="false"] {
+    -webkit-line-clamp: 4;
+  }
+  .company-panel[data-company="segal"] > div:first-child > a {
+    min-width: 236px;
+    justify-content: space-between;
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+}
+.company-panel[data-company="segal"] .company-map {
+  aspect-ratio: 530 / 300;
+}
+.company-panel[data-company="segal"] .map-orbit {
+  --soft: white;
+}
+.company-panel[data-company="segal"] .map-orbit::after {
+  border-style: dashed;
+}
+.company-panel[data-company="segal"] .map-logo {
+  background: white;
+  width: 38.3%;
+  height: 33%;
+  border-radius: 16px;
+}
+.company-panel[data-company="segal"] .map-logo > img {
+  height: 66%;
 }
 .company-profile .company-panel {
   background: var(--panel-bg, var(--deep));
@@ -290,7 +347,7 @@
   color: var(--panel-bg, var(--deep));
 }
 .company-profile .company-map {
-  background-color: color-mix(in srgb, var(--panel-tint) 19%, transparent);
+  background-color: var(--panel-map, color-mix(in srgb, var(--panel-tint) 19%, transparent));
 }
 .company-profile .map-logo {
   background: white;

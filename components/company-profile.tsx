@@ -126,6 +126,7 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
             <h1>{company.name[locale]}</h1>
             <CompanyDescription
               key={company.slug}
+              expandLabel={company.slug === "segal" ? "بیشتر بخوانید" : undefined}
               text={company.description[locale]}
               locale={locale}
             />

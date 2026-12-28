@@ -7,9 +7,11 @@ import type { Locale } from "@/i18n/provider";
 export default function CompanyDescription({
   text,
   locale,
+  expandLabel,
 }: {
   text: string;
   locale: Locale;
+  expandLabel?: string;
 }) {
   const id = useId();
   const paragraph = useRef<HTMLParagraphElement>(null);
@@ -46,7 +48,7 @@ export default function CompanyDescription({
           onClick={() => setExpanded(!expanded)}
         >
           {locale === "fa"
-            ? expanded ? "کمتر" : "بیشتر"
+            ? expanded ? "کمتر" : expandLabel ?? "بیشتر"
             : expanded ? "Show less" : "Read more"}
           <ChevronDown size={18} aria-hidden="true" />
         </button>
