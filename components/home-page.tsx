@@ -5,6 +5,7 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { LocaleProvider, type Locale } from "@/i18n/provider";
 import { LinkArrow } from "@/components/home-ui";
+import { companyHref } from "@/data/companies";
 import { ContactSection, ProductAreas, /* QuickLinks, */ SiteFooter, SiteHeader } from "@/components/site-chrome";
 import building from "@/public/images/home/innovation-building.png";
 import "./home-sections.css";
@@ -207,7 +208,7 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
             <span className="eyebrow">{translate("app.eyebrow")}</span>
             <h2>{translate("app.title")}</h2>
             <p>{translate("app.description")}</p>
-            <LinkArrow href="#faq" className="button light">
+            <LinkArrow href={companyHref(locale, "pipa")} className="button light">
               {translate("app.cta")}
             </LinkArrow>
           </div>

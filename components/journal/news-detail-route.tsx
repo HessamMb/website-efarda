@@ -37,7 +37,7 @@ export function NewsDetailRoute(props: NewsDetailProps) {
   return (
     <Suspense
       fallback={
-        <main className="container">
+        <main className="container" aria-busy="true">
           <p role="status">
             {props.locale === "en" ? "Loading article…" : "در حال بارگذاری خبر…"}
           </p>

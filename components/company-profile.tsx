@@ -49,7 +49,7 @@ export function CompanyProfile(props: CompanyProfileProps) {
   return (
     <Suspense
       fallback={
-        <main className="container company-page">
+        <main className="container company-page" aria-busy="true">
           <p role="status">
             {props.locale === "en"
               ? "Loading company profile…"
