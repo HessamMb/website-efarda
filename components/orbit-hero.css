@@ -74,7 +74,7 @@
 }
 
 .orbit-stage {
-  --orbit-stage-height: 82svh;
+  --orbit-stage-height: calc(100vh - var(--site-header-height));
   --orbit-zoom-in: 0;
   --orbit-zoom-out: 0;
   position: relative;
@@ -82,6 +82,12 @@
   align-items: center;
   height: var(--orbit-stage-height);
   overflow: clip;
+}
+
+@supports (height: 100dvh) {
+  .orbit-stage {
+    --orbit-stage-height: calc(100dvh - var(--site-header-height));
+  }
 }
 
 .orbit-camera {
@@ -143,7 +149,6 @@ html[dir="ltr"] .orbit-intro-copy { inset-inline-start: auto; inset-inline-end: 
 .orbit-caption a { pointer-events: auto; }
 
 @media (max-width: 679px) {
-  .orbit-stage { --orbit-stage-height: 86svh; }
   .orbit-camera {
     --orbit-camera-x: calc(-3.15% * (1 - var(--orbit-zoom-out)));
     --orbit-camera-y: calc(var(--orbit-stage-height) * -.2 * (1 - var(--orbit-zoom-in)));

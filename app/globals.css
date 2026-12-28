@@ -10,7 +10,10 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 143px;
+  --header-main-height: 74px;
+  --header-nav-height: 44px;
+  --site-header-height: calc(var(--header-main-height) + var(--header-nav-height) + 1px);
+  scroll-padding-top: calc(var(--site-header-height) + 24px);
 }
 body {
   margin: 0;
@@ -152,7 +155,7 @@ small {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 74px;
+  height: var(--header-main-height);
 }
 .logo {
   width: 200px;
@@ -195,7 +198,7 @@ small {
 .navigation {
   display: flex;
   gap: 36px;
-  height: 44px;
+  height: var(--header-nav-height);
   align-items: center;
   font-size: 13px;
 }
@@ -825,13 +828,9 @@ footer {
     width: calc(100% - 64px);
   }
   html {
-    scroll-padding-top: 163px;
-  }
-  .header-main {
-    height: 94px;
+    --header-main-height: 94px;
   }
   .navigation {
-    height: 44px;
     justify-content: flex-start;
     gap: clamp(12px, 2.8vw, 30px);
   }
@@ -1043,10 +1042,10 @@ footer {
     font-size: 10px;
   }
   html {
-    scroll-padding-top: 103px;
+    --header-main-height: 78px;
+    --header-nav-height: 0px;
   }
   .header-main {
-    height: 78px;
     justify-content: center;
     position: relative;
   }
@@ -1067,7 +1066,7 @@ footer {
     height: auto;
   }
   .navigation.is-open {
-    max-height: calc(100dvh - 79px);
+    max-height: calc(100dvh - var(--site-header-height));
     overflow-y: auto;
     display: flex;
     flex-direction: column;
