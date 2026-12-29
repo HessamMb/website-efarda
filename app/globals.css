@@ -1520,7 +1520,7 @@ footer {
 /* Curves follow the concave upper edge and raised lower edge in the references. */
 .solutions {
   clip-path: none;
-  overflow: hidden;
+  overflow: clip;
 }
 .solutions::before,
 .solutions::after {
