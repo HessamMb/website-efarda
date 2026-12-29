@@ -7,20 +7,13 @@ import { LocaleProvider, type Locale } from "@/i18n/provider";
 import { LinkArrow } from "@/components/home-ui";
 import { companyHref } from "@/data/companies";
 import { ContactSection, ProductAreas, /* QuickLinks, */ SiteFooter, SiteHeader } from "@/components/site-chrome";
+import messagesSquare from "@/public/images/home/messages-square.svg";
 import building from "@/public/images/home/innovation-building.png";
 import "./home-sections.css";
 import HomeStats from "./home-stats";
 import { productHref } from "@/data/products";
 import OrbitHero from "@/components/orbit-hero";
 import JournalSection from "@/components/journal/journal-section";
-import {
-  // Sprout,
-  // Users,
-  // Sparkles,
-  MessagesSquare,
-  Plus,
-} from "lucide-react";
-// import type { LucideIcon } from "lucide-react";
 import hamrahCard from "@/public/images/products/hamrah-card.webp";
 import iranCard from "@/public/images/products/iran-card.webp";
 import blockImage from "@/public/images/products/block.webp";
@@ -35,6 +28,11 @@ import solutionsImage from "@/public/images/products/solutions.webp";
 //     src: `/images/news/${name}.webp`,
 //     ...photoSizes[name],
 //   }));
+
+const faqColumns = [
+  ["audience", "advantages", "banks"],
+  ["organizations", "custom", "integration", "partnership"],
+] as const;
 
 function getContent(translate: TFunction, locale: Locale) {
   const products = [
@@ -241,32 +239,20 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
         <HomeStats locale={locale} />
         <section id="faq" className="faq container section">
           <div className="faq-intro">
-            <MessagesSquare size={30} strokeWidth={1.3} />
+            <Image src={messagesSquare} width={30} height={30} alt="" />
             <h2>{translate("faq.title")}</h2>
             <p>{translate("faq.description")}</p>
-            <LinkArrow href="#products">
-              {translate("nav.productGuide")}
-            </LinkArrow>
           </div>
           <div className="questions">
-            {[
-              [
-                translate("faq.hamrah.question"),
-                translate("faq.hamrah.answer"),
-              ],
-              [translate("faq.iran.question"), translate("faq.iran.answer")],
-              [
-                translate("faq.solutions.question"),
-                translate("faq.solutions.answer"),
-              ],
-            ].map(([q, a]) => (
-              <details key={q}>
-                <summary>
-                  <Plus size={27} />
-                  {q}
-                </summary>
-                <p>{a}</p>
-              </details>
+            {faqColumns.map(column => (
+              <div className="question-column" key={column[0]}>
+                {column.map(key => (
+                  <details key={key} name="home-faq" open={key === "audience"}>
+                    <summary>{translate(`faq.${key}.question`)}</summary>
+                    <p>{translate(`faq.${key}.answer`)}</p>
+                  </details>
+                ))}
+              </div>
             ))}
           </div>
         </section>
