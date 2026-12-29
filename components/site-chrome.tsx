@@ -5,14 +5,9 @@ import { PostSearch } from "./post-search";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import {
-  ArrowUp,
-  BookOpen,
-  BriefcaseBusiness,
-  Building2,
   ChevronDown,
   CircleHelp,
   CreditCard,
-  Handshake,
   Headphones,
   Menu,
   Network,
@@ -35,13 +30,7 @@ export function contactHref(locale: "fa" | "en") {
   return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${locale === "en" ? "/en" : ""}/contact/`;
 }
 
-export function QuickLinks({
-  footer = false,
-  homeHref = "",
-}: {
-  footer?: boolean;
-  homeHref?: string;
-}) {
+export function QuickLinks({ homeHref = "" }: { homeHref?: string }) {
   const { t: translate } = useTranslation();
   const quick: [LucideIcon, string, string, string][] = [
     [
@@ -69,39 +58,9 @@ export function QuickLinks({
       "#faq",
     ],
   ];
-  const footerQuick: [LucideIcon, string, string, string][] = [
-    quick[0],
-    quick[1],
-    [
-      Handshake,
-      translate("nav.partnership"),
-      translate("shortcuts.partnership.description"),
-      "#contact",
-    ],
-    [
-      BookOpen,
-      translate("nav.journal"),
-      translate("shortcuts.journal.description"),
-      "#journal",
-    ],
-    [
-      Building2,
-      translate("nav.about"),
-      translate("shortcuts.about.description"),
-      "#about",
-    ],
-    quick[2],
-    quick[3],
-    [
-      BriefcaseBusiness,
-      translate("nav.careers"),
-      translate("shortcuts.careers.description"),
-      "#contact",
-    ],
-  ];
   return (
-    <div className={footer ? "footer-shortcuts" : "quick-grid"}>
-      {(footer ? footerQuick : quick).map(([Icon, title, text, href]) => (
+    <div className="quick-grid">
+      {quick.map(([Icon, title, text, href]) => (
         <a href={`${homeHref}${href}`} key={title}>
           <Icon size={28} strokeWidth={1.4} />
           <div>
@@ -391,76 +350,42 @@ export function ContactSection() {
 }
 
 export function SiteFooter({ homeHref = "" }: { homeHref?: string }) {
-  const { t: translate } = useTranslation();
+  const { t: translate, i18n } = useTranslation();
+  const locale = i18n.language === "en" ? "en" : "fa";
+  const links = [
+    { icon: "building", href: aboutHref(locale), title: "nav.about", caption: "shortcuts.about.description" },
+    { icon: "network", href: homeHref + "#solutions", title: "footer.solutions", caption: "footer.solutionsCaption" },
+    { icon: "help", href: homeHref + "#faq", title: "nav.productGuide", caption: "footer.guideCaption" },
+  ];
+
   return (
     <footer id="footer">
       <div className="container">
-        <QuickLinks footer homeHref={homeHref} />
         <div className="footer-main">
           <div className="footer-brand">
             <a href={homeHref || "#top"}>
-              <Image
-                src={assetPath("/images/header/logo.svg")}
-                alt={translate("brand.name")}
-                width={208}
-                height={57}
-                loading="eager"
-              />
+              <Image src={assetPath("/images/footer/logo.svg")} alt={translate("brand.name")} width={184} height={49} />
             </a>
             <p>{translate("footer.description")}</p>
             <small>{translate("brand.tagline")}</small>
           </div>
-          {[
-            [
-              translate("footer.about"),
-              translate("footer.aboutUs"),
-              translate("shortcuts.about.description"),
-              translate("about.eyebrow"),
-              translate("nav.journal"),
-            ],
-            [
-              translate("footer.products"),
-              translate("brand.hamrah"),
-              translate("brand.iran"),
-              translate("footer.fintech"),
-              translate("footer.guide"),
-            ],
-            [
-              translate("footer.contact"),
-              translate("nav.contact"),
-              translate("footer.partnership"),
-              translate("nav.careers"),
-              translate("footer.faq"),
-            ],
-          ].map((group, i) => (
-            <div className="footer-column" key={group[0]}>
-              <h4>{group[0]}</h4>
-              {group.slice(1).map((t, j) => (
-                <a
-                  key={t}
-                  href={
-                    homeHref + (i === 0
-                      ? j === 3
-                        ? "#journal"
-                        : "#about"
-                      : i === 1
-                        ? "#products"
-                        : j === 3
-                          ? "#faq"
-                          : "#contact")
-                  }
-                >
-                  {t}
-                </a>
-              ))}
-            </div>
-          ))}
+          <div className="footer-shortcuts">
+            {links.map(({ icon, href, title, caption }) => (
+              <a href={href} key={icon}>
+                <Image src={assetPath(`/images/footer/${icon}.svg`)} alt="" width={27} height={27} />
+                <span>
+                  <strong>{translate(title)}</strong>
+                  <small>{translate(caption)}</small>
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
         <div className="footer-bottom">
           <small>{translate("footer.copyright")}</small>
           <div>
             <a href="#top" aria-label={translate("a11y.backToTop")}>
-              <ArrowUp size={18} />
+              <Image src={assetPath("/images/footer/up.svg")} alt="" width={18} height={18} />
             </a>
             <span>{translate("footer.privacy")}</span>
             <span>{translate("footer.terms")}</span>
