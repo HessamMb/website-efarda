@@ -13,13 +13,13 @@ import HomeStats from "./home-stats";
 import OrbitHero from "@/components/orbit-hero";
 import JournalSection from "@/components/journal/journal-section";
 import {
-  Sprout,
-  Users,
-  Sparkles,
+  // Sprout,
+  // Users,
+  // Sparkles,
   MessagesSquare,
   Plus,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+// import type { LucideIcon } from "lucide-react";
 import hamrahCard from "@/public/images/products/hamrah-card.webp";
 import iranCard from "@/public/images/products/iran-card.webp";
 import blockImage from "@/public/images/products/block.webp";
@@ -27,13 +27,13 @@ import hamrahCardInHand from "@/public/images/products/hamrah-card-in-hand.webp"
 import hamrahCardTransfer from "@/public/images/products/hamrah-card-transfer.webp";
 import iranCardPlatinum from "@/public/images/products/iran-card-platinum.webp";
 import solutionsImage from "@/public/images/products/solutions.webp";
-import photoSizes from "@/public/images/news/manifest.json";
+// import photoSizes from "@/public/images/news/manifest.json";
 
-const companyPhotos = (["ceo-appointment-team", "finex-meetings", "finex-roundtable", "finex-booth"] as const)
-  .map((name) => ({
-    src: `/images/news/${name}.webp`,
-    ...photoSizes[name],
-  }));
+// const companyPhotos = (["ceo-appointment-team", "finex-meetings", "finex-roundtable", "finex-booth"] as const)
+//   .map((name) => ({
+//     src: `/images/news/${name}.webp`,
+//     ...photoSizes[name],
+//   }));
 
 function getContent(translate: TFunction) {
   const products = [
@@ -204,6 +204,7 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
             </LinkArrow>
           </div>
         </section>
+        {/*
         <section id="about" className="about">
           <div className="container about-inner">
             <div className="about-copy">
@@ -235,6 +236,7 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
             <div className="about-motto">{translate("about.motto")}</div>
           </div>
         </section>
+        */}
         <HomeStats locale={locale} />
         <section id="faq" className="faq container section">
           <div className="faq-intro">

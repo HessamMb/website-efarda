@@ -368,7 +368,7 @@ export const products = [
   },
   {
     slug: "neobank",
-    category: "solutions",
+    category: "digital",
     logo: "neobank-logo.svg",
     website: null,
     fa: {

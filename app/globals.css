@@ -544,6 +544,7 @@ small {
   margin-top: 6px;
 }
 .app-promo {
+  margin-block: 80px;
   background: var(--deep);
   color: #fff;
   display: grid;
