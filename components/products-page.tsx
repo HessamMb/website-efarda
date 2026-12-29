@@ -119,15 +119,18 @@ export default function ProductsPage({
                   <a href={categoryHref}>{category.name}</a>
                   <h1>{detail.name}</h1>
                   <p>{detail.intro}</p>
-                  <a
-                    className="catalog-visit"
-                    href={product.website ?? home + "contact/"}
-                  >
-                    {product.website
-                      ? local("ورود به سایت ", "Visit ") + detail.name
-                      : local("تماس با ما", "Contact us")}{" "}
-                    <ArrowLeft size={18} />
-                  </a>
+                  {!product.hideContact && (
+                    <a
+                      className="catalog-visit"
+                      href={product.website ?? home + "contact/"}
+                    >
+                      {product.website
+                        ? product.websiteLabel?.[locale] ??
+                          local("ورود به سایت ", "Visit ") + detail.name
+                        : local("تماس با ما", "Contact us")}{" "}
+                      <ArrowLeft size={18} />
+                    </a>
+                  )}
                 </div>
                 <div className="catalog-logo">
                   {product.logo && (

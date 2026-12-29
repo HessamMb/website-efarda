@@ -5,6 +5,7 @@ export const products = [
     slug: "fmart",
     category: "solutions",
     logo: "fmart-logo.webp",
+    hideContact: true,
     website: null,
     fa: {
       name: "اف مارت",
@@ -48,7 +49,8 @@ export const products = [
     slug: "iran-card",
     category: "payments",
     logo: "iran-card-logo.svg",
-    website: null,
+    website: "https://iranian.cards/",
+    websiteLabel: { fa: "آدرس سایت", en: "Website" },
     fa: {
       name: "ایران‌کارت",
       intro:
@@ -70,7 +72,8 @@ export const products = [
     slug: "block",
     category: "solutions",
     logo: "block-logo.svg",
-    website: null,
+    website: "https://block.ir/",
+    websiteLabel: { fa: "آدرس سایت", en: "Website" },
     fa: {
       name: "بلوک",
       intro:
@@ -243,6 +246,7 @@ export const products = [
     slug: "uniti",
     category: "payments",
     logo: "uniti-logo.svg",
+    hideContact: true,
     website: null,
     fa: {
       name: "یونیتی",
@@ -306,6 +310,7 @@ export const products = [
     slug: "bank-cards",
     category: "payments",
     logo: "bank-cards-logo.svg",
+    hideContact: true,
     website: null,
     fa: {
       name: "کارت‌های بانکی",
@@ -372,6 +377,7 @@ export const products = [
     slug: "neobank",
     category: "digital",
     logo: "neobank-logo.svg",
+    hideContact: true,
     website: null,
     fa: {
       name: "نئوبانک",
@@ -415,7 +421,8 @@ export const products = [
     slug: "noavaran-amin",
     category: "solutions",
     logo: "noavaran-amin-logo.svg",
-    website: null,
+    website: "https://www.nadpco.com/",
+    websiteLabel: { fa: "آدرس سایت", en: "Website" },
     fa: {
       name: "نوآوران امین",
       intro:
@@ -437,6 +444,7 @@ export const products = [
     slug: "paydar",
     category: "payments",
     logo: "paydar-logo.svg",
+    hideContact: true,
     website: null,
     fa: {
       name: "پی دار",
@@ -458,6 +466,7 @@ export const products = [
     slug: "atm",
     category: "payments",
     logo: "atm-logo.svg",
+    hideContact: true,
     website: null,
     fa: {
       name: "ماشین‌های بانکی",
@@ -480,6 +489,7 @@ export const products = [
     slug: "pos",
     category: "payments",
     logo: "pos-logo.svg",
+    hideContact: true,
     website: null,
     fa: {
       name: "پایانه‌های فروش (POS)",
@@ -501,6 +511,7 @@ export const products = [
     slug: "ipg",
     category: "payments",
     logo: "ipg-logo.svg",
+    hideContact: true,
     website: null,
     fa: {
       name: "درگاه پرداخت اینترنتی (IPG)",

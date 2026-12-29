@@ -92,7 +92,8 @@ export const companies = [
     },
   },
   {
-    slug: "damavand", website: null,
+    slug: "damavand", website: "https://ecd-co.ir/",
+    websiteLabel: { fa: "آدرس سایت", en: "Website" },
     legalName: { fa: "دماوند", en: "Damavand" },
     name: { fa: "دماوند", en: "Damavand" },
     description: {

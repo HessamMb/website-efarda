@@ -132,7 +132,9 @@ async function CompanyProfileContent({ locale, params }: CompanyProfileProps) {
             />
             {company.website && (
               <a href={company.website} target="_blank" rel="noopener noreferrer">
-                {english ? "Visit company website" : "ورود به وب‌سایت شرکت"}
+                {"websiteLabel" in company
+                  ? company.websiteLabel[locale]
+                  : english ? "Visit company website" : "ورود به وب‌سایت شرکت"}
                 <ExternalLink size={16} />
               </a>
             )}
