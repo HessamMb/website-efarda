@@ -11,7 +11,6 @@ type SearchItem = {
   slug: string;
   title: string;
   href: string;
-  archiveUrl?: string;
   body: string;
 };
 
@@ -48,15 +47,15 @@ export function PostSearch({ locale, onOpen }: { locale: Locale; onOpen: () => v
     if (!open || index) return;
     let active = true;
     import("@/data/published-news")
-      .then(({ getArchiveCards, getPublishedPost }) => {
+      .then(({ getNewsCards, getPublishedPost }) => {
         if (!active) return;
-        const posts = getArchiveCards(locale).map(({ slug, content, archiveUrl }) => {
+        const posts = getNewsCards(locale).map(({ slug, content }) => {
           const blocks = getPublishedPost(locale, slug)?.content.blocks ?? [];
           const text = blocks.map(block => "text" in block ? block.text : "").join(" ");
           return {
-            slug, title: content.title, archiveUrl,
+            slug, title: content.title,
             body: [content.excerpt, text].join(" "),
-            href: archiveUrl ?? (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + newsHref(slug, locale),
+            href: (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + newsHref(slug, locale),
           };
         });
         setIndex(buildIndex(posts));
@@ -111,10 +110,9 @@ export function PostSearch({ locale, onOpen }: { locale: Locale; onOpen: () => v
         {showResults && (
           <div className="post-results" id={id} key={query}>
             <p role="status">{index === null ? t("search.error") : !index ? t("search.loading") : results.length ? t("search.results", { count: results.length }) : t("search.empty")}</p>
-            {results.map(({ slug, title, href, archiveUrl }) => (
+            {results.map(({ slug, title, href }) => (
               <a key={slug} href={href}>
                 {title}
-                {archiveUrl && <small> · {t("news.originalSource")}</small>}
               </a>
             ))}
           </div>

@@ -20,8 +20,6 @@ function archiveContent(article: (typeof archive)[number], locale: Locale): Post
       height: cover.height,
       alt: article.imageAlt?.[locale] ?? "",
     }],
-    sourceUrl: article.publishSourceLink === false ? undefined : article.sourceUrl,
-    isSummary: article.publishSourceLink !== false,
   };
 }
 
@@ -47,10 +45,7 @@ function publishedNews(locale: Locale): PublishedPost[] {
         blocks: post.paragraphs[locale].map((text) => ({ kind: "paragraph", text })),
         images: post.images.map(({ alt, ...image }) => ({ ...image, alt: alt[locale] })),
         videoSrc: post.videoSrc,
-        sourceUrl: post.sourceUrl,
-        sourceIsProfile: post.sourceIsProfile,
         imageNote: post.imageNote?.[locale],
-        isSummary: post.isSummary,
       },
     };
   });
@@ -58,7 +53,7 @@ function publishedNews(locale: Locale): PublishedPost[] {
   for (const article of archive) {
     if (curatedSlugs.has(article.slug)) continue;
     const content = archiveContent(article, locale);
-    if (!content) continue;
+    if (!content) throw new Error(`Incomplete news post: ${article.slug}`);
     curated.push({
       slug: article.slug,
       hasTranslation: true,
@@ -114,7 +109,7 @@ export function getNewsCards(locale: Locale, exclude?: string): NewsCard[] {
 
 export function getCompanyNewsCards(locale: Locale, company: keyof typeof newsByCompany): NewsCard[] {
   const slugs: string[] = newsByCompany[company];
-  return getArchiveCards(locale).filter(({ slug }) => slugs.includes(slug)).slice(0, 3);
+  return getNewsCards(locale).filter(({ slug }) => slugs.includes(slug)).slice(0, 3);
 }
 
 export function getPublishedPost(locale: Locale, slug: string) {
@@ -123,26 +118,4 @@ export function getPublishedPost(locale: Locale, slug: string) {
 
 export function newsStaticParams() {
   return posts.fa.map(({ slug }) => ({ id: slug }));
-}
-
-// Some legacy stories have only a translated summary and an original source.
-// Keep them out of carousels and detail routes that require a complete post.
-export function getArchiveCards(locale: Locale): NewsCard[] {
-  const cards = getNewsCards(locale);
-  const published = new Set(cards.map(card => card.slug));
-  for (const article of archive) {
-    if (published.has(article.slug) || article.publishSourceLink === false) continue;
-    cards.push({
-      slug: article.slug,
-      archiveUrl: article.sourceUrl,
-      publishedAt: archiveDate(article.sourceUrl),
-      content: {
-        title: article.title[locale],
-        excerpt: article.excerpt[locale],
-        categoryKey: `news.category.${article.category}`,
-        images: [],
-      },
-    });
-  }
-  return cards.sort((a, b) => (b.publishedAt ?? 0) - (a.publishedAt ?? 0));
 }

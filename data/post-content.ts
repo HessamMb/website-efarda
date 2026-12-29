@@ -45,7 +45,6 @@ export function isPostSlug(value: string) {
 }
 
 export type NewsCard = {
-  archiveUrl?: string;
   publishedAt?: number | null;
   slug: string;
   content: Pick<PostContent, "title" | "excerpt" | "categoryKey" | "images" | "videoSrc">;

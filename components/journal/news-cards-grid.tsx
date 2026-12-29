@@ -14,11 +14,11 @@ export default function NewsCardsGrid({ items, locale, archive = false }: { item
 
   return (
     <div className="news-related-grid">
-      {items.map(({ slug, content, publishedAt, archiveUrl }) => {
+      {items.map(({ slug, content, publishedAt }) => {
         const cover = content.images[0];
         return (
-          <article key={slug} className={archiveUrl ? "archive-summary" : undefined}>
-            <Link href={archiveUrl ?? newsHref(slug, locale)}>
+          <article key={slug}>
+            <Link href={newsHref(slug, locale)}>
               {cover && (
                 <Image
                   src={basePath + cover.src}
@@ -36,7 +36,7 @@ export default function NewsCardsGrid({ items, locale, archive = false }: { item
                   <NewsDate timestamp={publishedAt} locale={locale} />
                 </>
               )}
-              <span className="arrow-link">{t(archiveUrl ? "news.originalSource" : "news.read")} <ArrowLeft size={16} /></span>
+              <span className="arrow-link">{t("news.read")} <ArrowLeft size={16} /></span>
             </Link>
           </article>
         );

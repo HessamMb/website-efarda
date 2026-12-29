@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useState } from "react";
 import Link from "next/link";
-import { Copy, ExternalLink } from "lucide-react";
+import { Copy } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ContactSection, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { newsHref, type NewsCard, type PublishedPost } from "@/data/post-content";
@@ -99,13 +99,6 @@ export default function NewsDetail({ post, related }: { post: PublishedPost; rel
                 </section>
               )}
               <PostBlocks blocks={content.blocks} />
-              {content.isSummary && <p className="article-summary-note">{t("news.summaryNote")}</p>}
-              {content.sourceUrl && (
-                <a className="arrow-link article-source" href={content.sourceUrl} target="_blank" rel="noopener noreferrer">
-                  {t(content.sourceIsProfile ? "news.companySource" : "news.originalSource")}
-                  <ExternalLink size={16} />
-                </a>
-              )}
             </div>
             <aside className="news-detail-aside">
               {headings.length > 0 && (

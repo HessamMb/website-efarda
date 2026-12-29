@@ -1,6 +1,6 @@
 import { pageAlternates } from "@/app/page-alternates";
 import NewsArchive from "@/components/journal/news-archive";
-import { getArchiveCards } from "@/data/published-news";
+import { getNewsCards } from "@/data/published-news";
 
 export const metadata = {
   alternates: pageAlternates("fa", "/news/"),
@@ -8,5 +8,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <NewsArchive locale="fa" posts={getArchiveCards("fa")} />;
+  return <NewsArchive locale="fa" posts={getNewsCards("fa")} />;
 }

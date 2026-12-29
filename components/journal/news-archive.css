@@ -112,15 +112,6 @@
   flex-direction: column;
   align-items: start;
 }
-.archive-summary {
-  background: var(--surface-subtle);
-  padding: 24px;
-  border-radius: 6px;
-  border-block-start: 3px solid var(--accent-soft);
-}
-.news-archive .archive-summary p {
-  display: block;
-}
 .news-archive .news-related-grid time {
   margin-top: auto;
 }

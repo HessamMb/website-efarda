@@ -32,7 +32,7 @@ function normalize(text: string) {
 function Archive({ locale, posts }: Props) {
   const { t } = useTranslation();
   const home = locale === "fa" ? "/" : "/en/";
-  const feature = posts.find(post => !post.archiveUrl && post.content.images.length);
+  const feature = posts.find(post => post.content.images.length);
   const [category, setCategory] = useState("");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
