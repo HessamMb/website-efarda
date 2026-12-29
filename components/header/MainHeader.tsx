@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Logo from "@/public/images/header/logo.png";
+import Logo from "@/public/images/header/logo.svg";
 import { ArrowDown, ArrowLeft, Search } from "lucide-react";
 const MainHeader = () => {
   return (

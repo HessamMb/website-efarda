@@ -240,7 +240,7 @@ export function SiteHeader({
         <div className="container header-main">
           <a href={homeHref || "#top"} aria-label={translate("a11y.home")}>
             <Image
-              src={assetPath("/images/header/logo.png")}
+              src={assetPath("/images/header/logo.svg")}
               alt={translate("brand.name")}
               width={200}
               height={53}
@@ -400,7 +400,7 @@ export function SiteFooter({ homeHref = "" }: { homeHref?: string }) {
           <div className="footer-brand">
             <a href={homeHref || "#top"}>
               <Image
-                src={assetPath("/images/header/logo.png")}
+                src={assetPath("/images/header/logo.svg")}
                 alt={translate("brand.name")}
                 width={208}
                 height={57}
