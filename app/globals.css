@@ -2240,9 +2240,43 @@ html[dir="ltr"] .values strong {
   white-space: normal;
 }
 
-.products-menu-list li:not(:has(a)) {
-  padding: 0.55rem 0.65rem;
-  font-weight: 400;
+.product-area-row {
+  display: flex;
+  align-items: center;
+  border-radius: 0.4rem;
+}
+
+.product-area-row:hover,
+.product-area-row:focus-within,
+.product-area-row:has([aria-expanded="true"], [aria-current="page"]) {
+  background: #edf5ef;
+  color: var(--green);
+}
+
+.product-area-row a {
+  flex: 1;
+}
+
+.product-area-row button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+  border-radius: 0.4rem;
+  color: var(--green);
+}
+
+.product-area-row button[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+.product-area-items {
+  margin: 0.25rem 0.65rem;
+  padding-inline-start: 0.5rem;
+  border-inline-start: 2px solid #dce8df;
+  list-style: none;
+  font-size: 0.875rem;
 }
 
 .navigation .company-menu-list a {
@@ -2253,9 +2287,7 @@ html[dir="ltr"] .values strong {
   font-weight: 400;
 }
 
-.navigation .company-menu-list a:hover,
-.navigation .company-menu-list a:focus-visible,
-.navigation .company-menu-list a[aria-current="page"] {
+.navigation .company-menu-list li > a:is(:hover, :focus-visible, [aria-current="page"]) {
   color: var(--green);
   background: #edf5ef;
 }
@@ -2276,5 +2308,61 @@ html[dir="ltr"] .values strong {
     position: static;
     margin-block-end: 0.5rem;
     box-shadow: none;
+  }
+}
+@media (min-width: 600px) and (hover: hover) {
+  .products-menu-list {
+    overflow: visible;
+    max-height: none;
+  }
+
+  .products-menu-list::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: 0.6rem;
+  }
+
+  .product-area-items {
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline-start: 100%;
+    width: 17rem;
+    max-height: calc(100dvh - var(--site-header-height) - 1rem);
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.4rem;
+    background: white;
+    border: 1px solid #dce8df;
+    border-radius: 0.75rem;
+    box-shadow: 0 12px 26px rgb(15 52 40 / 12%);
+  }
+
+  .products-menu-list .product-area-row button svg {
+    rotate: 90deg;
+  }
+
+  .products-menu-list:dir(ltr) .product-area-row button svg {
+    rotate: -90deg;
+  }
+
+  @media (max-width: 900px) {
+    .navigation {
+      position: relative;
+    }
+
+    .products-menu {
+      position: static;
+    }
+
+    .products-menu-list {
+      inset-block-start: 100%;
+      width: 50%;
+    }
+
+    .product-area-items {
+      width: 100%;
+    }
   }
 }

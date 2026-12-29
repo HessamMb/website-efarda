@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import {
@@ -21,6 +21,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { LinkArrow } from "@/components/home-ui";
+import { products } from "@/data/products";
 import { companies, companyHref } from "@/data/companies";
 
 const assetPath = (path: string) =>
@@ -112,20 +113,84 @@ export function QuickLinks({
     </div>
   );
 }
-export function ProductAreas() {
+function hoverNavigation() {
+  return window.matchMedia("(min-width: 600px) and (hover: hover)").matches;
+}
+
+const productAreas = ["payments", "digital", "credit", "solutions"] as const;
+
+export function ProductAreas({ menuPath }: { menuPath?: string }) {
   const { t: translate, i18n } = useTranslation();
-  const creditHref = assetPath(i18n.language === "en" ? "/en/products/credit/" : "/products/credit/");
+  const locale = i18n.language === "en" ? "en" : "fa";
+  const base = assetPath(locale === "en" ? "/en/products/" : "/products/");
+  const id = useId();
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const switchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(switchTimer.current), []);
+
+  function hoverArea(area: string | null) {
+    clearTimeout(switchTimer.current);
+    if (!expanded) {
+      setExpanded(area);
+    } else if (expanded !== area) {
+      // Allow diagonal pointer travel from the category to its product list.
+      switchTimer.current = setTimeout(() => setExpanded(area), 160);
+    }
+  }
+
   return (
     <>
-      <li>{translate("home.intro.payments")}</li>
-      <li>{translate("home.intro.digital")}</li>
-      <li><a href={creditHref}>{translate("home.intro.credit")}</a></li>
-      <li>{translate("home.intro.assets")}</li>
+      {productAreas.map((area) => {
+        const label = translate(area === "solutions" ? "home.intro.assets" : `home.intro.${area}`);
+        const href = base + area + "/";
+        if (menuPath === undefined) return <li key={area}><a href={href}>{label}</a></li>;
+
+        const open = expanded === area;
+        const listId = id + area;
+        return (
+          <li
+            key={area}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse" && hoverNavigation()) hoverArea(area);
+            }}
+          >
+            <div className="product-area-row">
+              <a href={href} aria-current={menuPath === `/products/${area}/` ? "page" : undefined}>{label}</a>
+              <button
+                type="button"
+                aria-label={locale === "fa" ? "محصولات " + label : "Products in " + label}
+                aria-controls={listId}
+                aria-expanded={open}
+                onClick={(event) => {
+                  if (!event.detail || !hoverNavigation()) setExpanded(open ? null : area);
+                }}
+              >
+                <ChevronDown size={16} aria-hidden="true" />
+              </button>
+            </div>
+            <ul id={listId} hidden={!open} className="product-area-items">
+              {products.filter((item) => item.category === area).map((item) => (
+                <li key={item.slug}>
+                  <a href={href + item.slug + "/"} aria-current={menuPath === `/products/${area}/${item.slug}/` ? "page" : undefined}>
+                    {item[locale].name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
+      {menuPath !== undefined && (
+        <li className="company-menu-overview" onPointerEnter={() => hoverArea(null)}>
+          <a href={base} aria-current={menuPath === "/products/" ? "page" : undefined}>{translate("products.all")}</a>
+        </li>
+      )}
     </>
   );
 }
 
 export function SiteHeader({
+  languagePath = "",
   homeHref = "",
   newsPage = false,
   companyGroup = false,
@@ -167,6 +232,8 @@ export function SiteHeader({
   const [openMenu, setOpenMenu] = useState<"companies" | "products" | null>(null);
   const companiesOpen = openMenu === "companies";
   const productsOpen = openMenu === "products";
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
   return (
     <>
       <header className="site-header" data-scrolled={scrolled}>
@@ -265,7 +332,17 @@ export function SiteHeader({
             </ul>
           </div>
           <div
-            className="company-menu"
+            className="company-menu products-menu"
+            onPointerEnter={(event) => {
+              clearTimeout(closeTimer.current);
+              if (event.pointerType === "mouse" && hoverNavigation()) setOpenMenu("products");
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType !== "mouse" || !hoverNavigation()) return;
+              closeTimer.current = setTimeout(() => {
+                setOpenMenu((current) => current === "products" ? null : current);
+              }, 180);
+            }}
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
             }}
@@ -276,10 +353,12 @@ export function SiteHeader({
             <button
               type="button"
               className="company-menu-trigger"
-              data-active={productsOpen || homeSection === "#products" || homeSection === "#solutions"}
+              data-active={productsOpen || languagePath.startsWith("/products/") || homeSection === "#products" || homeSection === "#solutions"}
               aria-expanded={productsOpen}
               aria-controls={productsMenuId}
-              onClick={() => setOpenMenu(productsOpen ? null : "products")}
+              onClick={(event) => {
+                if (!event.detail || !hoverNavigation()) setOpenMenu(productsOpen ? null : "products");
+              }}
             >
               {translate("nav.productsAndSolutions")}
               <ChevronDown size={13} aria-hidden="true" />
@@ -290,7 +369,7 @@ export function SiteHeader({
               hidden={!productsOpen}
               onMouseDown={(event) => event.preventDefault()}
             >
-              <ProductAreas />
+              {productsOpen && <ProductAreas menuPath={languagePath} />}
             </ul>
           </div>
           {/* <a href={`${homeHref}#contact`}>{translate("nav.partnership")}</a> */}
@@ -338,6 +417,7 @@ export function SiteFooter({ homeHref = "" }: { homeHref?: string }) {
                 alt={translate("brand.name")}
                 width={208}
                 height={57}
+                loading="eager"
               />
             </a>
             <p>{translate("footer.description")}</p>

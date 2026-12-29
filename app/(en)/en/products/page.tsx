@@ -7,5 +7,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <ProductsPage locale="en" page="products" />;
+  return <ProductsPage locale="en" />;
 }
