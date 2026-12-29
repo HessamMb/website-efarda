@@ -179,12 +179,12 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
                 <p>{translate("solutions.fintech.description")}</p>
               </div>
             </article>
-            <div className="solutions-end">
+            {/* <div className="solutions-end">
               <h4>{translate("solutions.closing")}</h4>
               <LinkArrow href="#contact">
                 {translate("solutions.all")}
               </LinkArrow>
-            </div>
+            </div> */}
           </div>
         </section>
         <section id="app" className="app-promo container">
