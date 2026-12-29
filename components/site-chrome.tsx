@@ -354,7 +354,7 @@ export function SiteFooter({ homeHref = "" }: { homeHref?: string }) {
   const locale = i18n.language === "en" ? "en" : "fa";
   const links = [
     { icon: "building", href: aboutHref(locale), title: "nav.about", caption: "shortcuts.about.description" },
-    { icon: "network", href: homeHref + "#solutions", title: "footer.solutions", caption: "footer.solutionsCaption" },
+    { icon: "network", href: assetPath(locale === "en" ? "/en/products/" : "/products/"), title: "footer.solutions", caption: "footer.solutionsCaption" },
     { icon: "help", href: homeHref + "#faq", title: "nav.productGuide", caption: "footer.guideCaption" },
   ];
 
