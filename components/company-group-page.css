@@ -544,6 +544,11 @@
   padding: 8px 12px;
   background: #f5f8f5;
 }
+@media (min-width: 1051px) {
+  .company-profile-board li:nth-child(odd of :not([data-role="chair"])):nth-last-child(1 of :not([data-role="chair"])) {
+    grid-column: 1/-1;
+  }
+}
 .company-profile-board li[data-role="chair"] {
   grid-column: 1/-1;
   background: var(--mint);
