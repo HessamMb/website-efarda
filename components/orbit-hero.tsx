@@ -1,23 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useSyncExternalStore, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
-import { companyHref } from "@/data/companies";
 import type { Locale } from "@/i18n/provider";
-import { planetLabels } from "./orbit-hero-labels";
+import { planetHref, planetLabels } from "./orbit-hero-labels";
 import { center, desktopDiagram, orbitPosition, sparks } from "./orbit-hero-scene";
+import MobileOrbitHero from "./mobile-orbit-hero";
 import "./orbit-hero.css";
 
 const logoPath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/home/orbit";
 const pulses = [0, 2.3, 4.6];
 
+
+const mobileQuery = "(max-width: 679px)";
+function subscribeViewport(update: () => void) {
+  const query = window.matchMedia(mobileQuery);
+  query.addEventListener("change", update);
+  return () => query.removeEventListener("change", update);
+}
+
 export default function OrbitHero({ locale }: { locale: Locale }) {
   const english = locale === "en";
+
+  const mobile = useSyncExternalStore(subscribeViewport,
+    () => window.matchMedia(mobileQuery).matches, () => null);
 
   return (
     <section className="orbit-hero" aria-labelledby="orbit-hero-title">
       <h1 id="orbit-hero-title" className="sr-only">{english ? "Ertebat Farda" : "ارتباط فردا"}</h1>
-      <OrbitStage locale={locale} />
+      {mobile === false ? <OrbitStage locale={locale} /> : (
+        <div className="orbit-stage">
+          <OrbitIntro locale={locale} visible />
+          {mobile && <MobileOrbitHero locale={locale} />}
+        </div>
+      )}
     </section>
   );
 }
@@ -106,12 +122,10 @@ function OrbitDiagram({ locale }: { locale: Locale }) {
   const english = locale === "en";
   const viewport = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const [selected, setSelected] = useState<string>();
   const [hovered, setHovered] = useState<string>();
-  const active = selected ?? hovered;
+  const active = hovered;
   const activeRef = useRef(active);
   const label = (id: string) => planetLabels[id][english ? 1 : 0];
-  const selectedSlug = selected ? planetLabels[selected][2] : undefined;
 
   useEffect(() => {
     activeRef.current = active;
@@ -120,7 +134,7 @@ function OrbitDiagram({ locale }: { locale: Locale }) {
   useEffect(() => {
     const scroller = viewport.current!;
     const scene = stage.current!;
-    const planetElements = Array.from(scene.querySelectorAll<HTMLButtonElement>(".orbit-planet"));
+    const planetElements = Array.from(scene.querySelectorAll<HTMLElement>(".orbit-planet"));
     const ringElements = Array.from(scene.querySelectorAll<SVGCircleElement>(".orbit-ring"));
     const backdrop = scene.querySelector<SVGGElement>(".orbit-backdrop")!;
     const connections = scene.querySelector<SVGGElement>(".orbit-links")!;
@@ -202,7 +216,10 @@ function OrbitDiagram({ locale }: { locale: Locale }) {
           const { id, parent } = planet;
           const position = positions.get(id)!;
           const visible = !focused || id === active || parent === active || id === focused.parent;
-          const magnification = id === active ? 1.55 : focused && visible ? 1.1 : 1;
+          // Leave clearance between the wide wordmark and the inner orbit.
+          let magnification = id === active ? 1.55 : focused && visible ? 1.1 : 1;
+          if (active === "parent") magnification = 1;
+          else if (id === "parent" && focused?.parent === "parent") magnification = .82;
           const button = planetElements[index];
           button.style.left = `${position.x - origin.x + xOffset * .5}px`;
           button.style.top = `${position.y - origin.y + yOffset * .5}px`;
@@ -238,7 +255,6 @@ function OrbitDiagram({ locale }: { locale: Locale }) {
   }, [origin, planets, rings, width]);
 
   function clearFocus() {
-    setSelected(undefined);
     setHovered(undefined);
   }
 
@@ -273,28 +289,26 @@ function OrbitDiagram({ locale }: { locale: Locale }) {
             </svg>
             {planets.map((planet, index) => {
               const { x, y } = orbitPosition(planet, planet.angle);
+              const props = {
+                className: "orbit-planet",
+                "data-center": planet.id === "parent",
+                "data-satellite": Boolean(planet.parent),
+                style: { left: x - origin.x, top: y - origin.y, "--orbit-order": index } as CSSProperties,
+                "aria-label": label(planet.id),
+                onPointerEnter: (event: ReactPointerEvent) => {
+                  if (event.pointerType === "mouse") setHovered(planet.id);
+                },
+                onPointerLeave: () => setHovered(undefined),
+                onFocus: () => setHovered(planet.id),
+                onBlur: () => setHovered(undefined),
+              };
+              const logo = (
+                <Image src={`${logoPath}/${planet.id}.png`} alt="" width={planet.id === "parent" ? 270 : 135} height={planet.id === "parent" ? 72 : 140} unoptimized />
+              );
               return (
-                <button
-                  className="orbit-planet"
-                  key={planet.id}
-                  type="button"
-                  data-center={planet.id === "parent"}
-                  data-satellite={Boolean(planet.parent)}
-                  style={{ left: x - origin.x, top: y - origin.y, "--orbit-order": index } as CSSProperties}
-                  aria-label={label(planet.id)}
-                  aria-pressed={selected === planet.id}
-                  onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(planet.id); }}
-                  onPointerLeave={() => setHovered(undefined)}
-                  onFocus={() => setHovered(planet.id)}
-                  onBlur={() => setHovered(undefined)}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    setHovered(undefined);
-                    setSelected((id) => id === planet.id ? undefined : planet.id);
-                  }}
-                >
-                  <Image src={`${logoPath}/${planet.id}.png`} alt="" width={planet.id === "parent" ? 270 : 135} height={planet.id === "parent" ? 72 : 140} unoptimized />
-                </button>
+                <a key={planet.id} {...props} href={planetHref(locale, planet.id)}>
+                  {logo}
+                </a>
               );
             })}
           </div>
@@ -302,9 +316,7 @@ function OrbitDiagram({ locale }: { locale: Locale }) {
       </div>
 
       <p className="orbit-caption" aria-live="polite">
-        {selectedSlug
-          ? <a href={companyHref(locale, selectedSlug)}>{label(selected!)} ↗</a>
-          : active && label(active)}
+        {active && label(active)}
       </p>
     </div>
   );

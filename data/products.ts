@@ -261,7 +261,7 @@ export const products = [
   {
     slug: "ai",
     category: "digital",
-    logo: null,
+    logo: "ai-logo.svg",
     website: null,
     fa: {
       name: "هوش مصنوعی",
@@ -303,7 +303,7 @@ export const products = [
   {
     slug: "bank-cards",
     category: "payments",
-    logo: null,
+    logo: "bank-cards-logo.svg",
     website: null,
     fa: {
       name: "کارت‌های بانکی",
@@ -325,7 +325,7 @@ export const products = [
   {
     slug: "alm",
     category: "solutions",
-    logo: null,
+    logo: "alm-logo.svg",
     website: null,
     fa: {
       name: "مدیریت دارایی‌ها و بدهی‌ها (ALM)",
@@ -347,7 +347,7 @@ export const products = [
   {
     slug: "future-intelligence",
     category: "solutions",
-    logo: null,
+    logo: "future-intelligence-logo.svg",
     website: null,
     fa: {
       name: "مدیریت ارزش طول عمر مشتری",
