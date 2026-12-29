@@ -1,5 +1,5 @@
 import { companyHref, type companies } from "@/data/companies";
-import { products } from "@/data/products";
+import { productHref } from "@/data/products";
 import type { Locale } from "@/i18n/provider";
 
 type Destination = { company: (typeof companies)[number]["slug"] } | { product: string };
@@ -43,8 +43,5 @@ export function planetHref(locale: Locale, id: string) {
   const target = planetLabels[id][2];
   if ("company" in target) return companyHref(locale, target.company);
 
-  const product = products.find(({ slug }) => slug === target.product);
-  if (!product) throw new Error(`Unknown orbit product: ${target.product}`);
-  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  return `${base}${locale === "en" ? "/en" : ""}/products/${product.category}/${product.slug}/`;
+  return productHref(locale, target.product);
 }

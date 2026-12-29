@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/provider";
+
 export const products = [
   {
     slug: "fmart",
@@ -540,3 +542,10 @@ export const products = [
     },
   },
 ];
+
+export function productHref(locale: Locale, productSlug: string) {
+  const product = products.find(({ slug }) => slug === productSlug);
+  if (!product) throw new Error(`Unknown product: ${productSlug}`);
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  return `${base}${locale === "en" ? "/en" : ""}/products/${product.category}/${product.slug}/`;
+}

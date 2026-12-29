@@ -10,6 +10,7 @@ import { ContactSection, ProductAreas, /* QuickLinks, */ SiteFooter, SiteHeader 
 import building from "@/public/images/home/innovation-building.png";
 import "./home-sections.css";
 import HomeStats from "./home-stats";
+import { productHref } from "@/data/products";
 import OrbitHero from "@/components/orbit-hero";
 import JournalSection from "@/components/journal/journal-section";
 import {
@@ -35,28 +36,28 @@ import solutionsImage from "@/public/images/products/solutions.webp";
 //     ...photoSizes[name],
 //   }));
 
-function getContent(translate: TFunction) {
+function getContent(translate: TFunction, locale: Locale) {
   const products = [
     {
       image: hamrahCard,
       label: translate("brand.hamrah"),
       title: translate("products.hamrah.title"),
       text: translate("products.hamrah.description"),
-      href: "#hamrah",
+      href: productHref(locale, "hamrah-card"),
     },
     {
       image: iranCard,
       label: translate("brand.iran"),
       title: translate("products.iran.title"),
       text: translate("products.iran.description"),
-      href: "#iran",
+      href: productHref(locale, "iran-card"),
     },
     {
       image: blockImage,
       label: translate("brand.fintech"),
       title: translate("products.fintech.title"),
       text: translate("products.fintech.description"),
-      href: "#solutions",
+      href: productHref(locale, "block"),
     },
   ];
   return { products };
@@ -70,7 +71,7 @@ export default function HomePage({ locale, news }: { locale: Locale; news: NewsC
 }
 function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
   const { t: translate } = useTranslation();
-  const { products } = getContent(translate);
+  const { products } = getContent(translate, locale);
   return (
     <>
       <SiteHeader />
