@@ -1247,6 +1247,9 @@ footer {
     height: auto;
     aspect-ratio: 350/312;
   }
+  .solution-three .photo {
+    object-position: center 42%;
+  }
   .solution h3 {
     font-size: 26px;
     margin: 20px 0;

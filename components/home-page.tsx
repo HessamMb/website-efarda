@@ -26,7 +26,7 @@ import blockImage from "@/public/images/products/block.webp";
 import hamrahCardInHand from "@/public/images/products/hamrah-card-in-hand.webp";
 import hamrahCardTransfer from "@/public/images/products/hamrah-card-transfer.webp";
 import iranCardPlatinum from "@/public/images/products/iran-card-platinum.webp";
-import finnotechOpenBanking from "@/public/images/products/finnotech-open-banking.webp";
+import solutionsImage from "@/public/images/products/solutions.webp";
 import photoSizes from "@/public/images/news/manifest.json";
 
 const companyPhotos = (["ceo-appointment-team", "finex-meetings", "finex-roundtable", "finex-booth"] as const)
@@ -144,9 +144,6 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
                 </span>
                 <h3>{translate("solutions.hamrah.title")}</h3>
                 <p>{translate("solutions.hamrah.description")}</p>
-                <LinkArrow href="#app" className="button light">
-                  {translate("solutions.hamrah.cta")}
-                </LinkArrow>
               </div>
             </article>
             <article id="iran" className="solution solution-two">
@@ -163,15 +160,12 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
                 </span>
                 <h3>{translate("solutions.iran.title")}</h3>
                 <p>{translate("solutions.iran.description")}</p>
-                <LinkArrow href="#journal" className="button light">
-                  {translate("solutions.iran.cta")}
-                </LinkArrow>
               </div>
             </article>
             <article className="solution solution-three">
               <Image
                 className="photo"
-                src={finnotechOpenBanking}
+                src={solutionsImage}
                 alt={translate("images.solutions")}
                 sizes="(max-width: 599px) 92vw, (max-width: 1099px) 44vw, 310px"
                 quality={90}
@@ -182,9 +176,6 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
                 </span>
                 <h3>{translate("solutions.fintech.title")}</h3>
                 <p>{translate("solutions.fintech.description")}</p>
-                <LinkArrow href="#contact" className="button light">
-                  {translate("solutions.fintech.cta")}
-                </LinkArrow>
               </div>
             </article>
             <div className="solutions-end">
