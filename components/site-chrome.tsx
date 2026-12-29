@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { PostSearch } from "./post-search";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import {
@@ -15,7 +16,6 @@ import {
   Headphones,
   Menu,
   Network,
-  Search,
   Smartphone,
   X,
   type LucideIcon,
@@ -248,20 +248,7 @@ export function SiteHeader({
               preload
             />
           </a>
-          <div className="header-actions">
-            <form action={`${homeHref}#products`} role="search">
-              <input
-                aria-label={translate("search.placeholder")}
-                placeholder={translate("search.placeholder")}
-              />
-              <button aria-label={translate("a11y.search")}>
-                <Search size={19} />
-              </button>
-            </form>
-            {/* <LinkArrow href={`${homeHref}#products`} className="button">
-              {translate("nav.ourProducts")}
-            </LinkArrow> */}
-          </div>
+          <PostSearch key={locale} locale={locale} onOpen={() => { setMenu(false); setOpenMenu(null); }} />
           <button
             className="mobile-toggle"
             aria-label={
