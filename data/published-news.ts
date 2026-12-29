@@ -96,7 +96,7 @@ function toNewsCard({ slug, publishedAt, content }: PublishedPost): NewsCard {
 }
 
 export function getHomeNewsCards(locale: Locale): NewsCard[] {
-  return ["marketing-operations-appointment", "ceo-appointment", "transaction-product-awards"].flatMap((slug) => {
+  return ["ceo-appointment", "transaction-product-awards", "co-banking"].flatMap((slug) => {
     const post = getPublishedPost(locale, slug);
     return post ? [toNewsCard(post)] : [];
   });
