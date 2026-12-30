@@ -133,6 +133,7 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
               <Image
                 className="photo"
                 src={hamrahCardTransfer}
+                loading="eager"
                 alt={translate("images.everyday")}
                 sizes="(max-width: 599px) 92vw, (max-width: 1099px) 44vw, 310px"
                 quality={90}
@@ -149,6 +150,7 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
               <Image
                 className="photo"
                 src={iranCardPlatinum}
+                loading="eager"
                 alt={translate("images.flowers")}
                 sizes="(max-width: 599px) 92vw, (max-width: 1099px) 44vw, 310px"
                 quality={90}
