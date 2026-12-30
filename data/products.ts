@@ -334,6 +334,7 @@ export const products = [
   },
   {
     slug: "alm",
+    hideContact: true,
     category: "solutions",
     logo: "alm-logo.svg",
     website: null,
@@ -356,6 +357,7 @@ export const products = [
   },
   {
     slug: "future-intelligence",
+    hideContact: true,
     category: "solutions",
     logo: "future-intelligence-logo.svg",
     website: null,
