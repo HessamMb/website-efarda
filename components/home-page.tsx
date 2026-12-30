@@ -122,13 +122,6 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
         </section>
         <section id="solutions" className="solutions">
           <div className="container solutions-layout">
-            {/* The text-only layout is temporarily hidden. */}
-            <div className="solutions-intro" hidden>
-              <span className="eyebrow">{translate("solutions.eyebrow")}</span>
-              <h2>{translate("solutions.title")}</h2>
-              <div className="accent-line" />
-              <p>{translate("solutions.description")}</p>
-            </div>
             <article id="hamrah" className="solution solution-one">
               <Image
                 className="photo"
@@ -179,12 +172,6 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
                 <p>{translate("solutions.fintech.description")}</p>
               </div>
             </article>
-            {/* <div className="solutions-end">
-              <h4>{translate("solutions.closing")}</h4>
-              <LinkArrow href="#contact">
-                {translate("solutions.all")}
-              </LinkArrow>
-            </div> */}
           </div>
         </section>
         <section id="app" className="app-promo container">
