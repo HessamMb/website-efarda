@@ -556,6 +556,16 @@ small {
   overflow: hidden;
   min-height: 364px;
 }
+@media (min-width: 600px) {
+  .app-promo:dir(rtl) {
+    padding-right: 20px;
+  }
+}
+@media (min-width: 900px) {
+  .app-promo:dir(rtl) {
+    grid-template-columns: min(30%, 324px) 1fr min(29.1%, 330px);
+  }
+}
 .promo-media {
   width: 100%;
   height: auto;
