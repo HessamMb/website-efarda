@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/provider";
 
 export const companies = [
   {
-    slug: "ertebat-farda", website: "https://www.efarda.ir/",
+    slug: "ertebat-farda", website: null,
     legalName: { fa: "تجارت الکترونیک ارتباط فردا", en: "Ertebat Farda Electronic Commerce" },
     name: { fa: "ارتباط فردا", en: "Ertebat Farda" },
     description: {
