@@ -25,7 +25,7 @@ const COPY = {
     headquarters: "دفتر مرکزی",
     tehran: "دفتر تهران",
     support: "پشتیبانی و مرکز تماس",
-    center: "مرکز تماس",
+    center: "تلفن",
     address: "نشانی",
     mainAddress: "منطقه بین‌المللی نوآوری ایران (پارک فناوری پردیس)، خیابان نوآوری نهم، ساختمان ارتباط فردا",
     tehranAddress: "تهران، میدان ونک، گاندی جنوبی، نبش دوازدهم، پلاک ۲، مجتمع نوآوری کمان",
@@ -38,9 +38,8 @@ const COPY = {
     infoPhoneLabel: "تلفن ساختمان مرکزی",
     faqTitle: "شاید پاسخ شما همین‌جا باشد",
     faqText:
-      "برای آشنایی با محصولات و مفاهیم فناوری مالی، سری به راهنمای محصولات و مجله فردا بزنید.",
+      "برای آشنایی با محصولات و مفاهیم فناوری مالی، سری به راهنمای محصولات بزنید.",
     faqProducts: "راهنمای آشنایی با محصولات",
-    faqJournal: "خواندنی‌های مجله فردا",
   },
   en: {
     crumbAria: "Breadcrumb",
@@ -66,9 +65,8 @@ const COPY = {
     infoPhoneLabel: "Head office phone",
     faqTitle: "Your answer may already be here",
     faqText:
-      "To explore our products and financial technology concepts, visit the product guide and the Farda Journal.",
+      "To explore our products and financial technology concepts, visit the product guide.",
     faqProducts: "Getting started with our products",
-    faqJournal: "Readings from Farda Journal",
   },
 } as const;
 
@@ -209,10 +207,9 @@ function ContactDocument({ locale }: { locale: Locale }) {
               <h2>{copy.faqTitle}</h2>
               <p>{copy.faqText}</p>
             </div>
-            <div className="ct-faq-links">
-              <LinkArrow href={`${homeHref}#faq`}>{copy.faqProducts}</LinkArrow>
-              <LinkArrow href={`${homeHref}#journal`}>{copy.faqJournal}</LinkArrow>
-            </div>
+            <LinkArrow className="ct-faq-link" href={`${homeHref}#faq`}>
+              {copy.faqProducts}
+            </LinkArrow>
           </div>
         </section>
       </main>

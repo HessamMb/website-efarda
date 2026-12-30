@@ -98,8 +98,7 @@
   color: white;
 
 }
-.contact-page .ct-info h2,
-.contact-page .ct-faq h2 {
+.contact-page .ct-info h2 {
   font-size: 24px;
   line-height: 38px;
 }
@@ -132,23 +131,25 @@
   padding-block: 56px;
 }
 .ct-faq-inner {
+  align-items: end;
   padding: 32px;
   grid-template-columns: 1fr 360px;
   gap: 56px;
 }
+.contact-page .ct-faq h2 {
+  font-size: 24px;
+  line-height: 40px;
+}
 .ct-faq p {
-  margin-top: 12px;
+  margin-top: 8px;
 }
-.ct-faq-links {
-  display: grid;
-  justify-items: start;
-  gap: 16px;
-  font-size: 14px;
-}
-.ct-faq-links .arrow-link {
+.ct-faq .ct-faq-link {
+  justify-self: start;
   gap: 6px;
+  font-size: 14px;
+  line-height: 24px;
 }
-.ct-faq-links svg {
+.ct-faq-link svg {
   width: 14px;
 }
 
