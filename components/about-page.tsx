@@ -34,7 +34,7 @@ const COPY = {
     statNumber: "۱۵",
     statLabel: "سال تجربه، رو به افق‌های تازه",
     statNote: "همراه امروز، در ارتباط با فردا",
-    missionsTitle: "ماموریت ها",
+    missionsTitle: "ماموریت",
     missions: [
       "ارائه راهکارهای نوآورانه",
       "مبتنی بر فناوری و متناسب با نیاز بازار در حوزه مالی",
@@ -160,7 +160,6 @@ function AboutDocument({ locale }: { locale: Locale }) {
         <section className="cp-missions">
           <div className="container">
             <h2>{copy.missionsTitle}</h2>
-            <p>{copy.vision}</p>
             <ol>
               {copy.missions.map((mission) => (
                 <li className="cp-reveal" key={mission}>

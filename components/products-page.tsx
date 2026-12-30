@@ -149,12 +149,12 @@ export default function ProductsPage({
             ) : (
               <>
                 {" "}
-                <h1>{category?.name ?? title}</h1>
+                <h1>{local("محصولات و راهکارها", "Products and solutions")}</h1>
                 <p>
                   {index
                     ? local(
-                        "از پرداخت‌های روزمره تا راهکارهای نوین بانکی؛ با دنیای محصولات و خدمات ارتباط فردا آشنا شوید.",
-                        "Explore Ertebat Farda’s products and services, from everyday payments to new banking solutions.",
+                        "از پرداخت‌های روزمره تا راهکارهای نوین بانکی؛ با محصولات و راهکارهای ارتباط فردا آشنا شوید.",
+                        "Explore Ertebat Farda’s products and solutions, from everyday payments to new banking solutions.",
                       )
                     : category?.text}
                 </p>
@@ -182,27 +182,6 @@ export default function ProductsPage({
         )}
         {!detail && (
           <section className="container catalog-list">
-            <div className="catalog-heading">
-              <h2>
-                {index
-                  ? local(
-                      "دنیای محصولات و خدمات ما",
-                      "Explore our products and services",
-                    )
-                  : local(
-                      "محصولات و خدمات این حوزه",
-                      "Products and services in this field",
-                    )}
-              </h2>
-              <span>
-                {index
-                  ? local("۴ حوزه تخصصی", "4 areas of expertise")
-                  : local(
-                      companies.length.toLocaleString("fa-IR") + " محصول",
-                      companies.length + " products",
-                    )}
-              </span>
-            </div>
             <div className="catalog-grid">
               {index &&
                 categories.map(({ icon: Icon, name, text, slug }) => {
@@ -218,7 +197,7 @@ export default function ProductsPage({
 
                       <span>
                         {local(
-                          "مشاهده محصولات و خدمات",
+                          "مشاهده محصولات و راهکارها",
                           "View products and services",
                         )}{" "}
                         <ArrowLeft size={18} />
