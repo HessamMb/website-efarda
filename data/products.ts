@@ -203,7 +203,7 @@ export const products = [
   },
   {
     slug: "wealth-management",
-    category: "solutions",
+    category: "digital",
     logo: "wealth-management-logo.svg",
     website: null,
     hideContact: true,
