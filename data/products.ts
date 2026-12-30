@@ -204,6 +204,7 @@ export const products = [
     category: "solutions",
     logo: "wealth-management-logo.svg",
     website: null,
+    hideContact: true,
     fa: {
       name: "مدیریت ثروت فردا",
       intro:
