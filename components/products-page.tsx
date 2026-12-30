@@ -180,7 +180,7 @@ export default function ProductsPage({
             </div>
           </section>
         )}
-        {(!detail || slug === "ghesta") && (
+        {!detail && (
           <section className="container catalog-list">
             <div className="catalog-heading">
               <h2>
@@ -189,23 +189,19 @@ export default function ProductsPage({
                       "دنیای محصولات و خدمات ما",
                       "Explore our products and services",
                     )
-                  : detail
-                    ? local("خدمات قسطا", "Ghesta services")
-                    : local(
-                        "محصولات و خدمات این حوزه",
-                        "Products and services in this field",
-                      )}
+                  : local(
+                      "محصولات و خدمات این حوزه",
+                      "Products and services in this field",
+                    )}
               </h2>
-              {!detail && (
-                <span>
-                  {index
-                    ? local("۴ حوزه تخصصی", "4 areas of expertise")
-                    : local(
-                        companies.length.toLocaleString("fa-IR") + " محصول",
-                        companies.length + " products",
-                      )}
-                </span>
-              )}
+              <span>
+                {index
+                  ? local("۴ حوزه تخصصی", "4 areas of expertise")
+                  : local(
+                      companies.length.toLocaleString("fa-IR") + " محصول",
+                      companies.length + " products",
+                    )}
+              </span>
             </div>
             <div className="catalog-grid">
               {index &&
@@ -231,7 +227,6 @@ export default function ProductsPage({
                   );
                 })}
               {category &&
-                !detail &&
                 companies.map((item, index) => (
                   <a
                     key={item.slug}
@@ -254,26 +249,6 @@ export default function ProductsPage({
                       {item[locale].name} <ArrowLeft size={18} />
                     </span>
                   </a>
-                ))}
-              {detail &&
-                [
-                  local("خرید اعتباری", "Buying on credit"),
-                  local("خرید اقساطی", "Installment purchases"),
-                ].map((name, i) => (
-                  <article className="catalog-card catalog-service" key={name}>
-                    <h3>{name}</h3>
-                    <p>
-                      {i === 0
-                        ? local(
-                            "برای آشنایی با خدمات خرید اعتباری و جزئیات آن، به وب‌سایت قسطا مراجعه کنید.",
-                            "Visit Ghesta for details about buying on credit.",
-                          )
-                        : local(
-                            "اطلاعات و شرایط خرید اقساطی را در وب‌سایت قسطا بررسی کنید.",
-                            "Check Ghesta’s website for installment purchase terms.",
-                          )}
-                    </p>
-                  </article>
                 ))}
             </div>
           </section>
