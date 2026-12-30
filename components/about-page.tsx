@@ -43,7 +43,7 @@ const COPY = {
     ],
     visionTitle: "چشم‌انداز",
     vision: "خلق اکوسیستمی یکپارچه و فراگیر از فین‌تک، بانکداری و راهکارهای فناورانه مالی با کیفیت و تجربه‌ای منحصربه‌فرد برای همه مشتریان کشور",
-    visionAlt: "دو همکار در حال بررسی اطلاعات روی لپ‌تاپ",
+    visionAlt: "نمای سه‌بعدی ساختمان‌های شیشه‌ای با نورپردازی سبز",
   },
   en: {
     crumbAria: "Breadcrumb",
@@ -73,7 +73,7 @@ const COPY = {
     ],
     visionTitle: "Our vision",
     vision: "To build an integrated, inclusive ecosystem of fintech, banking and financial technology solutions that gives every customer across the country high-quality services and a distinctive experience.",
-    visionAlt: "Two colleagues reviewing information on a laptop",
+    visionAlt: "3D illustration of glass buildings illuminated in green",
   },
 } as const;
 
@@ -178,10 +178,10 @@ function AboutDocument({ locale }: { locale: Locale }) {
           </div>
           <Image
             className="cp-reveal"
-            src={basePath + "/images/about/vision.jpg"}
+            src={basePath + "/images/about/vision-campus.webp"}
             alt={copy.visionAlt}
-            width={1376}
-            height={768}
+            width={1536}
+            height={1024}
             sizes="(max-width: 900px) 100vw, 368px"
             quality={90}
           />
