@@ -267,6 +267,7 @@ export const products = [
   },
   {
     slug: "ai",
+    hideContact: true,
     category: "digital",
     logo: "ai-logo.svg",
     website: null,
