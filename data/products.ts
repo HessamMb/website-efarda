@@ -289,6 +289,7 @@ export const products = [
   },
   {
     slug: "open-banking",
+    websiteLabel: { fa: "ورود به سایت فینوتک" },
     category: "digital",
     logo: "open-banking-logo.svg",
     website: "https://finnotech.ir/",
