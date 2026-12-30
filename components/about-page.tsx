@@ -180,6 +180,7 @@ function AboutDocument({ locale }: { locale: Locale }) {
             className="cp-reveal"
             src={basePath + "/images/about/vision-campus.webp"}
             alt={copy.visionAlt}
+            loading="eager"
             width={1536}
             height={1024}
             sizes="(max-width: 900px) 100vw, 368px"

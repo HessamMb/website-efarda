@@ -28,3 +28,8 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Website workflow
+
+- Unless the user specifies otherwise, apply and verify shared website changes in both checkouts. Commit and push each change to GitLab develop (efarda-website) and GitHub main (website-efarda), preserving their separate histories and deployment settings.
+- When adding or replacing images, check the browser console for LCP warnings on initial load and on reload with the section visible in both locales. Use eager loading for confirmed LCP images. Keep other offscreen images lazy.
