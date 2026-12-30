@@ -5,7 +5,6 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { LocaleProvider, type Locale } from "@/i18n/provider";
 import { LinkArrow } from "@/components/home-ui";
-import { companyHref } from "@/data/companies";
 import { ContactSection, ProductAreas, /* QuickLinks, */ SiteFooter, SiteHeader } from "@/components/site-chrome";
 import messagesSquare from "@/public/images/home/messages-square.svg";
 import building from "@/public/images/home/innovation-building.png";
@@ -17,7 +16,8 @@ import JournalSection from "@/components/journal/journal-section";
 import hamrahCard from "@/public/images/products/hamrah-card.webp";
 import iranCard from "@/public/images/products/iran-card.webp";
 import blockImage from "@/public/images/products/block.webp";
-import hamrahCardInHand from "@/public/images/products/hamrah-card-in-hand.webp";
+import petServices from "@/public/images/home/pet-services.webp";
+import petCard from "@/public/images/home/pet-card.png";
 import hamrahCardTransfer from "@/public/images/products/hamrah-card-transfer.webp";
 import iranCardPlatinum from "@/public/images/products/iran-card-platinum.webp";
 import solutionsImage from "@/public/images/products/solutions.webp";
@@ -186,22 +186,22 @@ function Home({ news, locale }: { news: NewsCard[]; locale: Locale }) {
           </div>
         </section>
         <section id="app" className="app-promo container">
-          <div className="promo-media">
-            <Image
-              src={hamrahCardInHand}
-              alt={translate("images.app")}
-              sizes="(max-width: 599px) 92vw, (max-width: 1248px) 37vw, 438px"
-              quality={90}
-            />
-          </div>
+          <Image
+            className="promo-media"
+            src={petServices}
+            alt={translate("images.app")}
+            sizes="(max-width: 599px) 85vw, (max-width: 899px) 40vw, 324px"
+            quality={90}
+          />
           <div className="promo-copy">
             <span className="eyebrow">{translate("app.eyebrow")}</span>
             <h2>{translate("app.title")}</h2>
             <p>{translate("app.description")}</p>
-            <LinkArrow href={companyHref(locale, "pipa")} className="button light">
+            <LinkArrow href={productHref(locale, "pet-card")} className="button light">
               {translate("app.cta")}
             </LinkArrow>
           </div>
+          <Image className="promo-card" src={petCard} alt="" unoptimized />
         </section>
         {/*
         <section id="about" className="about">
