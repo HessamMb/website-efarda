@@ -47,7 +47,7 @@ export const companies = [
     },
   },
   {
-    slug: "segal", website: "https://segalitp.com/",
+    slug: "segal", website: null,
     legalName: { fa: "پیشگامان فناوری اطلاعات سگال", en: "Segal IT Pioneers" },
     name: { fa: "سگال", en: "Segal" },
     description: {
